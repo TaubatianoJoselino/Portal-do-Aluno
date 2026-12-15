@@ -1,0 +1,481 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#a241cc">
+<title>Configurações | Portal do Aluno</title>
+<script>const LOGO_SRC="COLE_AQUI_A_SRC_DA_LOGO";</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- LOGO UNIVERSAL — INSTITUTO FIBONACCI -->
+
+<script>
+const FIBONACCI_LOGO_SRC = "logo.jpg";
+</script>
+
+<style id="fibonacci-logo-style">
+.fibonacci-brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  flex-shrink: 0 !important;
+}
+
+.fibonacci-logo {
+  width: 44px !important;
+  height: 44px !important;
+  object-fit: contain !important;
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+
+@media(max-width:600px) {
+  .fibonacci-logo {
+    width: 38px !important;
+    height: 38px !important;
+  }
+}
+</style>
+
+<script id="fibonacci-logo-script">
+(function () {
+  function aplicarLogoFibonacci() {
+    const seletores = [
+      ".topbar .brand",
+      ".topbar .logo",
+      ".topbar .brand-area",
+      ".hotbar .brand",
+      ".hotbar .logo",
+      "header .brand",
+      "header .logo",
+      ".navbar-brand"
+    ];
+
+    let container = null;
+
+    for (const seletor of seletores) {
+      container = document.querySelector(seletor);
+      if (container) break;
+    }
+
+    if (!container) return;
+
+    container.classList.add("fibonacci-brand");
+
+    let logo = container.querySelector(".fibonacci-logo");
+
+    if (!logo) {
+      logo = document.createElement("img");
+      logo.className = "fibonacci-logo";
+      logo.alt = "Instituto Fibonacci";
+      container.prepend(logo);
+    }
+
+    logo.src = FIBONACCI_LOGO_SRC;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", aplicarLogoFibonacci);
+  } else {
+    aplicarLogoFibonacci();
+  }
+})();
+</script>
+
+<!-- FIM LOGO UNIVERSAL -->
+  
+<style>
+:root{
+--purple:#a241cc;--dark:#76239d;--soft:#f7effb;
+--navy:#17243d;--navy2:#263653;--bg:#f6f7fb;
+--white:#fff;--text:#252b3d;--muted:#858da1;
+--border:#e9eaf1;--green:#27966d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+
+.topbar{height:76px;position:fixed;top:0;left:0;right:0;background:var(--purple);display:flex;align-items:center;justify-content:space-between;padding:0 32px;z-index:100;box-shadow:0 3px 16px #0002}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:43px;height:43px;object-fit:contain;background:white;border-radius:10px;padding:3px}
+.brand-name{font-size:17px;font-weight:800;color:white}
+.brand-name span{font-weight:400;opacity:.8}
+.top-actions{display:flex;align-items:center;gap:22px;color:white}
+.top-actions>a{font-size:12px;font-weight:600}
+.top-user{display:flex;align-items:center;gap:10px;border-left:1px solid #ffffff45;padding-left:20px}
+.avatar{width:38px;height:38px;border-radius:50%;background:white;color:var(--purple);display:grid;place-items:center;font-weight:800}
+.top-user strong{display:block;font-size:12px}
+.top-user small{font-size:10px;opacity:.8}
+.menu-toggle{display:none;border:0;background:none;color:white;font-size:23px}
+
+.sidebar{position:fixed;top:76px;bottom:0;left:0;width:250px;background:var(--navy);padding:23px 14px 18px;display:flex;flex-direction:column;overflow-y:auto;z-index:90;scrollbar-width:thin}
+.nav-section{margin-bottom:19px}
+.nav-label{color:#8997ad;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1.25px;padding:8px 13px 10px}
+.nav-item{display:flex;align-items:center;gap:12px;color:#c3ccdb;padding:11px 13px;border-radius:8px;margin-bottom:3px;font-size:12px;font-weight:600;transition:.2s}
+.nav-item:hover{background:#ffffff12;color:white}
+.nav-item.active{background:var(--purple);color:white}
+.nav-icon{width:19px;text-align:center;font-size:16px}
+.nav-divider{height:1px;background:#ffffff12;margin:3px 9px 17px}
+.sidebar-bottom{margin-top:auto;padding:16px 5px 0}
+.support-card{border:1px solid #ffffff18;background:#ffffff0b;border-radius:11px;padding:15px}
+.support-card strong{font-size:11px;color:white;display:block;margin-bottom:8px}
+.support-card p{font-size:10px;color:#aab6c9;line-height:1.6}
+.support-card a{display:block;color:#d9a8f0;font-size:10px;font-weight:800;margin-top:10px}
+
+.main{margin-left:250px;padding:108px 38px 55px;min-height:100vh}
+.container{max-width:1160px;margin:auto}
+.breadcrumb{display:flex;gap:9px;color:var(--muted);font-size:11px;margin-bottom:22px}
+.breadcrumb span:last-child{color:var(--purple);font-weight:700}
+.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:27px}
+.heading h1{font-family:Inter,sans-serif;font-size:28px;font-weight:800;letter-spacing:-1px;margin-bottom:7px}
+.heading p{font-size:12px;color:var(--muted)}
+.heading-icon{width:49px;height:49px;border-radius:13px;background:var(--soft);color:var(--purple);display:grid;place-items:center;font-size:22px}
+
+.settings-layout{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:start}
+.settings-menu,.settings-content{background:white;border:1px solid var(--border);border-radius:13px;box-shadow:0 4px 18px #1e234108}
+.settings-menu{padding:12px;position:sticky;top:95px}
+.settings-menu button{width:100%;border:0;background:transparent;text-align:left;padding:12px;border-radius:8px;color:#697389;font-size:11px;font-weight:700;cursor:pointer;display:flex;gap:10px;align-items:center}
+.settings-menu button:hover{background:#f8f4fa}
+.settings-menu button.active{background:var(--soft);color:var(--purple)}
+.settings-menu span{font-size:15px;width:19px;text-align:center}
+.settings-content{padding:25px}
+.panel{display:none}
+.panel.active{display:block}
+.panel-head{margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.panel-head h2{font-size:16px;font-weight:800;margin-bottom:6px}
+.panel-head p{font-size:11px;color:var(--muted);line-height:1.6}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 0;border-bottom:1px solid #f0f1f5}
+.setting-row:last-child{border-bottom:0}
+.setting-row strong{display:block;font-size:12px;margin-bottom:5px}
+.setting-row small{display:block;font-size:10px;color:var(--muted);line-height:1.6}
+.setting-control{flex-shrink:0}
+.setting-control select{border:1px solid var(--border);background:#fafbfe;padding:9px 12px;border-radius:7px;font-size:10px;min-width:135px;outline:none}
+.toggle{width:39px;height:22px;position:relative;display:inline-block}
+.toggle input{opacity:0;width:0;height:0}
+.toggle span{position:absolute;inset:0;background:#d6d9e1;border-radius:30px;cursor:pointer;transition:.2s}
+.toggle span:before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;background:white;border-radius:50%;transition:.2s}
+.toggle input:checked+span{background:var(--purple)}
+.toggle input:checked+span:before{transform:translateX(17px)}
+.action-link{border:0;background:var(--soft);color:var(--purple);padding:9px 12px;border-radius:7px;font-size:10px;font-weight:800;cursor:pointer}
+.action-link:hover{background:var(--purple);color:white}
+.danger{background:#fff0f0;color:#c84b56}
+.save-bar{display:flex;justify-content:flex-end;margin-top:22px}
+.save-btn{border:0;background:var(--purple);color:white;border-radius:8px;padding:11px 18px;font-size:11px;font-weight:800;cursor:pointer}
+.save-btn:hover{background:var(--dark)}
+.notice{padding:13px 15px;border-radius:9px;background:#f8f4fa;color:#6f547b;font-size:10px;line-height:1.7;margin-top:20px}
+.profile-mini{display:flex;align-items:center;gap:12px;padding:15px;background:#faf9fc;border-radius:10px;margin-bottom:20px}
+.profile-mini .avatar{background:var(--soft);width:44px;height:44px}
+.profile-mini strong{font-size:12px;display:block}
+.profile-mini small{font-size:10px;color:var(--muted)}
+
+.footer{margin-left:250px;background:var(--navy);color:white;padding:40px 38px 22px}
+.footer-inner{max-width:1160px;margin:auto;display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:30px}
+.footer-about img{width:46px;height:46px;object-fit:contain;background:white;border-radius:9px;padding:3px;margin-bottom:12px}
+.footer-about h3{font-size:13px;margin-bottom:8px}
+.footer-about p{font-size:10px;color:#aab6c9;line-height:1.8;max-width:240px}
+.footer-col h4{font-size:10px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:15px}
+.footer-col a{display:block;font-size:10px;color:#aab6c9;margin-bottom:11px}
+.footer-col a:hover{color:#e1b6f3}
+.footer-bottom{max-width:1160px;margin:28px auto 0;border-top:1px solid #ffffff1c;padding-top:17px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.footer-bottom p{font-size:9px;color:#9ca9bd}
+.footer-bottom strong{color:#d9a8f0}
+
+@media(max-width:1000px){.sidebar{width:225px}.main,.footer{margin-left:225px}.settings-layout{grid-template-columns:190px 1fr}.footer-inner{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){
+.topbar{height:65px;padding:0 15px}.brand img{width:36px;height:36px}.brand-name{font-size:14px}.menu-toggle{display:block}
+.top-actions>a,.top-user>div:last-child{display:none}.top-user{border:0;padding:0}
+.sidebar{top:65px;width:260px;transform:translateX(-100%);transition:.25s;box-shadow:8px 0 25px #0002}.sidebar.open{transform:translateX(0)}
+.main{margin:0;padding:91px 15px 35px}.footer{margin:0;padding:30px 17px 20px}
+.heading h1{font-size:24px}.settings-layout{grid-template-columns:1fr}
+.settings-menu{position:static;display:flex;overflow-x:auto;gap:4px;padding:8px}
+.settings-menu button{white-space:nowrap;width:auto;flex-shrink:0}
+.settings-content{padding:19px}
+.footer-inner{grid-template-columns:1fr 1fr;gap:26px 17px}
+.footer-bottom{flex-direction:column}
+}
+@media(max-width:390px){.setting-row{gap:10px}.setting-control select{min-width:110px}}
+</style>
+</head>
+
+<body>
+<header class="topbar">
+ <div class="brand">
+  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  <img id="topLogo" alt="Instituto Fibonacci">
+  <div class="brand-name">PORTAL <span>DO ALUNO</span></div>
+ </div>
+ <div class="top-actions">
+  <a href="portal-aluno.html">Página inicial</a>
+  <div class="top-user">
+   <div class="avatar" id="topAvatar">AL</div>
+   <div><strong id="topName">Aluno</strong><small>Área do estudante</small></div>
+  </div>
+ </div>
+</header>
+
+<aside class="sidebar" id="sidebar">
+ <div class="nav-section">
+  <div class="nav-label">Portal</div>
+  <a href="portal-aluno.html" class="nav-item"><span class="nav-icon">⌂</span>Dashboard</a>
+ </div>
+ <div class="nav-section">
+  <div class="nav-label">Minha jornada</div>
+  <a href="minhas-olimpiadas.html" class="nav-item"><span class="nav-icon">◎</span>Minhas Olimpíadas</a>
+  <a href="meus-cursos.html" class="nav-item"><span class="nav-icon">▣</span>Meus Cursos</a>
+  <a href="certificados.html" class="nav-item"><span class="nav-icon">♧</span>Certificados</a>
+  <a href="resultados.html" class="nav-item"><span class="nav-icon">▥</span>Resultados</a>
+  <a href="minhas-provas.html" class="nav-item"><span class="nav-icon">▤</span>Minhas Provas</a>
+ </div>
+ <div class="nav-divider"></div>
+ <div class="nav-section">
+  <div class="nav-label">Acervo acadêmico</div>
+  <a href="simulados.html" class="nav-item"><span class="nav-icon">◫</span>Simulados</a>
+  <a href="banco-de-provas.html" class="nav-item"><span class="nav-icon">▤</span>Banco de Provas</a>
+  <a href="banco-de-questoes.html" class="nav-item"><span class="nav-icon">☷</span>Banco de Questões</a>
+  <a href="trilha-universitaria.html" class="nav-item"><span class="nav-icon">⌖</span>Trilha Universitária</a>
+  <a href="calendario.html" class="nav-item"><span class="nav-icon">▦</span>Calendário</a>
+  <a href="videoaulas.html" class="nav-item"><span class="nav-icon">▷</span>Videoaulas</a>
+ </div>
+ <div class="nav-divider"></div>
+ <div class="nav-section">
+  <div class="nav-label">Conta</div>
+  <a href="perfil.html" class="nav-item"><span class="nav-icon">♙</span>Meu Perfil</a>
+  <a href="configuracoes.html" class="nav-item active"><span class="nav-icon">⚙</span>Configurações</a>
+  <a href="suporte.html" class="nav-item"><span class="nav-icon">◉</span>Suporte</a>
+ </div>
+ <div class="sidebar-bottom">
+  <div class="support-card">
+   <strong>Central de suporte</strong>
+   <p>Precisa de ajuda com sua conta, provas ou atividades?</p>
+   <a href="suporte.html">Acessar suporte →</a>
+  </div>
+ </div>
+</aside>
+
+<main class="main">
+<div class="container">
+ <div class="breadcrumb"><span>Portal do Aluno</span><span>›</span><span>Configurações</span></div>
+ <div class="heading">
+  <div><h1>Configurações</h1><p>Personalize sua experiência no Portal do Aluno.</p></div>
+  <div class="heading-icon">⚙</div>
+ </div>
+
+ <div class="settings-layout">
+  <nav class="settings-menu">
+   <button class="active" onclick="showPanel('general',this)"><span>⚙</span>Geral</button>
+   <button onclick="showPanel('notifications',this)"><span>♧</span>Notificações</button>
+   <button onclick="showPanel('appearance',this)"><span>◐</span>Aparência</button>
+   <button onclick="showPanel('privacy',this)"><span>♙</span>Privacidade</button>
+   <button onclick="showPanel('accessibility',this)"><span>◎</span>Acessibilidade</button>
+   <button onclick="showPanel('account',this)"><span>▣</span>Conta</button>
+  </nav>
+
+  <section class="settings-content">
+
+   <div class="panel active" id="general">
+    <div class="panel-head"><h2>Preferências gerais</h2><p>Defina algumas preferências básicas para utilizar o Portal.</p></div>
+    <div class="setting-row">
+     <div><strong>Idioma</strong><small>Idioma utilizado na plataforma.</small></div>
+     <div class="setting-control"><select data-setting="language"><option value="pt-BR">Português (Brasil)</option><option value="en">English</option><option value="es">Español</option></select></div>
+    </div>
+    <div class="setting-row">
+     <div><strong>Formato de data</strong><small>Como as datas serão apresentadas.</small></div>
+     <div class="setting-control"><select data-setting="dateFormat"><option value="br">DD/MM/AAAA</option><option value="iso">AAAA-MM-DD</option></select></div>
+    </div>
+    <div class="setting-row">
+     <div><strong>Lembrar minha sessão</strong><small>Manter preferências locais neste dispositivo.</small></div>
+     <label class="toggle"><input type="checkbox" data-setting="remember" checked><span></span></label>
+    </div>
+    <div class="notice">As preferências desta página são armazenadas localmente neste navegador. Algumas opções dependem da integração com o sistema principal.</div>
+   </div>
+
+   <div class="panel" id="notifications">
+    <div class="panel-head"><h2>Notificações</h2><p>Escolha quais avisos deseja receber. A entrega efetiva depende dos canais de notificação integrados ao Portal.</p></div>
+    <div class="setting-row">
+     <div><strong>Novas olimpíadas</strong><small>Avisos sobre inscrições e competições.</small></div>
+     <label class="toggle"><input type="checkbox" data-setting="olympiads" checked><span></span></label>
+    </div>
+    <div class="setting-row">
+     <div><strong>Resultados e notas</strong><small>Atualizações de resultados e avaliações.</small></div>
+     <label class="toggle"><input type="checkbox" data-setting="results" checked><span></span></label>
+    </div>
+    <div class="setting-row">
+     <div><strong>Certificados</strong><small>Avisos sobre certificados disponíveis.</small></div>
+     <label class="toggle"><input type="checkbox" data-setting="certificates" checked><span></span></label>
+    </div>
+    <div class="setting-row">
+     <div><strong>Novidades do Instituto</strong><small>Comunicados, projetos e oportunidades.</small></div>
+     <label class="toggle"><input type="checkbox" data-setting="news"><span></span></label>
+    </div>
+    <div class="setting-row">
+     <div><strong>Lembretes de atividades</strong><small>Datas importantes e prazos acadêmicos.</small></div>
+     <label class="toggle"><input type="checkbox" data-setting="reminders" checked><span></span></label>
+    </div>
+   </div>
+
+   <div class="panel" id="appearance">
+    <div class="panel-head"><h2>Aparência</h2><p>Personalize a apresentação visual da plataforma.</p></div>
+    <div class="setting-row">
+     <div><strong>Tema</strong><small>Escolha a aparência do Portal.</small></div>
+     <div class="setting-control"><select data-setting="theme"><option value="light">Claro</option><option value="system">Automático</option></select></div>
+    </div>
+    <div class="setting-row">
+     <div><strong>Reduzir animações</strong><small>Diminuir movimentos e transições da interface.</small></div>
+     <label class="toggle"><input type="checkbox" data-setting="reducedMotion"><span></span></label>
+    </div>
+    <div class="setting-row">
+     <div><strong>Densidade da interface</strong><small>Espaçamento dos elementos.</small></div>
+     <div class="setting-control"><select data-setting="density"><option value="comfortable">Confortável</option><option value="compact">Compacta</option></select></div>
+    </div>
+    <div class="notice">A identidade visual institucional é preservada. As opções de aparência serão aplicadas conforme os recursos disponíveis em cada página.</div>
+   </div>
+
+   <div class="panel" id="privacy">
+    <div class="panel-head"><h2>Privacidade</h2><p>Informações relacionadas à exposição e ao uso dos seus dados.</p></div>
+    <div class="setting-row">
+     <div><strong>Exibir meu nome completo</strong><small>Preferência para áreas públicas da plataforma, quando disponível.</small></div>
+     <label class="toggle"><input type="checkbox" data-setting="publicName"><span></span></label>
+    </div>
+    <div class="setting-row">
+     <div><strong>Compartilhamento de desempenho</strong><small>Preferência de exibição em recursos de comparação, se disponíveis.</small></div>
+     <label class="toggle"><input type="checkbox" data-setting="sharePerformance"><span></span></label>
+    </div>
+    <div class="setting-row">
+     <div><strong>Dados da conta</strong><small>Consulte as informações cadastradas no seu perfil.</small></div>
+     <a class="action-link" href="perfil.html">Meu perfil ↗</a>
+    </div>
+    <div class="notice">Estas opções registram preferências locais. Elas não substituem as regras de privacidade nem alteram permissões do banco de dados.</div>
+   </div>
+
+   <div class="panel" id="accessibility">
+    <div class="panel-head"><h2>Acessibilidade</h2><p>Ajuste a experiência de leitura e navegação.</p></div>
+    <div class="setting-row">
+     <div><strong>Texto maior</strong><small>Aumentar o tamanho dos textos da interface.</small></div>
+     <label class="toggle"><input type="checkbox" data-setting="largeText"><span></span></label>
+    </div>
+    <div class="setting-row">
+     <div><strong>Alto contraste</strong><small>Reforçar a distinção entre textos e fundos.</small></div>
+     <label class="toggle"><input type="checkbox" data-setting="contrast"><span></span></label>
+    </div>
+    <div class="setting-row">
+     <div><strong>Movimentos reduzidos</strong><small>Priorizar transições discretas.</small></div>
+     <label class="toggle"><input type="checkbox" data-setting="accessMotion"><span></span></label>
+    </div>
+   </div>
+
+   <div class="panel" id="account">
+    <div class="panel-head"><h2>Minha conta</h2><p>Gerencie os dados e o acesso à sua conta.</p></div>
+    <div class="profile-mini">
+     <div class="avatar" id="miniAvatar">AL</div>
+     <div><strong id="miniName">Aluno</strong><small>Estudante · Instituto Fibonacci</small></div>
+    </div>
+    <div class="setting-row">
+     <div><strong>Dados pessoais</strong><small>Nome, e-mail, telefone e informações escolares.</small></div>
+     <a class="action-link" href="perfil.html">Editar perfil</a>
+    </div>
+    <div class="setting-row">
+     <div><strong>Senha de acesso</strong><small>Gerencie suas credenciais de autenticação.</small></div>
+     <a class="action-link" href="perfil.html">Gerenciar</a>
+    </div>
+    <div class="setting-row">
+     <div><strong>Ajuda e atendimento</strong><small>Fale com a equipe de suporte.</small></div>
+     <a class="action-link" href="suporte.html">Acessar</a>
+    </div>
+    <div class="notice">A exclusão de conta, alteração de credenciais e demais operações sensíveis precisam ser realizadas pelo sistema de autenticação e atendimento institucional.</div>
+   </div>
+
+   <div class="save-bar">
+    <button class="save-btn" onclick="saveSettings()">Salvar preferências</button>
+   </div>
+  </section>
+ </div>
+</div>
+</main>
+
+<footer class="footer">
+ <div class="footer-inner">
+  <div class="footer-about">
+   <img id="footerLogo" alt="Instituto Fibonacci">
+   <h3>Instituto de Matemática Fibonacci</h3>
+   <p>Educação, ciência e oportunidades. Um ambiente dedicado ao desenvolvimento acadêmico e à formação de estudantes.</p>
+  </div>
+  <div class="footer-col">
+   <h4>Portal do Aluno</h4>
+   <a href="minhas-olimpiadas.html">Minhas Olimpíadas</a>
+   <a href="certificados.html">Certificados</a>
+   <a href="resultados.html">Resultados</a>
+   <a href="minhas-provas.html">Minhas Provas</a>
+   <a href="meus-cursos.html">Meus Cursos</a>
+  </div>
+  <div class="footer-col">
+   <h4>Acervo Acadêmico</h4>
+   <a href="simulados.html">Simulados</a>
+   <a href="banco-de-provas.html">Banco de Provas</a>
+   <a href="banco-de-questoes.html">Banco de Questões</a>
+   <a href="trilha-universitaria.html">Trilha Universitária</a>
+   <a href="videoaulas.html">Videoaulas</a>
+  </div>
+  <div class="footer-col">
+   <h4>Institucional</h4>
+   <a href="https://fibonacci.guisites.com.br/">Site institucional</a>
+   <a href="calendario.html">Calendário</a>
+   <a href="suporte.html">Central de suporte</a>
+   <a href="perfil.html">Minha conta</a>
+   <a href="configuracoes.html">Configurações</a>
+  </div>
+ </div>
+ <div class="footer-bottom">
+  <p>© 2026 Instituto de Matemática Fibonacci. Todos os direitos reservados.</p>
+  <p>Portal do Aluno · <strong>Educação que transforma.</strong></p>
+ </div>
+</footer>
+
+<script>
+document.getElementById("topLogo").src=LOGO_SRC;
+document.getElementById("footerLogo").src=LOGO_SRC;
+
+const student=JSON.parse(localStorage.getItem("studentProfile")||"{}");
+const studentName=student.name||localStorage.getItem("studentName")||"Aluno";
+const initials=studentName.trim().split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();
+document.getElementById("topName").textContent=studentName;
+document.getElementById("topAvatar").textContent=initials;
+document.getElementById("miniName").textContent=studentName;
+document.getElementById("miniAvatar").textContent=initials;
+
+function showPanel(id,button){
+ document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll(".settings-menu button").forEach(b=>b.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ button.classList.add("active");
+}
+
+const settingInputs=[...document.querySelectorAll("[data-setting]")];
+const stored=JSON.parse(localStorage.getItem("portalSettings")||"{}");
+
+settingInputs.forEach(input=>{
+ const key=input.dataset.setting;
+ if(stored[key]!==undefined){
+  if(input.type==="checkbox")input.checked=stored[key];
+  else input.value=stored[key];
+ }
+});
+
+function saveSettings(){
+ const values={};
+ settingInputs.forEach(input=>{
+  values[input.dataset.setting]=input.type==="checkbox"?input.checked:input.value;
+ });
+ localStorage.setItem("portalSettings",JSON.stringify(values));
+ alert("Preferências salvas neste dispositivo.");
+}
+
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("open");
+}
+</script>
+</body>
+</html>
