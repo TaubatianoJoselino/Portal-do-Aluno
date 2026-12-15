@@ -1,0 +1,1723 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal do Aluno | Instituto Fibonacci</title>
+
+<script>
+const LOGO_SRC = "../Instituto de Matemática Fibonacci 20261211_230010";
+</script>
+
+<style>
+:root{
+ --purple:#a241cc;
+ --purple-dark:#76239d;
+ --purple-light:#f5eafa;
+ --navy:#142544;
+ --navy2:#1c3155;
+ --ink:#151b43;
+ --muted:#71809e;
+ --bg:#f6f6fa;
+ --line:#e9eaf1;
+ --white:#fff;
+ --onmat:#2875d7;
+ --onqui:#e5aa22;
+ --onfis:#e34c55;
+ --green:#159b70;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ font-family:Inter,"Segoe UI",Arial,sans-serif;
+ background:var(--bg);
+ color:var(--ink);
+}
+
+button,input{font:inherit}
+a{text-decoration:none;color:inherit}
+svg{display:block;width:21px;height:21px;flex-shrink:0}
+
+/* HEADER / HOTBAR */
+
+.topbar{
+ min-height:82px;
+ background:linear-gradient(110deg,#7620a9,#a241cc 55%,#8525bd);
+ display:flex;
+ align-items:center;
+ padding:0 30px;
+ gap:30px;
+ position:sticky;
+ top:0;
+ z-index:100;
+ color:white;
+ box-shadow:0 4px 20px #35144b20;
+}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ min-width:235px;
+}
+
+.brand img{
+ width:53px;
+ height:53px;
+ object-fit:contain;
+ border-radius:50%;
+ background:#fff;
+}
+
+.brand-name{
+ font-size:17px;
+ font-weight:750;
+ line-height:1.12;
+ letter-spacing:-.4px;
+}
+
+.search-area{
+ flex:1;
+ max-width:570px;
+ position:relative;
+}
+
+.search-box{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ height:46px;
+ padding:0 16px;
+ background:#ffffff20;
+ border:1px solid #ffffff38;
+ border-radius:12px;
+ transition:.2s;
+}
+
+.search-box:focus-within{
+ background:white;
+ color:var(--ink);
+}
+
+.search-box input{
+ flex:1;
+ min-width:0;
+ border:0;
+ outline:0;
+ background:transparent;
+ color:inherit;
+ font-size:13px;
+}
+
+.search-box input::placeholder{color:#ffffffd9}
+.search-box:focus-within input::placeholder{color:#8790a5}
+
+.search-results{
+ display:none;
+ position:absolute;
+ top:54px;
+ left:0;
+ width:100%;
+ background:white;
+ color:var(--ink);
+ border:1px solid var(--line);
+ border-radius:12px;
+ box-shadow:0 15px 40px #101b3b20;
+ overflow:hidden;
+ z-index:150;
+}
+
+.search-results.show{display:block}
+
+.search-result{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:13px 16px;
+ border-bottom:1px solid #f0f1f5;
+ cursor:pointer;
+}
+
+.search-result:hover{background:#f8f2fb}
+
+.search-result-icon{
+ width:33px;
+ height:33px;
+ display:grid;
+ place-items:center;
+ border-radius:9px;
+ background:var(--purple-light);
+ color:var(--purple-dark);
+}
+
+.search-result strong{display:block;font-size:13px}
+.search-result small{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.search-empty{padding:18px;font-size:13px;color:var(--muted)}
+
+.header-actions{
+ margin-left:auto;
+ display:flex;
+ align-items:center;
+ gap:13px;
+}
+
+.header-icon{
+ width:40px;
+ height:40px;
+ display:grid;
+ place-items:center;
+ border:0;
+ border-radius:10px;
+ background:transparent;
+ color:white;
+ cursor:pointer;
+}
+
+.header-icon:hover{background:#ffffff20}
+
+/* SELETOR DE PERFIL */
+
+.account-menu{position:relative}
+
+.profile-selector{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ padding:11px 15px;
+ border:1px solid #ffffff30;
+ border-radius:10px;
+ color:white;
+ background:#ffffff1c;
+ font-size:13px;
+ font-weight:700;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.profile-selector:hover,
+.profile-selector.open{background:#ffffff32}
+
+.profile-selector .chevron{
+ transition:transform .2s;
+ font-size:12px;
+}
+
+.profile-selector.open .chevron{transform:rotate(180deg)}
+
+.account-dropdown{
+ display:none;
+ position:absolute;
+ top:53px;
+ right:0;
+ width:245px;
+ padding:9px;
+ background:white;
+ color:var(--ink);
+ border:1px solid var(--line);
+ border-radius:13px;
+ box-shadow:0 15px 40px #101b3b22;
+ z-index:200;
+}
+
+.account-dropdown.show{
+ display:block;
+ animation:drop .18s ease;
+}
+
+@keyframes drop{
+ from{opacity:0;transform:translateY(-5px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.account-heading{
+ padding:10px 11px;
+ border-bottom:1px solid var(--line);
+ margin-bottom:7px;
+}
+
+.account-heading strong{font-size:12px;display:block}
+.account-heading small{font-size:10px;color:var(--muted)}
+
+.account-option{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ width:100%;
+ padding:12px 11px;
+ border-radius:9px;
+ font-size:12px;
+ text-align:left;
+ border:0;
+ background:white;
+ cursor:pointer;
+}
+
+.account-option:hover{background:#f7f0fb}
+
+.account-option .option-icon{
+ width:34px;
+ height:34px;
+ display:grid;
+ place-items:center;
+ border-radius:9px;
+ background:#f2e7f8;
+ color:var(--purple-dark);
+}
+
+.account-option strong{display:block;font-size:12px}
+.account-option small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+
+.account-option.current{background:#faf5fd}
+
+.account-option .check{
+ margin-left:auto;
+ color:var(--purple);
+ font-weight:bold;
+}
+
+.profile-avatar{
+ width:42px;
+ height:42px;
+ display:grid;
+ place-items:center;
+ border-radius:50%;
+ background:white;
+ color:var(--purple);
+}
+
+/* MENU MOBILE */
+
+.mobile-toggle{
+ display:none;
+ width:37px;
+ height:37px;
+ border:0;
+ border-radius:8px;
+ background:#ffffff20;
+ color:white;
+}
+
+.layout{display:flex;min-height:calc(100vh - 82px)}
+
+.sidebar{
+ width:248px;
+ flex-shrink:0;
+ background:linear-gradient(180deg,#142544,#10203c);
+ color:white;
+ padding:20px 12px;
+ position:sticky;
+ top:82px;
+ height:calc(100vh - 82px);
+ overflow-y:auto;
+ transition:width .3s,transform .3s;
+ z-index:90;
+}
+
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:#ffffff30;border-radius:10px}
+
+.nav-heading{
+ padding:17px 14px 8px;
+ color:#8998b7;
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:1.4px;
+ text-transform:uppercase;
+}
+
+.nav-link{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ min-height:47px;
+ padding:11px 14px;
+ margin:2px 0;
+ border-radius:7px;
+ position:relative;
+ color:#e4e9f4;
+ font-size:13px;
+ transition:.2s;
+}
+
+.nav-link svg{width:20px;height:20px}
+.nav-link:hover{background:#ffffff13}
+
+.nav-link.active{background:#ffffff17;color:white}
+
+.nav-link.active:before{
+ content:"";
+ position:absolute;
+ left:-12px;
+ top:0;
+ bottom:0;
+ width:4px;
+ background:var(--purple);
+}
+
+.nav-label{flex:1}
+
+.work-tag{
+ font-size:8px;
+ font-weight:800;
+ white-space:nowrap;
+ color:#f1d9ff;
+ background:#ffffff1c;
+ padding:4px 6px;
+ border-radius:4px;
+}
+
+.collapse-btn{
+ position:absolute;
+ right:11px;
+ top:9px;
+ border:0;
+ width:26px;
+ height:26px;
+ border-radius:6px;
+ color:white;
+ background:#ffffff16;
+ cursor:pointer;
+}
+
+.sidebar.collapsed{width:76px}
+.sidebar.collapsed .nav-heading,
+.sidebar.collapsed .nav-label,
+.sidebar.collapsed .work-tag{display:none}
+.sidebar.collapsed .nav-link{justify-content:center;padding:13px 5px}
+
+/* CONTEÚDO */
+
+.main{
+ flex:1;
+ min-width:0;
+ max-width:1800px;
+ margin:auto;
+ padding:34px clamp(20px,3vw,45px) 50px;
+}
+
+.welcome{
+ display:flex;
+ justify-content:space-between;
+ align-items:flex-start;
+ gap:20px;
+ margin-bottom:26px;
+}
+
+.eyebrow{
+ font-size:11px;
+ font-weight:800;
+ color:#7481a2;
+ letter-spacing:1px;
+ text-transform:uppercase;
+}
+
+.welcome h1{
+ font-size:37px;
+ letter-spacing:-1.4px;
+ margin:9px 0;
+ color:#10173e;
+}
+
+.welcome p{
+ color:#697899;
+ font-size:14px;
+ line-height:1.65;
+ max-width:720px;
+}
+
+.date-chip{
+ border:1px solid var(--line);
+ background:white;
+ padding:11px 15px;
+ border-radius:10px;
+ color:#65718d;
+ font-size:12px;
+ white-space:nowrap;
+}
+
+/* INDICADORES */
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:15px;
+ margin:27px 0 20px;
+}
+
+.stat{
+ background:white;
+ border:1px solid var(--line);
+ border-radius:12px;
+ min-height:115px;
+ padding:18px;
+ display:flex;
+ align-items:center;
+ gap:15px;
+ transition:.2s;
+}
+
+.stat:hover{
+ transform:translateY(-3px);
+ box-shadow:0 9px 23px #1b24430d;
+}
+
+.stat-icon{
+ width:47px;
+ height:47px;
+ flex-shrink:0;
+ display:grid;
+ place-items:center;
+ border-radius:11px;
+}
+
+.stat-icon svg{
+ width:25px;
+ height:25px;
+ stroke:currentColor;
+ fill:none;
+ stroke-width:1.8;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+
+.stat-purple .stat-icon{background:#f1e6f8;color:#922cc1}
+.stat-blue .stat-icon{background:#e9f1fc;color:#2875d7}
+.stat-green .stat-icon{background:#e7f6ef;color:#159b70}
+.stat-orange .stat-icon{background:#fff1e8;color:#d66b25}
+
+.stat-number{font-size:30px;font-weight:800;letter-spacing:-1px}
+.stat-label{font-size:11px;color:var(--muted);font-weight:650;margin-top:4px}
+
+/* PAINÉIS */
+
+.content-grid{
+ display:grid;
+ grid-template-columns:minmax(0,1.35fr) minmax(300px,.95fr);
+ gap:18px;
+}
+
+.panel{
+ background:white;
+ border:1px solid var(--line);
+ border-radius:12px;
+ overflow:hidden;
+}
+
+.panel-header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ padding:16px 19px;
+ border-bottom:1px solid #eef0f5;
+}
+
+.panel-header h2{font-size:15px;font-weight:750}
+.panel-header a{color:var(--purple-dark);font-size:11px;font-weight:700;white-space:nowrap}
+.panel-body{padding:13px 18px}
+
+.progress-item{
+ padding:13px 2px 16px;
+ border-bottom:1px solid #eff0f5;
+}
+
+.progress-item:last-child{border:0}
+
+.progress-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:10px;
+ font-size:13px;
+}
+
+.progress-name{display:flex;align-items:center;gap:9px;font-weight:750}
+
+.olymp-dot{width:9px;height:9px;border-radius:50%}
+
+.progress-track{
+ height:9px;
+ width:100%;
+ border-radius:20px;
+ background:#eef0f5;
+ overflow:hidden;
+}
+
+.progress-fill{
+ height:100%;
+ width:var(--value);
+ border-radius:20px;
+ animation:grow 1.1s ease;
+}
+
+@keyframes grow{from{width:0}to{width:var(--value)}}
+
+.onmat{background:var(--onmat)}
+.onqui{background:var(--onqui)}
+.onfis{background:var(--onfis)}
+
+.activity{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ padding:11px;
+ margin-bottom:9px;
+ background:#fafaff;
+ border:1px solid #f0f0f6;
+ border-radius:9px;
+}
+
+.activity-date{
+ width:49px;
+ min-width:49px;
+ height:51px;
+ border-radius:9px;
+ display:grid;
+ place-content:center;
+ text-align:center;
+ background:#f0eafa;
+ color:var(--purple-dark);
+ font-size:20px;
+ font-weight:800;
+}
+
+.activity-date small{font-size:9px;margin-top:3px}
+.activity-info strong{font-size:12px;display:block;margin-bottom:5px}
+.activity-info span{font-size:11px;color:#77829e}
+
+/* ACESSOS */
+
+.section-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin:30px 0 15px;
+}
+
+.section-heading h2{font-size:19px;letter-spacing:-.5px}
+.section-heading a{font-size:11px;color:var(--purple-dark);font-weight:700}
+
+.quick-grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:14px;
+}
+
+.quick-card{
+ display:flex;
+ flex-direction:column;
+ min-height:165px;
+ padding:17px;
+ background:white;
+ border:1px solid #e8eaf1;
+ border-radius:12px;
+ position:relative;
+ overflow:hidden;
+ transition:.2s;
+}
+
+.quick-card:hover{
+ transform:translateY(-4px);
+ box-shadow:0 12px 25px #1a20420e;
+ border-color:#d9c4e7;
+}
+
+.quick-card:after{
+ content:"";
+ position:absolute;
+ left:0;
+ bottom:0;
+ width:100%;
+ height:3px;
+ background:var(--card-color,var(--purple));
+ transform:scaleX(0);
+ transform-origin:left;
+ transition:.25s;
+}
+
+.quick-card:hover:after{transform:scaleX(1)}
+
+.quick-icon{
+ width:42px;
+ height:42px;
+ display:grid;
+ place-items:center;
+ border-radius:10px;
+ margin-bottom:13px;
+ color:var(--card-color,var(--purple));
+ background:var(--card-bg,#f3eafa);
+}
+
+.quick-icon svg{
+ width:22px;
+ height:22px;
+ stroke:currentColor;
+ fill:none;
+ stroke-width:1.8;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+
+.quick-card strong{font-size:13px;font-weight:750;margin-bottom:7px}
+.quick-card p{font-size:10px;color:#77829d;line-height:1.5}
+.quick-arrow{margin-top:auto;padding-top:12px;font-size:10px;color:var(--card-color,var(--purple));font-weight:750}
+
+/* PAINÉIS INFERIORES */
+
+.lower-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:18px;
+ margin-top:20px;
+}
+
+.material{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:12px 3px;
+ border-bottom:1px solid #eff0f5;
+}
+
+.material:last-child{border:0}
+
+.material-icon{
+ width:38px;
+ height:40px;
+ display:grid;
+ place-items:center;
+ flex-shrink:0;
+ background:#f1eafa;
+ color:var(--purple-dark);
+ border-radius:8px;
+ font-size:11px;
+ font-weight:850;
+}
+
+.material-info{flex:1;min-width:0}
+.material-info strong{display:block;font-size:12px;margin-bottom:4px}
+.material-info small{font-size:10px;color:#7d87a1}
+.material a{color:var(--purple);font-size:11px;font-weight:750}
+
+.announcement{
+ padding:13px;
+ margin-bottom:10px;
+ border-radius:9px;
+ background:#faf8fc;
+ border-left:3px solid var(--purple);
+}
+
+.announcement strong{display:block;font-size:12px;margin-bottom:5px}
+.announcement p{font-size:11px;color:#77829d;line-height:1.55}
+
+/* FOOTER INSTITUCIONAL */
+
+.footer{
+ margin-top:43px;
+ background:#142544;
+ color:#e8eaf3;
+ border-radius:13px;
+ overflow:hidden;
+}
+
+.footer-main{
+ padding:32px 30px;
+ display:grid;
+ grid-template-columns:1.5fr 1fr 1fr 1.1fr;
+ gap:28px;
+}
+
+.footer-brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ margin-bottom:14px;
+}
+
+.footer-logo{
+ width:49px;
+ height:49px;
+ object-fit:contain;
+ border-radius:50%;
+ background:white;
+}
+
+.footer-brand strong{font-size:14px;line-height:1.2}
+
+.footer-description{
+ max-width:280px;
+ color:#b4bfd3;
+ font-size:11px;
+ line-height:1.8;
+}
+
+.footer-column h3{
+ color:white;
+ font-size:12px;
+ margin-bottom:15px;
+ letter-spacing:.3px;
+}
+
+.footer-column a{
+ display:block;
+ color:#b9c4d9;
+ font-size:11px;
+ margin:11px 0;
+ transition:.2s;
+}
+
+.footer-column a:hover{color:#fff;padding-left:3px}
+
+.footer-contact{
+ display:flex;
+ flex-direction:column;
+ gap:11px;
+ color:#b9c4d9;
+ font-size:11px;
+}
+
+.footer-contact a:hover{color:white}
+
+.footer-social{
+ display:flex;
+ gap:8px;
+ margin-top:17px;
+}
+
+.footer-social a{
+ width:32px;
+ height:32px;
+ display:grid;
+ place-items:center;
+ border:1px solid #ffffff28;
+ border-radius:8px;
+ color:white;
+ font-size:12px;
+ transition:.2s;
+}
+
+.footer-social a:hover{
+ background:var(--purple);
+ border-color:var(--purple);
+}
+
+.footer-bottom{
+ border-top:1px solid #ffffff1c;
+ padding:16px 30px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ color:#aab6cc;
+ font-size:10px;
+}
+
+.footer-bottom strong{color:white}
+
+/* PESQUISA */
+
+.searchable.search-hidden{display:none!important}
+
+.search-feedback{
+ display:none;
+ margin:0 0 18px;
+ padding:13px 16px;
+ background:white;
+ border:1px solid var(--line);
+ border-radius:9px;
+ color:#687596;
+ font-size:12px;
+}
+
+.search-feedback.show{display:block}
+
+.no-results{
+ display:none;
+ padding:35px 20px;
+ text-align:center;
+ color:#77829d;
+ background:white;
+ border-radius:12px;
+ border:1px dashed #d5d8e4;
+}
+
+.no-results.show{display:block}
+
+/* MOBILE */
+
+.mobile-overlay{display:none}
+
+@media(max-width:1100px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .quick-grid{grid-template-columns:repeat(2,1fr)}
+ .footer-main{grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:760px){
+ .topbar{min-height:68px;padding:0 12px;gap:10px}
+ .mobile-toggle{display:grid;place-items:center}
+ .brand{min-width:auto;gap:7px}
+ .brand img{width:39px;height:39px}
+ .brand-name{font-size:12px}
+ .search-box{height:39px;padding:0 10px;gap:7px}
+ .search-box input{font-size:11px}
+ .search-box svg{width:17px}
+ .header-actions{display:none}
+ .layout{min-height:calc(100vh - 68px)}
+ .sidebar{
+  position:fixed;
+  top:68px;
+  left:0;
+  bottom:0;
+  width:min(83vw,310px);
+  height:auto;
+  transform:translateX(-105%);
+  transition:transform .3s;
+  box-shadow:10px 0 30px #101a3d30;
+ }
+ .sidebar.open{transform:translateX(0)}
+ .sidebar.collapsed{width:min(83vw,310px)}
+ .sidebar.collapsed .nav-heading,
+ .sidebar.collapsed .nav-label,
+ .sidebar.collapsed .work-tag{display:block}
+ .sidebar.collapsed .nav-link{justify-content:flex-start;padding:11px 14px}
+ .collapse-btn{display:none}
+ .mobile-overlay.show{
+  display:block;
+  position:fixed;
+  inset:68px 0 0;
+  background:#101a3d75;
+  z-index:80;
+ }
+ .main{padding:22px 14px 32px}
+ .welcome{display:block}
+ .welcome h1{font-size:30px}
+ .welcome p{font-size:13px}
+ .date-chip{display:inline-block;margin-top:12px}
+ .content-grid{grid-template-columns:1fr}
+ .stats{gap:10px}
+ .stat{padding:12px;min-height:98px;gap:9px}
+ .stat-icon{width:36px;height:36px}
+ .stat-icon svg{width:21px;height:21px}
+ .stat-number{font-size:25px}
+ .stat-label{font-size:9px}
+ .quick-grid{gap:10px}
+ .quick-card{min-height:155px;padding:13px}
+ .quick-card strong{font-size:12px}
+ .quick-card p{font-size:10px}
+ .lower-grid{grid-template-columns:1fr}
+ .panel-header{padding:14px}
+ .panel-header h2{font-size:13px}
+ .footer-main{padding:24px 19px;gap:23px}
+ .footer-bottom{padding:15px 19px;flex-direction:column;align-items:flex-start}
+}
+
+@media(max-width:390px){
+ .brand-name{display:none}
+ .quick-card{padding:11px}
+}
+</style>
+</head>
+
+  <!-- LOGO UNIVERSAL — INSTITUTO FIBONACCI -->
+
+<script>
+const FIBONACCI_LOGO_SRC = "logo.jpg";
+</script>
+
+<style id="fibonacci-logo-style">
+.fibonacci-brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  flex-shrink: 0 !important;
+}
+
+.fibonacci-logo {
+  width: 44px !important;
+  height: 44px !important;
+  object-fit: contain !important;
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+
+@media(max-width:600px) {
+  .fibonacci-logo {
+    width: 38px !important;
+    height: 38px !important;
+  }
+}
+</style>
+
+<script id="fibonacci-logo-script">
+(function () {
+  function aplicarLogoFibonacci() {
+    const seletores = [
+      ".topbar .brand",
+      ".topbar .logo",
+      ".topbar .brand-area",
+      ".hotbar .brand",
+      ".hotbar .logo",
+      "header .brand",
+      "header .logo",
+      ".navbar-brand"
+    ];
+
+    let container = null;
+
+    for (const seletor of seletores) {
+      container = document.querySelector(seletor);
+      if (container) break;
+    }
+
+    if (!container) return;
+
+    container.classList.add("fibonacci-brand");
+
+    let logo = container.querySelector(".fibonacci-logo");
+
+    if (!logo) {
+      logo = document.createElement("img");
+      logo.className = "fibonacci-logo";
+      logo.alt = "Instituto Fibonacci";
+      container.prepend(logo);
+    }
+
+    logo.src = FIBONACCI_LOGO_SRC;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", aplicarLogoFibonacci);
+  } else {
+    aplicarLogoFibonacci();
+  }
+})();
+</script>
+
+<!-- FIM LOGO UNIVERSAL -->
+
+<body>
+
+<header class="topbar">
+
+<button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg>
+</button>
+
+<a href="index.html" class="brand">
+<img class="brand-logo" alt="Instituto Fibonacci">
+<div class="brand-name">Instituto<br>Fibonacci</div>
+</a>
+
+<div class="search-area">
+<div class="search-box">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<circle cx="11" cy="11" r="7"/>
+<path d="m16 16 5 5"/>
+</svg>
+<input id="searchInput" type="search" placeholder="Buscar no portal..." autocomplete="off">
+</div>
+<div class="search-results" id="searchResults"></div>
+</div>
+
+<div class="header-actions">
+
+<button class="header-icon" aria-label="Notificações">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+<path d="M10 21h4"/>
+</svg>
+</button>
+
+<div class="account-menu">
+<button class="profile-selector" id="profileSelector" aria-expanded="false">
+<span id="currentProfile">Estudante</span>
+<span class="chevron">⌄</span>
+</button>
+
+<div class="account-dropdown" id="accountDropdown">
+<div class="account-heading">
+<strong>Alternar ambiente</strong>
+<small>Selecione o perfil que deseja acessar.</small>
+</div>
+
+<div class="account-option current">
+<div class="option-icon">♙</div>
+<div>
+<strong>Estudante</strong>
+<small>Portal do estudante</small>
+</div>
+<span class="check">✓</span>
+</div>
+
+<a href="portal-educador.html" class="account-option">
+<div class="option-icon">♧</div>
+<div>
+<strong>Educador</strong>
+<small>Acessar ambiente do educador</small>
+</div>
+</a>
+</div>
+</div>
+
+<a href="perfil.html" class="profile-avatar" aria-label="Meu perfil">
+<svg viewBox="0 0 24 24" fill="currentColor">
+<circle cx="12" cy="8" r="5"/>
+<path d="M3 22a9 9 0 0 1 18 0z"/>
+</svg>
+</a>
+
+</div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+
+<button class="collapse-btn" id="collapseBtn">‹</button>
+
+<div class="nav-heading">Portal</div>
+
+<a href="index.html" class="nav-link active">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/>
+</svg>
+<span class="nav-label">Dashboard</span>
+</a>
+
+<div class="nav-heading">Minha jornada</div>
+
+<a href="minhas-olimpiadas.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<path d="M8 4h8v4a4 4 0 0 1-8 0z"/>
+<path d="M8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 0v5m-4 4h8m-6-4h4"/>
+</svg>
+<span class="nav-label">Minhas Olimpíadas</span>
+</a>
+
+<a href="meus-cursos.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H12v17H5.5A2.5 2.5 0 0 0 3 22z"/>
+<path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H12v17h6.5a2.5 2.5 0 0 1 2.5 2z"/>
+</svg>
+<span class="nav-label">Meus Cursos</span>
+</a>
+
+<a href="certificados.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<rect x="4" y="3" width="16" height="18" rx="2"/>
+<path d="M8 8h8M8 12h5"/>
+<circle cx="16" cy="16" r="2"/>
+</svg>
+<span class="nav-label">Certificados</span>
+</a>
+
+<a href="resultados.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<path d="M4 20V12h4v8zM10 20V5h4v15zM16 20V9h4v11z"/>
+</svg>
+<span class="nav-label">Resultados</span>
+</a>
+
+<a href="minhas-provas.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+<path d="M14 3v5h5M8 12h8M8 16h8"/>
+</svg>
+<span class="nav-label">Minhas Provas</span>
+</a>
+
+<div class="nav-heading">Acervo acadêmico</div>
+
+<a href="simulados.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<rect x="4" y="3" width="16" height="18" rx="2"/>
+<path d="M8 8h8M8 12h2m3 0h3M8 16h8"/>
+</svg>
+<span class="nav-label">Simulados</span>
+<span class="work-tag">EM OBRAS</span>
+</a>
+
+<a href="banco-de-provas.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<path d="M4 3h16v18H4zM8 8h8M8 12h8M8 16h5"/>
+</svg>
+<span class="nav-label">Banco de Provas</span>
+<span class="work-tag">EM OBRAS</span>
+</a>
+
+<a href="banco-de-questoes.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<path d="M5 5h14M5 12h14M5 19h14"/>
+<circle cx="3" cy="5" r="1"/>
+<circle cx="3" cy="12" r="1"/>
+<circle cx="3" cy="19" r="1"/>
+</svg>
+<span class="nav-label">Banco de Questões</span>
+<span class="work-tag">EM OBRAS</span>
+</a>
+
+<a href="trilha-universitaria.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<path d="m2 9 10-6 10 6-10 6zM5 11v6l7 4 7-4v-6"/>
+</svg>
+<span class="nav-label">Trilha Universitária</span>
+<span class="work-tag">EM OBRAS</span>
+</a>
+
+<a href="calendario.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<rect x="3" y="5" width="18" height="16" rx="2"/>
+<path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2"/>
+</svg>
+<span class="nav-label">Calendário</span>
+<span class="work-tag">EM OBRAS</span>
+</a>
+
+<a href="videoaulas.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<rect x="3" y="4" width="18" height="16" rx="2"/>
+<path d="m10 8 6 4-6 4z"/>
+</svg>
+<span class="nav-label">Videoaulas</span>
+<span class="work-tag">EM OBRAS</span>
+</a>
+
+<div class="nav-heading">Conta</div>
+
+<a href="perfil.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<circle cx="12" cy="8" r="4"/>
+<path d="M4 21a8 8 0 0 1 16 0"/>
+</svg>
+<span class="nav-label">Meu Perfil</span>
+</a>
+
+<a href="configuracoes.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<circle cx="12" cy="12" r="3"/>
+<path d="M19 13l2 1-2 4-2-1-2 2v2h-5v-2l-2-2-2 1-2-4 2-1v-2l-2-1 2-4 2 1 2-2V5h5v2l2 2 2-1 2 4-2 1z"/>
+</svg>
+<span class="nav-label">Configurações</span>
+</a>
+
+<a href="suporte.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<circle cx="12" cy="12" r="9"/>
+<path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01"/>
+</svg>
+<span class="nav-label">Suporte</span>
+</a>
+
+</aside>
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<main class="main" id="dashboard">
+
+<div class="search-feedback" id="searchFeedback"></div>
+<div class="no-results" id="noResults">
+Nenhum conteúdo encontrado. Tente pesquisar por outro termo.
+</div>
+
+<section class="welcome searchable">
+<div>
+<div class="eyebrow">Bem-vindo(a) ao portal</div>
+<h1>Olá, Estudante!</h1>
+<p>Acompanhe suas inscrições, consulte seus resultados, acesse materiais acadêmicos e explore novas oportunidades.</p>
+</div>
+<div class="date-chip" id="currentDate"></div>
+</section>
+
+<section class="stats">
+
+<div class="stat stat-purple searchable" data-search="olimpíadas inscritas inscrições">
+<div class="stat-icon">
+<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h4M8 16h6"/></svg>
+</div>
+<div><div class="stat-number">03</div><div class="stat-label">Olimpíadas inscritas</div></div>
+</div>
+
+<div class="stat stat-blue searchable" data-search="em andamento atividades">
+<div class="stat-icon">
+<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>
+</div>
+<div><div class="stat-number">02</div><div class="stat-label">Em andamento</div></div>
+</div>
+
+<div class="stat stat-green searchable" data-search="concluídas atividades">
+<div class="stat-icon"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></div>
+<div><div class="stat-number">04</div><div class="stat-label">Atividades concluídas</div></div>
+</div>
+
+<div class="stat stat-orange searchable" data-search="certificados premiações medalhas">
+<div class="stat-icon">
+<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="13" rx="2"/><path d="M8 7h8M8 11h5"/><circle cx="16" cy="17" r="3"/><path d="m14 20-1 3 3-1 3 1-1-3"/></svg>
+</div>
+<div><div class="stat-number">01</div><div class="stat-label">Certificados disponíveis</div></div>
+</div>
+
+</section>
+
+<section class="content-grid">
+
+<div class="panel searchable" data-search="progresso olimpíadas ONMat ONFis ONQui matemática física química">
+<div class="panel-header">
+<h2>Meu progresso</h2>
+<a href="minhas-olimpiadas.html">Ver todas as Olimpíadas →</a>
+</div>
+<div class="panel-body">
+
+<div class="progress-item">
+<div class="progress-top">
+<div class="progress-name"><span class="olymp-dot" style="background:var(--onmat)"></span>ONMat 2026</div>
+<strong style="color:var(--onmat)">75%</strong>
+</div>
+<div class="progress-track"><div class="progress-fill onmat" style="--value:75%"></div></div>
+</div>
+
+<div class="progress-item">
+<div class="progress-top">
+<div class="progress-name"><span class="olymp-dot" style="background:var(--onfis)"></span>ONFis 2026</div>
+<strong style="color:var(--onfis)">40%</strong>
+</div>
+<div class="progress-track"><div class="progress-fill onfis" style="--value:40%"></div></div>
+</div>
+
+<div class="progress-item">
+<div class="progress-top">
+<div class="progress-name"><span class="olymp-dot" style="background:var(--onqui)"></span>ONQui 2026</div>
+<strong style="color:#b18410">100%</strong>
+</div>
+<div class="progress-track"><div class="progress-fill onqui" style="--value:100%"></div></div>
+</div>
+
+</div>
+</div>
+
+<div class="panel searchable" data-search="próximas atividades calendário provas resultados">
+<div class="panel-header">
+<h2>Próximas atividades</h2>
+<a href="calendario.html">Ver calendário →</a>
+</div>
+<div class="panel-body">
+
+<div class="activity">
+<div class="activity-date">05<small>SET</small></div>
+<div class="activity-info"><strong>Prova — ONMat 2026</strong><span>08h às 18h</span></div>
+</div>
+
+<div class="activity">
+<div class="activity-date">13<small>SET</small></div>
+<div class="activity-info"><strong>Divulgação dos resultados</strong><span>A partir das 14h</span></div>
+</div>
+
+<div class="activity">
+<div class="activity-date">21<small>SET</small></div>
+<div class="activity-info"><strong>Encerramento — ONFis</strong><span>Até 23h59</span></div>
+</div>
+
+</div>
+</div>
+
+</section>
+
+<div class="section-heading">
+<h2>Acesse o portal</h2>
+<a href="calendario.html">Explorar recursos →</a>
+</div>
+
+<section class="quick-grid">
+
+<a href="simulados.html" class="quick-card searchable" style="--card-color:#a241cc;--card-bg:#f3eafa" data-search="simulados prática provas exercícios">
+<div class="quick-icon"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h2m3 0h3M8 16h8"/></svg></div>
+<strong>Simulados</strong>
+<p>Resolva avaliações e acompanhe seu desempenho em diferentes olimpíadas e vestibulares.</p>
+<div class="quick-arrow">Acessar simulados →</div>
+</a>
+
+<a href="banco-de-provas.html" class="quick-card searchable" style="--card-color:#2875d7;--card-bg:#eaf2fc" data-search="banco provas PDFs gabaritos">
+<div class="quick-icon"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5M8 12h8M8 16h8"/></svg></div>
+<strong>Banco de Provas</strong>
+<p>Explore provas anteriores, gabaritos e documentos de olimpíadas e processos seletivos.</p>
+<div class="quick-arrow">Consultar acervo →</div>
+</a>
+
+<a href="banco-de-questoes.html" class="quick-card searchable" style="--card-color:#159b70;--card-bg:#e8f6ef" data-search="banco questões exercícios disciplinas matérias">
+<div class="quick-icon"><svg viewBox="0 0 24 24"><path d="M5 5h14M5 12h14M5 19h14"/><circle cx="3" cy="5" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="3" cy="19" r="1"/></svg></div>
+<strong>Banco de Questões</strong>
+<p>Encontre exercícios por matéria, conteúdo, instituição, ano e nível de dificuldade.</p>
+<div class="quick-arrow">Explorar questões →</div>
+</a>
+
+<a href="trilha-universitaria.html" class="quick-card searchable" style="--card-color:#d49a20;--card-bg:#fff5df" data-search="trilha universitária universidades vestibulares cursos">
+<div class="quick-icon"><svg viewBox="0 0 24 24"><path d="m2 9 10-6 10 6-10 6zM5 11v6l7 4 7-4v-6M22 9v7"/></svg></div>
+<strong>Trilha Universitária</strong>
+<p>Conheça universidades, cursos, vestibulares e oportunidades de ingresso.</p>
+<div class="quick-arrow">Conhecer universidades →</div>
+</a>
+
+<a href="calendario.html" class="quick-card searchable" style="--card-color:#e34c55;--card-bg:#fcecee" data-search="calendário datas olimpíadas vestibulares">
+<div class="quick-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2"/></svg></div>
+<strong>Calendário</strong>
+<p>Acompanhe datas, inscrições, provas e resultados de olimpíadas e vestibulares.</p>
+<div class="quick-arrow">Consultar calendário →</div>
+</a>
+
+<a href="videoaulas.html" class="quick-card searchable" style="--card-color:#7656b5;--card-bg:#f0ecf9" data-search="videoaulas vídeos aulas módulos">
+<div class="quick-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 8 6 4-6 4z"/></svg></div>
+<strong>Videoaulas</strong>
+<p>Módulos de aprendizagem, conteúdos e aulas organizadas por disciplina.</p>
+<div class="quick-arrow">Conhecer módulos →</div>
+</a>
+
+<a href="certificados.html" class="quick-card searchable" style="--card-color:#c58b22;--card-bg:#fff5df" data-search="certificados premiações medalhas documentos">
+<div class="quick-icon"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="13" rx="2"/><path d="M8 7h8M8 11h5"/><circle cx="16" cy="17" r="3"/><path d="m14 20-1 3 3-1 3 1-1-3"/></svg></div>
+<strong>Certificados</strong>
+<p>Consulte e acesse seus certificados e documentos de premiação.</p>
+<div class="quick-arrow">Acessar certificados →</div>
+</a>
+
+<a href="minhas-provas.html" class="quick-card searchable" style="--card-color:#327f91;--card-bg:#e9f4f5" data-search="minhas provas histórico avaliações realizadas">
+<div class="quick-icon"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5M8 12h8M8 16h5"/></svg></div>
+<strong>Minhas Provas</strong>
+<p>Consulte seu histórico de avaliações, tentativas e resultados individuais.</p>
+<div class="quick-arrow">Ver histórico →</div>
+</a>
+
+</section>
+
+<section class="lower-grid">
+
+<div class="panel searchable" data-search="materiais recentes documentos acervo acadêmico">
+<div class="panel-header">
+<h2>Materiais recentes</h2>
+<a href="banco-de-provas.html">Acessar acervo →</a>
+</div>
+<div class="panel-body">
+
+<div class="material">
+<div class="material-icon">PDF</div>
+<div class="material-info"><strong>Provas anteriores — ONMat</strong><small>Banco de provas · Matemática</small></div>
+<a href="banco-de-provas.html">Ver →</a>
+</div>
+
+<div class="material">
+<div class="material-icon">PDF</div>
+<div class="material-info"><strong>Material de preparação — ONFis</strong><small>Acervo acadêmico · Física</small></div>
+<a href="banco-de-provas.html">Ver →</a>
+</div>
+
+<div class="material">
+<div class="material-icon">PDF</div>
+<div class="material-info"><strong>Gabaritos e resoluções</strong><small>Documentos acadêmicos</small></div>
+<a href="banco-de-provas.html">Ver →</a>
+</div>
+
+</div>
+</div>
+
+<div class="panel searchable" data-search="comunicados novidades avisos instituto">
+<div class="panel-header">
+<h2>Comunicados</h2>
+<a href="suporte.html">Mais informações →</a>
+</div>
+<div class="panel-body">
+
+<div class="announcement">
+<strong>Atualizações do Portal do Aluno</strong>
+<p>Novos recursos acadêmicos estão sendo preparados para ampliar as ferramentas disponíveis aos estudantes.</p>
+</div>
+
+<div class="announcement">
+<strong>Consulte seus certificados</strong>
+<p>Os documentos de premiação ficam disponíveis na área de certificados, conforme a elegibilidade.</p>
+</div>
+
+<div class="announcement">
+<strong>Acompanhe suas olimpíadas</strong>
+<p>Consulte suas inscrições, etapas e informações na área Minhas Olimpíadas.</p>
+</div>
+
+</div>
+</div>
+
+</section>
+
+<!-- FOOTER INSTITUCIONAL -->
+
+<footer class="footer">
+
+<div class="footer-main">
+
+<div>
+<div class="footer-brand">
+<img class="footer-logo brand-logo" alt="Logo Instituto Fibonacci">
+<strong>Instituto de Matemática<br>Fibonacci</strong>
+</div>
+<p class="footer-description">
+Educação matemática como instrumento de transformação social. Conhecimento, oportunidades e desenvolvimento acadêmico para estudantes de todo o Brasil.
+</p>
+<div class="footer-social">
+<a href="https://www.instagram.com/institutofibonacci_/" target="_blank" rel="noopener" aria-label="Instagram">ig</a>
+<a href="https://instfibonacci.com.br/" target="_blank" rel="noopener" aria-label="Site institucional">↗</a>
+</div>
+</div>
+
+<div class="footer-column">
+<h3>Portal do Aluno</h3>
+<a href="minhas-olimpiadas.html">Minhas Olimpíadas</a>
+<a href="certificados.html">Certificados</a>
+<a href="resultados.html">Resultados</a>
+<a href="minhas-provas.html">Minhas Provas</a>
+</div>
+
+<div class="footer-column">
+<h3>Acervo Acadêmico</h3>
+<a href="simulados.html">Simulados</a>
+<a href="banco-de-provas.html">Banco de Provas</a>
+<a href="banco-de-questoes.html">Banco de Questões</a>
+<a href="trilha-universitaria.html">Trilha Universitária</a>
+</div>
+
+<div class="footer-column">
+<h3>Institucional</h3>
+<div class="footer-contact">
+<a href="https://instfibonacci.com.br/" target="_blank" rel="noopener">Site institucional</a>
+<a href="https://www.instagram.com/institutofibonacci_/" target="_blank" rel="noopener">@institutofibonacci_</a>
+<a href="tel:+5512996745177">(12) 99674-5177</a>
+<a href="https://wa.me/5512996745177" target="_blank" rel="noopener">Atendimento pelo WhatsApp</a>
+<a href="suporte.html">Central de suporte</a>
+</div>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+<span>© <span id="year"></span> <strong>Instituto de Matemática Fibonacci.</strong> Todos os direitos reservados.</span>
+<span>Portal do Aluno · Educação que transforma.</span>
+</div>
+
+</footer>
+
+</main>
+</div>
+
+<script>
+
+/* APLICAÇÃO DA LOGO */
+document.querySelectorAll(".brand-logo").forEach(img=>{
+ img.src=LOGO_SRC;
+});
+
+/* MENU LATERAL */
+
+const sidebar=document.getElementById("sidebar");
+const mobileToggle=document.getElementById("mobileToggle");
+const collapseBtn=document.getElementById("collapseBtn");
+const mobileOverlay=document.getElementById("mobileOverlay");
+
+function isMobile(){return window.innerWidth<=760}
+
+mobileToggle.addEventListener("click",()=>{
+ sidebar.classList.toggle("open");
+ mobileOverlay.classList.toggle("show");
+});
+
+mobileOverlay.addEventListener("click",()=>{
+ sidebar.classList.remove("open");
+ mobileOverlay.classList.remove("show");
+});
+
+collapseBtn.addEventListener("click",()=>{
+ if(!isMobile()){
+  sidebar.classList.toggle("collapsed");
+  collapseBtn.textContent=sidebar.classList.contains("collapsed")?"›":"‹";
+ }
+});
+
+window.addEventListener("resize",()=>{
+ if(!isMobile()){
+  sidebar.classList.remove("open");
+  mobileOverlay.classList.remove("show");
+ }
+});
+
+/* SELETOR DE PERFIL */
+
+const profileSelector=document.getElementById("profileSelector");
+const accountDropdown=document.getElementById("accountDropdown");
+
+profileSelector.addEventListener("click",()=>{
+ const opened=accountDropdown.classList.toggle("show");
+ profileSelector.classList.toggle("open",opened);
+ profileSelector.setAttribute("aria-expanded",opened);
+});
+
+document.addEventListener("click",e=>{
+ if(!e.target.closest(".account-menu")){
+  accountDropdown.classList.remove("show");
+  profileSelector.classList.remove("open");
+  profileSelector.setAttribute("aria-expanded","false");
+ }
+});
+
+/* DATA E RODAPÉ */
+
+document.getElementById("currentDate").textContent=
+ new Date().toLocaleDateString("pt-BR",{
+  weekday:"long",
+  day:"2-digit",
+  month:"long",
+  year:"numeric"
+ });
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+/* PESQUISA FUNCIONAL */
+
+const input=document.getElementById("searchInput");
+const results=document.getElementById("searchResults");
+const feedback=document.getElementById("searchFeedback");
+const noResults=document.getElementById("noResults");
+const main=document.getElementById("dashboard");
+
+function normalize(text){
+ return text.normalize("NFD")
+  .replace(/[\u0300-\u036f]/g,"")
+  .toLowerCase();
+}
+
+function getSearchItems(){
+ return [...main.querySelectorAll(".searchable")].map((el,index)=>({
+  el,
+  index,
+  title:(el.querySelector("h2,h1,strong")?.innerText||
+         el.innerText.trim().split("\n")[0]).trim(),
+  content:el.innerText+" "+(el.dataset.search||"")
+ }));
+}
+
+function performSearch(value){
+ const term=normalize(value.trim());
+ const items=getSearchItems();
+ let matches=0;
+
+ items.forEach(item=>{
+  const found=!term||normalize(item.content).includes(term);
+  item.el.classList.toggle("search-hidden",!found);
+  if(found)matches++;
+ });
+
+ feedback.classList.toggle("show",!!term);
+ noResults.classList.toggle("show",!!term&&matches===0);
+
+ feedback.textContent=term?
+  `${matches} seção(ões) encontrada(s) para "${value}".`:"";
+
+ return items.filter(item=>
+  term&&normalize(item.content).includes(term)
+ );
+}
+
+function showSuggestions(value){
+ const term=normalize(value.trim());
+
+ if(!term){
+  results.classList.remove("show");
+  results.innerHTML="";
+  performSearch("");
+  return;
+ }
+
+ const matches=performSearch(value).slice(0,7);
+ results.innerHTML="";
+
+ if(!matches.length){
+  results.innerHTML='<div class="search-empty">Nenhum resultado encontrado.</div>';
+ }else{
+  matches.forEach(item=>{
+   const button=document.createElement("div");
+   button.className="search-result";
+   button.setAttribute("role","button");
+   button.tabIndex=0;
+
+   const icon=document.createElement("div");
+   icon.className="search-result-icon";
+   icon.textContent="↗";
+
+   const content=document.createElement("div");
+   const title=document.createElement("strong");
+   title.textContent=item.title;
+
+   const subtitle=document.createElement("small");
+   subtitle.textContent=item.content.trim().replace(/\s+/g," ").slice(0,85);
+
+   content.append(title,subtitle);
+   button.append(icon,content);
+
+   const navigate=()=>{
+    results.classList.remove("show");
+    item.el.scrollIntoView({behavior:"smooth",block:"center"});
+    item.el.style.outline="2px solid #a241cc";
+    setTimeout(()=>item.el.style.outline="",1400);
+   };
+
+   button.addEventListener("click",navigate);
+   button.addEventListener("keydown",e=>{
+    if(e.key==="Enter")navigate();
+   });
+
+   results.append(button);
+  });
+ }
+
+ results.classList.add("show");
+}
+
+input.addEventListener("input",()=>{
+ showSuggestions(input.value);
+});
+
+input.addEventListener("keydown",e=>{
+ if(e.key==="Enter"){
+  const matches=performSearch(input.value);
+  results.classList.remove("show");
+
+  if(matches.length){
+   matches[0].el.scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+   });
+  }
+ }
+
+ if(e.key==="Escape"){
+  input.value="";
+  results.classList.remove("show");
+  performSearch("");
+ }
+});
+
+document.addEventListener("click",e=>{
+ if(!e.target.closest(".search-area")){
+  results.classList.remove("show");
+ }
+});
+
+/* LINKS DA NAVEGAÇÃO */
+
+document.querySelectorAll(".nav-link").forEach(link=>{
+ if(link.getAttribute("href")===location.pathname.split("/").pop()){
+  link.classList.add("active");
+ }
+});
+
+</script>
+
+</body>
+</html>
