@@ -1,0 +1,1305 @@
+!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#142544">
+<title>Trilha Universitária | Instituto Fibonacci</title>
+
+<!-- LOGO UNIVERSAL — INSTITUTO FIBONACCI -->
+
+<script>
+const FIBONACCI_LOGO_SRC = "logo.jpg";
+</script>
+
+<style id="fibonacci-logo-style">
+.fibonacci-brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  flex-shrink: 0 !important;
+}
+
+.fibonacci-logo {
+  width: 44px !important;
+  height: 44px !important;
+  object-fit: contain !important;
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+
+@media(max-width:600px) {
+  .fibonacci-logo {
+    width: 38px !important;
+    height: 38px !important;
+  }
+}
+</style>
+
+<script id="fibonacci-logo-script">
+(function () {
+  function aplicarLogoFibonacci() {
+    const seletores = [
+      ".topbar .brand",
+      ".topbar .logo",
+      ".topbar .brand-area",
+      ".hotbar .brand",
+      ".hotbar .logo",
+      "header .brand",
+      "header .logo",
+      ".navbar-brand"
+    ];
+
+    let container = null;
+
+    for (const seletor of seletores) {
+      container = document.querySelector(seletor);
+      if (container) break;
+    }
+
+    if (!container) return;
+
+    container.classList.add("fibonacci-brand");
+
+    let logo = container.querySelector(".fibonacci-logo");
+
+    if (!logo) {
+      logo = document.createElement("img");
+      logo.className = "fibonacci-logo";
+      logo.alt = "Instituto Fibonacci";
+      container.prepend(logo);
+    }
+
+    logo.src = FIBONACCI_LOGO_SRC;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", aplicarLogoFibonacci);
+  } else {
+    aplicarLogoFibonacci();
+  }
+})();
+</script>
+
+<!-- FIM LOGO UNIVERSAL -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --purple:#a241cc;
+ --purple-dark:#76239d;
+ --purple-light:#f5eafa;
+ --navy:#142544;
+ --navy2:#1c3155;
+ --ink:#151b43;
+ --muted:#71809e;
+ --bg:#f6f6fa;
+ --line:#e9eaf1;
+ --white:#fff;
+ --green:#24966b;
+ --blue:#3977c5;
+ --orange:#e58b35;
+ --red:#d95e68;
+ --shadow:0 8px 28px rgba(24,35,67,.06);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--ink);
+ font-family:"DM Sans",sans-serif;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.topbar{
+ height:76px;
+ position:fixed;
+ z-index:100;
+ top:0;left:0;right:0;
+ background:linear-gradient(105deg,#76239d,#a241cc 65%,#b35bd7);
+ display:flex;
+ align-items:center;
+ padding:0 25px;
+ gap:20px;
+ box-shadow:0 4px 18px rgba(75,27,105,.15);
+ color:white;
+}
+.menu-btn{
+ border:0;background:rgba(255,255,255,.14);
+ color:white;width:40px;height:40px;
+ border-radius:11px;font-size:20px;
+}
+.brand{display:flex;align-items:center;gap:11px;min-width:225px}
+.brand img{width:42px;height:42px;object-fit:contain;background:white;border-radius:10px;padding:3px}
+.brand strong{font:800 15px Manrope,sans-serif;display:block}
+.brand small{font-size:11px;opacity:.8}
+.top-search{position:relative;flex:1;max-width:540px;margin-left:auto}
+.top-search input{
+ width:100%;height:42px;border:1px solid rgba(255,255,255,.25);
+ border-radius:12px;background:rgba(255,255,255,.15);
+ color:white;padding:0 15px 0 42px;outline:none;
+}
+.top-search input::placeholder{color:rgba(255,255,255,.75)}
+.search-icon{position:absolute;left:15px;top:11px}
+.search-results{
+ display:none;position:absolute;top:49px;left:0;right:0;
+ background:white;color:var(--ink);border-radius:13px;
+ box-shadow:var(--shadow);padding:8px;z-index:200;
+}
+.search-results a{display:block;padding:11px;border-radius:8px;font-size:13px}
+.search-results a:hover{background:#f6f1fa}
+.top-actions{display:flex;align-items:center;gap:12px}
+.top-select{
+ border:1px solid rgba(255,255,255,.3);
+ background:rgba(255,255,255,.14);color:white;
+ padding:9px 11px;border-radius:10px;font-size:12px;
+}
+.top-select option{color:#222}
+.avatar{
+ width:37px;height:37px;border-radius:50%;
+ background:white;color:var(--purple-dark);
+ display:grid;place-items:center;font-weight:800;
+ font-size:13px;
+}
+.sidebar{
+ position:fixed;z-index:90;left:0;top:76px;bottom:0;
+ width:248px;background:var(--navy);color:#fff;
+ padding:20px 13px;overflow-y:auto;
+ transition:.25s;
+}
+.side-label{
+ color:#8f9db7;font-size:10px;font-weight:800;
+ letter-spacing:1.2px;padding:17px 12px 8px;
+}
+.nav-link{
+ display:flex;align-items:center;gap:12px;
+ padding:11px 12px;margin:3px 0;
+ border-radius:9px;color:#c8d2e4;
+ font-size:12.5px;font-weight:600;
+ transition:.2s;
+}
+.nav-link:hover{background:rgba(255,255,255,.08);color:white}
+.nav-link.active{background:linear-gradient(90deg,#a241cc,#8133a9);color:white}
+.nav-icon{width:20px;text-align:center;font-size:16px}
+.nav-tag{
+ margin-left:auto;font-size:8px;background:rgba(255,255,255,.12);
+ padding:4px 6px;border-radius:5px;
+}
+.overlay{
+ display:none;position:fixed;inset:76px 0 0;
+ background:rgba(10,20,40,.48);z-index:80;
+}
+.main{
+ margin-left:248px;padding:103px 34px 55px;
+ min-height:calc(100vh - 220px);
+ transition:.25s;
+}
+.page-wrap{max-width:1450px;margin:auto}
+.footer{
+ margin-left:248px;background:var(--navy);
+ color:#d1d9e8;padding:40px 34px 22px;
+ transition:.25s;
+}
+.footer-inner{
+ max-width:1450px;margin:auto;
+ display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:35px;
+}
+.footer h4{color:white;font-size:12px;margin:0 0 15px}
+.footer p,.footer a{font-size:11px;line-height:1.9;color:#aebbd1}
+.footer a{display:block}
+.footer a:hover{color:white}
+.footer-bottom{
+ max-width:1450px;margin:28px auto 0;padding-top:17px;
+ border-top:1px solid rgba(255,255,255,.12);
+ display:flex;justify-content:space-between;font-size:10px;color:#8fa0bc;
+}
+.btn{
+ border:0;border-radius:10px;padding:11px 16px;
+ font-weight:700;font-size:12px;display:inline-flex;
+ align-items:center;justify-content:center;gap:8px;
+ transition:.2s;
+}
+.btn-primary{background:var(--purple);color:white}
+.btn-primary:hover{background:var(--purple-dark);transform:translateY(-1px)}
+.btn-outline{background:white;border:1px solid var(--line);color:var(--ink)}
+.btn-outline:hover{border-color:var(--purple);color:var(--purple)}
+.btn-dark{background:var(--navy);color:white}
+.btn-small{padding:8px 11px;font-size:11px}
+.muted{color:var(--muted)}
+.eyebrow{
+ color:var(--purple);font-size:10px;font-weight:800;
+ letter-spacing:1.5px;text-transform:uppercase;
+}
+h1,h2,h3,h4{font-family:Manrope,sans-serif}
+h1{font-size:31px;line-height:1.2;margin:8px 0}
+h2{font-size:19px;margin:0}
+h3{font-size:15px;margin:0}
+p{line-height:1.6}
+.section{margin-top:29px}
+.section-head{
+ display:flex;justify-content:space-between;align-items:end;
+ gap:15px;margin-bottom:14px;
+}
+.section-head p{margin:5px 0 0;color:var(--muted);font-size:12px}
+.hero{
+ position:relative;overflow:hidden;
+ border-radius:20px;padding:30px 32px;
+ color:white;background:linear-gradient(115deg,#172747 0%,#29345f 55%,#76239d 120%);
+ min-height:245px;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:25px;box-shadow:var(--shadow);
+}
+.hero:before{
+ content:"";position:absolute;width:360px;height:360px;
+ border:1px solid rgba(255,255,255,.12);border-radius:50%;
+ right:8%;top:-175px;
+ box-shadow:0 0 0 35px rgba(255,255,255,.025),0 0 0 75px rgba(255,255,255,.02);
+}
+.hero-content{position:relative;z-index:1;max-width:660px}
+.hero .eyebrow{color:#e4b7fa}
+.hero h1{font-size:32px;max-width:580px}
+.hero p{font-size:13px;color:#d4d9e8;max-width:570px;margin:10px 0 20px}
+.hero-actions{display:flex;gap:9px;flex-wrap:wrap}
+.hero .btn-primary{background:#fff;color:var(--purple-dark)}
+.hero .btn-outline{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:white}
+.hero-art{
+ position:relative;z-index:1;width:220px;min-width:180px;
+ display:flex;justify-content:center;align-items:center;
+}
+.orbit{
+ width:170px;height:170px;border:1px solid rgba(255,255,255,.25);
+ border-radius:50%;display:grid;place-items:center;
+ position:relative;font-size:60px;
+}
+.orbit:before,.orbit:after{
+ content:"";position:absolute;border:1px solid rgba(255,255,255,.15);
+ border-radius:50%;inset:17px;
+}
+.orbit:after{inset:-15px;border-style:dashed}
+.orbit-dot{
+ position:absolute;width:13px;height:13px;background:#e6a7fa;
+ border-radius:50%;top:10px;right:27px;
+ box-shadow:0 0 15px #e6a7fa;
+}
+.hero-note{
+ position:absolute;bottom:-13px;right:-15px;
+ background:white;color:var(--ink);padding:10px 13px;
+ border-radius:11px;box-shadow:var(--shadow);
+ font-size:10px;font-weight:700;
+}
+.overview-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+}
+.metric{
+ background:white;border:1px solid var(--line);
+ border-radius:13px;padding:15px 16px;
+ display:flex;align-items:center;gap:12px;
+}
+.metric-icon{
+ width:39px;height:39px;border-radius:11px;
+ display:grid;place-items:center;font-size:18px;
+ background:var(--purple-light);
+}
+.metric strong{font:800 20px Manrope;display:block}
+.metric small{font-size:10px;color:var(--muted)}
+.content-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:16px}
+.panel{
+ background:white;border:1px solid var(--line);
+ border-radius:15px;padding:19px;box-shadow:var(--shadow);
+}
+.panel-title{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;margin-bottom:15px;
+}
+.panel-title small{font-size:10px;color:var(--muted)}
+.progress-track{
+ height:8px;border-radius:20px;background:#eeeef4;overflow:hidden;
+}
+.progress-fill{
+ height:100%;width:0;background:linear-gradient(90deg,#a241cc,#d18ae8);
+ border-radius:20px;transition:.3s;
+}
+.goal-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.goal-row strong{font-size:12px}
+.goal-row small{font-size:10px;color:var(--muted)}
+.goal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.path-steps{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+ position:relative;margin-top:17px;
+}
+.path-step{position:relative;text-align:center;padding:0 7px}
+.path-step:not(:last-child):after{
+ content:"";height:2px;background:#e6d5ed;
+ position:absolute;top:16px;left:60%;width:80%;
+}
+.step-dot{
+ position:relative;z-index:1;width:33px;height:33px;
+ display:grid;place-items:center;margin:0 auto 9px;
+ border-radius:50%;background:#f4e8f8;color:var(--purple);
+ font-size:12px;font-weight:800;border:2px solid white;
+ box-shadow:0 0 0 1px #e6d5ed;
+}
+.path-step.done .step-dot{background:var(--green);color:white;box-shadow:none}
+.path-step strong{font-size:10px;display:block}
+.path-step small{font-size:9px;color:var(--muted)}
+.feature-strip{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+}
+.feature{
+ background:white;border:1px solid var(--line);
+ border-radius:14px;padding:17px;display:flex;gap:13px;
+ align-items:flex-start;transition:.2s;
+}
+.feature:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#e2c4ef}
+.feature-icon{
+ width:39px;height:39px;min-width:39px;border-radius:11px;
+ background:#f5eafa;display:grid;place-items:center;font-size:18px;
+}
+.feature h3{font-size:13px;margin-bottom:5px}
+.feature p{font-size:11px;color:var(--muted);margin:0}
+.career-tools{
+ display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px;
+}
+.filter-chip{
+ border:1px solid var(--line);background:white;color:#58647e;
+ border-radius:30px;padding:8px 13px;font-size:11px;font-weight:700;
+}
+.filter-chip.active{background:var(--purple-light);color:var(--purple-dark);border-color:#e6c8f1}
+.career-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+}
+.career-card{
+ background:white;border:1px solid var(--line);
+ border-radius:14px;padding:17px;transition:.2s;
+ display:flex;flex-direction:column;min-height:175px;
+}
+.career-card:hover{border-color:#d9b4e9;transform:translateY(-2px);box-shadow:var(--shadow)}
+.career-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.career-emoji{
+ width:42px;height:42px;border-radius:12px;background:#f5eafa;
+ display:grid;place-items:center;font-size:21px;
+}
+.career-card h3{font-size:14px}
+.career-card p{font-size:10.5px;color:var(--muted);margin:6px 0 13px}
+.career-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.career-bottom span{font-size:9px;color:var(--muted)}
+.text-link{font-size:10px;color:var(--purple);font-weight:800}
+.university-list{display:flex;flex-direction:column}
+.university{
+ display:flex;align-items:center;gap:13px;
+ padding:13px 0;border-bottom:1px solid var(--line);
+}
+.university:last-child{border-bottom:0}
+.uni-logo{
+ width:43px;height:43px;min-width:43px;border-radius:11px;
+ display:grid;place-items:center;background:#f0f2f7;
+ color:var(--navy);font:800 11px Manrope;
+ border:1px solid #e8eaf0;
+}
+.uni-info{flex:1;min-width:0}
+.uni-info strong{font-size:12px;display:block}
+.uni-info small{font-size:10px;color:var(--muted)}
+.uni-link{font-size:10px;color:var(--purple);font-weight:800}
+.badge{
+ display:inline-flex;padding:4px 7px;border-radius:5px;
+ background:#f4f0f8;color:var(--purple-dark);
+ font-size:9px;font-weight:800;
+}
+.badge.green{background:#e8f5ef;color:#25815f}
+.badge.blue{background:#eaf1fb;color:#3977c5}
+.badge.orange{background:#fff3e6;color:#bb772d}
+.explore-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+}
+.explore-card{
+ min-height:145px;background:white;border:1px solid var(--line);
+ border-radius:14px;padding:17px;display:flex;flex-direction:column;
+ transition:.2s;
+}
+.explore-card:hover{border-color:#d9b4e9;transform:translateY(-2px);box-shadow:var(--shadow)}
+.explore-card .big-icon{font-size:23px;margin-bottom:12px}
+.explore-card strong{font-size:12px}
+.explore-card small{font-size:10px;color:var(--muted);margin-top:5px}
+.explore-card a{margin-top:auto;padding-top:12px;color:var(--purple);font-size:10px;font-weight:800}
+.plan-list{display:flex;flex-direction:column;gap:10px}
+.plan-item{
+ display:flex;align-items:center;gap:11px;
+ border:1px solid var(--line);padding:11px;border-radius:10px;
+}
+.plan-item input{accent-color:var(--purple);width:16px;height:16px}
+.plan-item label{flex:1;font-size:11px}
+.plan-item small{font-size:9px;color:var(--muted)}
+.empty-state{
+ padding:24px;text-align:center;border:1px dashed #d9dbe6;
+ border-radius:12px;color:var(--muted);font-size:12px;
+}
+.modal-backdrop{
+ display:none;position:fixed;inset:0;background:rgba(14,24,46,.55);
+ z-index:300;align-items:center;justify-content:center;padding:18px;
+}
+.modal{
+ width:100%;max-width:560px;background:white;border-radius:17px;
+ padding:23px;max-height:85vh;overflow:auto;box-shadow:0 20px 60px #101a3a44;
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.close-modal{border:0;background:#f2f2f6;width:32px;height:32px;border-radius:9px;font-size:17px}
+.modal p{font-size:12px;color:var(--muted)}
+.modal label{font-size:11px;font-weight:700;display:block;margin:12px 0 6px}
+.modal input,.modal select,.modal textarea{
+ width:100%;border:1px solid var(--line);border-radius:9px;
+ padding:11px;font-size:12px;outline:none;background:white;
+}
+.modal input:focus,.modal select:focus,.modal textarea:focus{border-color:var(--purple)}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}
+.toast{
+ position:fixed;bottom:22px;right:22px;z-index:400;
+ background:var(--navy);color:white;padding:13px 17px;
+ border-radius:11px;font-size:12px;box-shadow:var(--shadow);
+ opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s;
+}
+.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:1150px){
+ .overview-grid{grid-template-columns:repeat(2,1fr)}
+ .career-grid{grid-template-columns:repeat(2,1fr)}
+ .explore-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:900px){
+ .sidebar{transform:translateX(-100%)}
+ .sidebar.open{transform:translateX(0)}
+ .overlay.show{display:block}
+ .main,.footer{margin-left:0}
+ .content-grid{grid-template-columns:1fr}
+ .footer-inner{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+ .topbar{padding:0 13px;gap:10px}
+ .brand{min-width:0}
+ .brand div{display:none}
+ .top-search{max-width:none}
+ .top-actions .top-select{display:none}
+ .main{padding:94px 14px 35px}
+ .hero{padding:24px 20px;min-height:220px}
+ .hero h1{font-size:25px}
+ .hero-art{display:none}
+ .overview-grid{gap:8px}
+ .metric{padding:12px 10px;gap:8px}
+ .metric-icon{width:32px;height:32px;font-size:15px}
+ .metric strong{font-size:17px}
+ .metric small{font-size:9px}
+ .feature-strip{grid-template-columns:1fr}
+ .career-grid{grid-template-columns:1fr 1fr}
+ .career-card{padding:13px;min-height:180px}
+ .explore-grid{grid-template-columns:1fr 1fr}
+ .path-steps{grid-template-columns:repeat(2,1fr);row-gap:17px}
+ .path-step:after{display:none}
+ .footer{padding:30px 18px 18px}
+ .footer-inner{gap:22px}
+ .footer-bottom{flex-direction:column;gap:8px}
+ .section-head{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:390px){
+ .career-grid{grid-template-columns:1fr}
+ .overview-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+ <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+ <a class="brand" href="index.html">
+  <img src="" id="brandLogo" alt="Instituto Fibonacci">
+  <div>
+   <strong>Instituto Fibonacci</strong>
+   <small>Portal do Aluno</small>
+  </div>
+ </a>
+
+ <div class="top-search">
+  <span class="search-icon">⌕</span>
+  <input id="globalSearch" type="search" placeholder="Buscar no portal...">
+  <div class="search-results" id="globalResults"></div>
+ </div>
+
+ <div class="top-actions">
+  <select class="top-select" id="userRole" aria-label="Perfil">
+   <option>Estudante</option>
+   <option>Educador</option>
+  </select>
+  <a href="perfil.html" class="avatar" id="avatar">AL</a>
+ </div>
+</header>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="sidebar" id="sidebar">
+ <div class="side-label">PORTAL</div>
+ <a class="nav-link" href="index.html"><span class="nav-icon">⌂</span>Dashboard</a>
+
+ <div class="side-label">MINHA JORNADA</div>
+ <a class="nav-link" href="minhas-olimpiadas.html"><span class="nav-icon">🏅</span>Minhas Olimpíadas</a>
+ <a class="nav-link" href="meus-cursos.html"><span class="nav-icon">▤</span>Meus Cursos</a>
+ <a class="nav-link" href="certificados.html"><span class="nav-icon">♧</span>Certificados</a>
+ <a class="nav-link" href="resultados.html"><span class="nav-icon">◈</span>Resultados</a>
+
+ <div class="side-label">ACERVO ACADÊMICO</div>
+ <a class="nav-link" href="minhas-provas.html"><span class="nav-icon">▣</span>Minhas Provas</a>
+ <a class="nav-link" href="simulados.html"><span class="nav-icon">✎</span>Simulados</a>
+ <a class="nav-link" href="banco-de-provas.html"><span class="nav-icon">▤</span>Banco de Provas</a>
+ <a class="nav-link" href="banco-de-questoes.html"><span class="nav-icon">▦</span>Banco de Questões</a>
+ <a class="nav-link active" href="trilha-universitaria.html"><span class="nav-icon">🎓</span>Trilha Universitária</a>
+ <a class="nav-link" href="calendario.html"><span class="nav-icon">▦</span>Calendário</a>
+ <a class="nav-link" href="videoaulas.html"><span class="nav-icon">▷</span>Videoaulas</a>
+
+ <div class="side-label">CONTA</div>
+ <a class="nav-link" href="perfil.html"><span class="nav-icon">◉</span>Meu Perfil</a>
+ <a class="nav-link" href="configuracoes.html"><span class="nav-icon">⚙</span>Configurações</a>
+ <a class="nav-link" href="suporte.html"><span class="nav-icon">?</span>Suporte</a>
+</aside>
+
+<main class="main">
+<div class="page-wrap">
+
+ <!-- HERO -->
+ <section class="hero">
+  <div class="hero-content">
+   <div class="eyebrow">SEU FUTURO COMEÇA AQUI</div>
+   <h1>Transforme seus objetivos em um caminho possível.</h1>
+   <p>
+    Descubra universidades, explore carreiras, conheça processos seletivos
+    e construa um plano de preparação para chegar onde você quer.
+   </p>
+   <div class="hero-actions">
+    <button class="btn btn-primary" onclick="document.getElementById('carreiras').scrollIntoView({behavior:'smooth'})">Explorar carreiras ↗</button>
+    <button class="btn btn-outline" onclick="openGoalModal()">＋ Criar meu objetivo</button>
+   </div>
+  </div>
+  <div class="hero-art">
+   <div class="orbit">
+    🎓
+    <span class="orbit-dot"></span>
+    <div class="hero-note">Seu próximo capítulo.</div>
+   </div>
+  </div>
+ </section>
+
+ <!-- INDICADORES -->
+ <section class="section">
+  <div class="overview-grid">
+   <div class="metric">
+    <div class="metric-icon">🎯</div>
+    <div><strong id="metricGoals">0</strong><small>Objetivos definidos</small></div>
+   </div>
+   <div class="metric">
+    <div class="metric-icon">✓</div>
+    <div><strong id="metricTasks">0</strong><small>Etapas concluídas</small></div>
+   </div>
+   <div class="metric">
+    <div class="metric-icon">🏛</div>
+    <div><strong>12+</strong><small>Instituições para explorar</small></div>
+   </div>
+   <div class="metric">
+    <div class="metric-icon">🧭</div>
+    <div><strong id="metricProgress">0%</strong><small>Progresso da sua trilha</small></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- PLANO PESSOAL -->
+ <section class="section content-grid">
+  <div class="panel">
+   <div class="panel-title">
+    <div>
+     <div class="eyebrow">PLANEJAMENTO PESSOAL</div>
+     <h2>Minha trilha de preparação</h2>
+    </div>
+    <span class="badge" id="goalStatus">Em construção</span>
+   </div>
+
+   <div class="goal-row">
+    <div>
+     <strong id="goalName">Seu próximo destino ainda está em aberto.</strong>
+     <div><small id="goalDescription">Defina uma universidade ou carreira para começar.</small></div>
+    </div>
+    <button class="btn btn-outline btn-small" onclick="openGoalModal()">Editar</button>
+   </div>
+
+   <div style="margin-top:19px">
+    <div class="goal-row" style="margin-bottom:8px">
+     <small>Progresso geral</small>
+     <strong id="progressLabel">0%</strong>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+   </div>
+
+   <div class="path-steps">
+    <div class="path-step" id="step1">
+     <div class="step-dot">1</div>
+     <strong>Descoberta</strong>
+     <small>Interesses e cursos</small>
+    </div>
+    <div class="path-step" id="step2">
+     <div class="step-dot">2</div>
+     <strong>Escolha</strong>
+     <small>Universidades</small>
+    </div>
+    <div class="path-step" id="step3">
+     <div class="step-dot">3</div>
+     <strong>Preparação</strong>
+     <small>Provas e estudos</small>
+    </div>
+    <div class="path-step" id="step4">
+     <div class="step-dot">4</div>
+     <strong>Ingresso</strong>
+     <small>Inscrição e matrícula</small>
+    </div>
+   </div>
+
+   <div class="goal-actions">
+    <button class="btn btn-primary btn-small" onclick="document.getElementById('meu-plano').scrollIntoView({behavior:'smooth'})">Acompanhar etapas</button>
+    <button class="btn btn-outline btn-small" onclick="openGoalModal()">Personalizar trilha</button>
+   </div>
+  </div>
+
+  <div class="panel">
+   <div class="panel-title">
+    <div>
+     <div class="eyebrow">COMECE POR AQUI</div>
+     <h2>Uma jornada em quatro movimentos</h2>
+    </div>
+   </div>
+   <div class="plan-list">
+    <div class="plan-item">
+     <span style="font-size:20px">🔎</span>
+     <label><strong>Explore possibilidades</strong><br><small>Conheça cursos e áreas de atuação.</small></label>
+    </div>
+    <div class="plan-item">
+     <span style="font-size:20px">🏛</span>
+     <label><strong>Conheça instituições</strong><br><small>Compare universidades e oportunidades.</small></label>
+    </div>
+    <div class="plan-item">
+     <span style="font-size:20px">📚</span>
+     <label><strong>Organize sua preparação</strong><br><small>Defina provas, metas e prioridades.</small></label>
+    </div>
+    <div class="plan-item">
+     <span style="font-size:20px">🚀</span>
+     <label><strong>Prepare sua candidatura</strong><br><small>Acompanhe inscrições e resultados.</small></label>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- CENTRAL DE EXPLORAÇÃO -->
+ <section class="section">
+  <div class="section-head">
+   <div>
+    <div class="eyebrow">CENTRAL DE EXPLORAÇÃO</div>
+    <h2>O que você quer descobrir?</h2>
+    <p>Encontre as ferramentas certas para planejar seu próximo passo.</p>
+   </div>
+  </div>
+
+  <div class="feature-strip">
+   <a class="feature" href="#carreiras">
+    <div class="feature-icon">🧠</div>
+    <div><h3>Descobrir minha área</h3><p>Explore campos do conhecimento e possibilidades profissionais.</p></div>
+   </a>
+   <a class="feature" href="#universidades">
+    <div class="feature-icon">🏛</div>
+    <div><h3>Encontrar universidades</h3><p>Conheça instituições públicas e privadas de referência.</p></div>
+   </a>
+   <a class="feature" href="#ingresso">
+    <div class="feature-icon">📝</div>
+    <div><h3>Entender o ingresso</h3><p>Compare ENEM, vestibulares, olimpíadas e bolsas.</p></div>
+   </a>
+  </div>
+ </section>
+
+ <!-- CARREIRAS -->
+ <section class="section" id="carreiras">
+  <div class="section-head">
+   <div>
+    <div class="eyebrow">MAPA DE POSSIBILIDADES</div>
+    <h2>Explore áreas e carreiras</h2>
+    <p>Uma primeira visão para ajudar você a descobrir onde quer chegar.</p>
+   </div>
+  </div>
+
+  <div class="career-tools">
+   <button class="filter-chip active" data-career-filter="Todas">Todas as áreas</button>
+   <button class="filter-chip" data-career-filter="Exatas">Exatas</button>
+   <button class="filter-chip" data-career-filter="Biológicas">Biológicas</button>
+   <button class="filter-chip" data-career-filter="Humanas">Humanas</button>
+   <button class="filter-chip" data-career-filter="Tecnologia">Tecnologia</button>
+   <button class="filter-chip" data-career-filter="Negócios">Negócios</button>
+  </div>
+
+  <div class="career-grid" id="careerGrid"></div>
+ </section>
+
+ <!-- UNIVERSIDADES -->
+ <section class="section content-grid" id="universidades">
+  <div class="panel">
+   <div class="panel-title">
+    <div>
+     <div class="eyebrow">INSTITUIÇÕES</div>
+     <h2>Universidades em destaque</h2>
+    </div>
+    <span class="badge blue">Brasil</span>
+   </div>
+
+   <div class="university-list" id="universityList"></div>
+   <button class="btn btn-outline btn-small" style="width:100%;margin-top:12px" onclick="showToast('Mais instituições serão adicionadas ao catálogo.')">Explorar catálogo completo ↗</button>
+  </div>
+
+  <div class="panel" id="ingresso">
+   <div class="panel-title">
+    <div>
+     <div class="eyebrow">FORMAS DE INGRESSO</div>
+     <h2>Como chegar lá?</h2>
+    </div>
+   </div>
+   <div class="university-list">
+    <div class="university">
+     <div class="uni-logo">ENEM</div>
+     <div class="uni-info"><strong>ENEM</strong><small>Nota utilizada em diferentes processos seletivos.</small></div>
+     <a class="uni-link" href="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem" target="_blank" rel="noopener">Acessar ↗</a>
+    </div>
+    <div class="university">
+     <div class="uni-logo">SISU</div>
+     <div class="uni-info"><strong>Sisu</strong><small>Seleção para instituições públicas participantes.</small></div>
+     <a class="uni-link" href="https://acessounico.mec.gov.br/sisu" target="_blank" rel="noopener">Acessar ↗</a>
+    </div>
+    <div class="university">
+     <div class="uni-logo">PRO</div>
+     <div class="uni-info"><strong>ProUni</strong><small>Bolsas em instituições privadas participantes.</small></div>
+     <a class="uni-link" href="https://acessounico.mec.gov.br/prouni" target="_blank" rel="noopener">Acessar ↗</a>
+    </div>
+    <div class="university">
+     <div class="uni-logo">FIES</div>
+     <div class="uni-info"><strong>Fies</strong><small>Financiamento estudantil conforme as regras do programa.</small></div>
+     <a class="uni-link" href="https://acessounico.mec.gov.br/fies" target="_blank" rel="noopener">Acessar ↗</a>
+    </div>
+    <div class="university">
+     <div class="uni-logo">OLI</div>
+     <div class="uni-info"><strong>Vagas olímpicas</strong><small>Processos especiais para medalhistas em instituições participantes.</small></div>
+     <a class="uni-link" href="https://www.comvest.unicamp.br/" target="_blank" rel="noopener">Exemplo ↗</a>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- INSTITUIÇÕES E CAMINHOS -->
+ <section class="section">
+  <div class="section-head">
+   <div>
+    <div class="eyebrow">PORTAS DE ENTRADA</div>
+    <h2>Conheça outros caminhos universitários</h2>
+    <p>Explore oportunidades além dos processos seletivos tradicionais.</p>
+   </div>
+  </div>
+  <div class="explore-grid">
+   <div class="explore-card">
+    <div class="big-icon">🥇</div>
+    <strong>Ingresso por olimpíadas</strong>
+    <small>Instituições com processos especiais para estudantes medalhistas.</small>
+    <a href="https://www.comvest.unicamp.br/" target="_blank" rel="noopener">Conhecer exemplo ↗</a>
+   </div>
+   <div class="explore-card">
+    <div class="big-icon">🌎</div>
+    <strong>Graduação no exterior</strong>
+    <small>Descubra possibilidades de candidatura internacional.</small>
+    <a href="https://www.educationusa.org.br/" target="_blank" rel="noopener">EducationUSA ↗</a>
+   </div>
+   <div class="explore-card">
+    <div class="big-icon">💰</div>
+    <strong>Bolsas e financiamento</strong>
+    <small>Conheça programas de apoio ao acesso e permanência.</small>
+    <a href="https://acessounico.mec.gov.br/" target="_blank" rel="noopener">Acesso Único ↗</a>
+   </div>
+   <div class="explore-card">
+    <div class="big-icon">🔬</div>
+    <strong>Pesquisa e iniciação científica</strong>
+    <small>Descubra oportunidades de pesquisa e formação acadêmica.</small>
+    <a href="https://www.cnpq.br/" target="_blank" rel="noopener">CNPq ↗</a>
+   </div>
+  </div>
+ </section>
+
+ <!-- MEU PLANO -->
+ <section class="section content-grid" id="meu-plano">
+  <div class="panel">
+   <div class="panel-title">
+    <div>
+     <div class="eyebrow">PLANO DE AÇÃO</div>
+     <h2>Minha lista de preparação</h2>
+    </div>
+    <button class="btn btn-primary btn-small" onclick="openTaskModal()">＋ Nova etapa</button>
+   </div>
+   <p class="muted" style="font-size:11px;margin-top:-5px">Marque cada etapa conforme avançar. Suas alterações ficam salvas neste dispositivo.</p>
+   <div class="plan-list" id="taskList"></div>
+   <div class="goal-actions">
+    <button class="btn btn-outline btn-small" onclick="resetTasks()">Restaurar etapas padrão</button>
+   </div>
+  </div>
+
+  <div class="panel">
+   <div class="panel-title">
+    <div>
+     <div class="eyebrow">ANOTAÇÕES</div>
+     <h2>Meu espaço de ideias</h2>
+    </div>
+    <span class="badge">Pessoal</span>
+   </div>
+   <p class="muted" style="font-size:11px">Registre dúvidas, metas, universidades de interesse ou pontos que deseja pesquisar.</p>
+   <textarea id="personalNotes" placeholder="Ex.: Quero conhecer melhor os cursos de Engenharia, pesquisar bolsas e comparar as universidades..." style="width:100%;min-height:145px;border:1px solid var(--line);border-radius:10px;padding:13px;font:12px 'DM Sans';resize:vertical;outline:none"></textarea>
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+    <small class="muted" id="noteStatus">Salvo automaticamente</small>
+    <button class="btn btn-primary btn-small" onclick="saveNotes()">Salvar anotações</button>
+   </div>
+  </div>
+ </section>
+
+ <!-- FONTES -->
+ <section class="section">
+  <div class="panel" style="background:#f0edf7;border-color:#e7ddef">
+   <div style="display:flex;gap:13px;align-items:flex-start">
+    <div style="font-size:22px">ℹ️</div>
+    <div>
+     <h3 style="font-size:12px">Informações oficiais e atualização</h3>
+     <p style="font-size:10.5px;color:#626d85;margin:6px 0 0">
+      Os processos seletivos, critérios de ingresso, cursos, bolsas e vagas podem mudar a cada edição.
+      Consulte sempre o edital e o portal oficial da instituição antes de tomar decisões.
+      Os links desta página direcionam para páginas institucionais de referência; a presença de uma instituição
+      no catálogo não representa parceria ou garantia de ingresso.
+     </p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+</div>
+</main>
+
+<footer class="footer">
+ <div class="footer-inner">
+  <div>
+   <h4>Instituto Fibonacci</h4>
+   <p>Educação, ciência e oportunidades para desenvolver talentos e transformar possibilidades em conquistas.</p>
+  </div>
+  <div>
+   <h4>Portal do Aluno</h4>
+   <a href="index.html">Dashboard</a>
+   <a href="minhas-olimpiadas.html">Minhas Olimpíadas</a>
+   <a href="meus-cursos.html">Meus Cursos</a>
+   <a href="certificados.html">Certificados</a>
+  </div>
+  <div>
+   <h4>Acervo Acadêmico</h4>
+   <a href="minhas-provas.html">Minhas Provas</a>
+   <a href="simulados.html">Simulados</a>
+   <a href="banco-de-provas.html">Banco de Provas</a>
+   <a href="banco-de-questoes.html">Banco de Questões</a>
+   <a href="trilha-universitaria.html">Trilha Universitária</a>
+   <a href="calendario.html">Calendário</a>
+  </div>
+  <div>
+   <h4>Institucional</h4>
+   <a href="https://fibonacci.guisites.com.br/" target="_blank" rel="noopener">Site oficial</a>
+   <a href="perfil.html">Meu Perfil</a>
+   <a href="configuracoes.html">Configurações</a>
+   <a href="suporte.html">Suporte</a>
+  </div>
+ </div>
+ <div class="footer-bottom">
+  <span>© 2027 Instituto Fibonacci. Todos os direitos reservados.</span>
+  <span>Portal do Aluno · Trilha Universitária</span>
+ </div>
+</footer>
+
+<!-- MODAL OBJETIVO -->
+<div class="modal-backdrop" id="goalModal">
+ <div class="modal">
+  <div class="modal-head">
+   <div><div class="eyebrow">PERSONALIZE SUA JORNADA</div><h2>Meu objetivo universitário</h2></div>
+   <button class="close-modal" onclick="closeModal('goalModal')">×</button>
+  </div>
+  <p>Não precisa ter tudo decidido. Você pode atualizar seu objetivo conforme descobrir novas possibilidades.</p>
+  <label for="goalInput">Universidade ou carreira desejada</label>
+  <input id="goalInput" placeholder="Ex.: Engenharia na USP, Medicina, Ciência da Computação...">
+  <label for="goalArea">Área de interesse</label>
+  <select id="goalArea">
+   <option value="">Ainda estou explorando</option>
+   <option>Ciências Exatas</option>
+   <option>Ciências Biológicas e Saúde</option>
+   <option>Humanidades</option>
+   <option>Tecnologia</option>
+   <option>Negócios e Economia</option>
+   <option>Artes e Comunicação</option>
+  </select>
+  <label for="goalYear">Ano de ingresso pretendido</label>
+  <select id="goalYear">
+   <option>2027</option><option>2028</option><option>2029</option><option>2030</option><option>Ainda não definido</option>
+  </select>
+  <div class="modal-actions">
+   <button class="btn btn-outline" onclick="closeModal('goalModal')">Cancelar</button>
+   <button class="btn btn-primary" onclick="saveGoal()">Salvar objetivo</button>
+  </div>
+ </div>
+</div>
+
+<!-- MODAL ETAPA -->
+<div class="modal-backdrop" id="taskModal">
+ <div class="modal">
+  <div class="modal-head">
+   <div><div class="eyebrow">ORGANIZE SUA PREPARAÇÃO</div><h2>Adicionar etapa</h2></div>
+   <button class="close-modal" onclick="closeModal('taskModal')">×</button>
+  </div>
+  <label for="taskInput">O que você pretende fazer?</label>
+  <input id="taskInput" placeholder="Ex.: Pesquisar o edital da universidade">
+  <label for="taskCategory">Categoria</label>
+  <select id="taskCategory">
+   <option>Pesquisa</option><option>Estudos</option><option>Inscrição</option><option>Documentação</option><option>Outro</option>
+  </select>
+  <div class="modal-actions">
+   <button class="btn btn-outline" onclick="closeModal('taskModal')">Cancelar</button>
+   <button class="btn btn-primary" onclick="addTask()">Adicionar à minha trilha</button>
+  </div>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================
+   ESTRUTURA E DADOS
+========================= */
+
+const careers = [
+ {name:"Matemática",area:"Exatas",icon:"∑",desc:"Modelagem, pesquisa, educação, estatística e aplicações em diferentes setores."},
+ {name:"Engenharias",area:"Exatas",icon:"⚙️",desc:"Projetos, tecnologia, infraestrutura, inovação e resolução de problemas."},
+ {name:"Física",area:"Exatas",icon:"⚛️",desc:"Compreensão da natureza, pesquisa científica e desenvolvimento tecnológico."},
+ {name:"Química",area:"Exatas",icon:"🧪",desc:"Materiais, indústria, pesquisa, análises e desenvolvimento de soluções."},
+ {name:"Medicina",area:"Biológicas",icon:"🩺",desc:"Saúde, diagnóstico, cuidado, pesquisa clínica e qualidade de vida."},
+ {name:"Biologia",area:"Biológicas",icon:"🧬",desc:"Vida, biodiversidade, genética, ecologia e investigação científica."},
+ {name:"Biomedicina",area:"Biológicas",icon:"🔬",desc:"Pesquisa laboratorial, diagnóstico e investigação de processos biológicos."},
+ {name:"Direito",area:"Humanas",icon:"⚖️",desc:"Justiça, instituições, relações sociais, legislação e políticas públicas."},
+ {name:"Psicologia",area:"Humanas",icon:"🧠",desc:"Comportamento, cognição, saúde mental e relações humanas."},
+ {name:"Economia",area:"Negócios",icon:"📈",desc:"Mercados, políticas econômicas, dados e decisões estratégicas."},
+ {name:"Administração",area:"Negócios",icon:"💼",desc:"Gestão, empreendedorismo, estratégia e organizações."},
+ {name:"Ciência da Computação",area:"Tecnologia",icon:"💻",desc:"Algoritmos, inteligência artificial, sistemas e computação."},
+ {name:"Engenharia de Software",area:"Tecnologia",icon:"⌘",desc:"Criação, arquitetura e manutenção de soluções digitais."},
+ {name:"Relações Internacionais",area:"Humanas",icon:"🌐",desc:"Diplomacia, geopolítica, cooperação e relações entre países."},
+ {name:"Arquitetura",area:"Exatas",icon:"📐",desc:"Espaços, cidades, projeto, desenho e construção."},
+ {name:"Design",area:"Humanas",icon:"✏️",desc:"Comunicação visual, experiência, produtos e criatividade."},
+ {name:"Jornalismo",area:"Humanas",icon:"📰",desc:"Informação, investigação, comunicação e produção de conteúdo."},
+ {name:"Estatística",area:"Exatas",icon:"📊",desc:"Dados, probabilidade, inferência e análise quantitativa."}
+];
+
+const universities = [
+ {name:"Universidade de São Paulo",short:"USP",kind:"Pública estadual",route:"Fuvest e outras modalidades",url:"https://www.usp.br/"},
+ {name:"Universidade Estadual de Campinas",short:"UNICAMP",kind:"Pública estadual",route:"Vestibular e modalidades específicas",url:"https://www.unicamp.br/"},
+ {name:"Universidade Estadual Paulista",short:"UNESP",kind:"Pública estadual",route:"Vestibular e modalidades específicas",url:"https://www.unesp.br/"},
+ {name:"Universidade Federal do ABC",short:"UFABC",kind:"Pública federal",route:"Sisu e processos próprios",url:"https://www.ufabc.edu.br/"},
+ {name:"Instituto Tecnológico de Aeronáutica",short:"ITA",kind:"Pública federal",route:"Vestibular próprio",url:"https://www.ita.br/"},
+ {name:"Instituto Militar de Engenharia",short:"IME",kind:"Pública federal",route:"Concurso de admissão",url:"https://www.ime.eb.br/"},
+ {name:"Fundação Getulio Vargas",short:"FGV",kind:"Privada",route:"Vestibulares e outras modalidades",url:"https://portal.fgv.br/"},
+ {name:"Insper",short:"INSPER",kind:"Privada",route:"Vestibular e outras modalidades",url:"https://www.insper.edu.br/"},
+ {name:"Universidade Federal do Paraná",short:"UFPR",kind:"Pública federal",route:"Processo seletivo próprio e Sisu",url:"https://ufpr.br/"},
+ {name:"Universidade Federal do Rio Grande do Sul",short:"UFRGS",kind:"Pública federal",route:"Vestibular e outras modalidades",url:"https://www.ufrgs.br/"},
+ {name:"Universidade Federal de Minas Gerais",short:"UFMG",kind:"Pública federal",route:"Sisu e processos específicos",url:"https://www.ufmg.br/"},
+ {name:"Universidade Federal do Rio de Janeiro",short:"UFRJ",kind:"Pública federal",route:"Sisu e processos específicos",url:"https://ufrj.br/"}
+];
+
+const defaultTasks = [
+ {id:1,text:"Pesquisar cursos e áreas de interesse",category:"Pesquisa",done:false},
+ {id:2,text:"Selecionar universidades de interesse",category:"Pesquisa",done:false},
+ {id:3,text:"Conhecer os processos seletivos e editais",category:"Inscrição",done:false},
+ {id:4,text:"Organizar um cronograma de estudos",category:"Estudos",done:false},
+ {id:5,text:"Resolver provas anteriores e simulados",category:"Estudos",done:false},
+ {id:6,text:"Verificar bolsas, auxílios e modalidades de ingresso",category:"Pesquisa",done:false},
+ {id:7,text:"Organizar documentos necessários",category:"Documentação",done:false},
+ {id:8,text:"Acompanhar inscrições e prazos oficiais",category:"Inscrição",done:false}
+];
+
+let tasks = load("uniTasks",defaultTasks);
+let goal = load("uniGoal",{name:"",area:"",year:"2027"});
+let notes = load("uniNotes","");
+let activeCareerFilter = "Todas";
+
+function load(key,fallback){
+ try{
+  const value=localStorage.getItem(key);
+  return value ? JSON.parse(value) : structuredClone(fallback);
+ }catch(e){return structuredClone(fallback)}
+}
+function persist(key,value){localStorage.setItem(key,JSON.stringify(value))}
+
+/* =========================
+   LOGO, PERFIL E NAVEGAÇÃO
+========================= */
+
+const logo=document.getElementById("brandLogo");
+logo.src=LOGO_SRC;
+logo.onerror=()=>{logo.style.display="none"};
+
+let student={};
+try{student=JSON.parse(localStorage.getItem("studentProfile")||"{}")}catch(e){}
+const studentName=student.name||localStorage.getItem("studentName")||"Aluno";
+const initials=studentName.trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();
+document.getElementById("avatar").textContent=initials||"AL";
+
+const sidebar=document.getElementById("sidebar");
+const overlay=document.getElementById("overlay");
+document.getElementById("menuBtn").addEventListener("click",()=>{
+ sidebar.classList.toggle("open");
+ overlay.classList.toggle("show");
+});
+overlay.addEventListener("click",()=>{
+ sidebar.classList.remove("open");
+ overlay.classList.remove("show");
+});
+
+/* Busca global */
+const pages=[
+ ["Dashboard","index.html"],["Minhas Olimpíadas","minhas-olimpiadas.html"],
+ ["Meus Cursos","meus-cursos.html"],["Certificados","certificados.html"],
+ ["Resultados","resultados.html"],["Minhas Provas","minhas-provas.html"],
+ ["Simulados","simulados.html"],["Banco de Provas","banco-de-provas.html"],
+ ["Banco de Questões","banco-de-questoes.html"],
+ ["Trilha Universitária","trilha-universitaria.html"],
+ ["Calendário","calendario.html"],["Videoaulas","videoaulas.html"],
+ ["Meu Perfil","perfil.html"],["Configurações","configuracoes.html"],["Suporte","suporte.html"]
+];
+const globalSearch=document.getElementById("globalSearch");
+const globalResults=document.getElementById("globalResults");
+globalSearch.addEventListener("input",()=>{
+ const q=globalSearch.value.trim().toLowerCase();
+ if(!q){globalResults.style.display="none";return}
+ const found=pages.filter(p=>p[0].toLowerCase().includes(q));
+ globalResults.innerHTML=found.length
+  ?found.map(p=>`<a href="${p[1]}">${p[0]} <span style="float:right;color:#a241cc">↗</span></a>`).join("")
+  :'<div style="padding:12px;font-size:12px;color:#71809e">Nenhuma página encontrada.</div>';
+ globalResults.style.display="block";
+});
+document.addEventListener("click",e=>{
+ if(!e.target.closest(".top-search"))globalResults.style.display="none";
+});
+
+/* =========================
+   CARREIRAS
+========================= */
+
+function renderCareers(){
+ const list=careers.filter(c=>activeCareerFilter==="Todas"||c.area===activeCareerFilter);
+ document.getElementById("careerGrid").innerHTML=list.map(c=>`
+  <article class="career-card">
+   <div class="career-top">
+    <div class="career-emoji">${c.icon}</div>
+    <span class="badge">${c.area}</span>
+   </div>
+   <h3>${c.name}</h3>
+   <p>${c.desc}</p>
+   <div class="career-bottom">
+    <span>Área de conhecimento</span>
+    <button class="text-link" onclick="selectCareer('${c.name.replace(/'/g,"\\'")}')">Tenho interesse ↗</button>
+   </div>
+  </article>
+ `).join("");
+}
+document.querySelectorAll("[data-career-filter]").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll("[data-career-filter]").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  activeCareerFilter=btn.dataset.careerFilter;
+  renderCareers();
+ });
+});
+function selectCareer(name){
+ document.getElementById("goalInput").value=name;
+ document.getElementById("goalArea").value=careers.find(c=>c.name===name)?.area==="Exatas"?"Ciências Exatas":
+ careers.find(c=>c.name===name)?.area==="Biológicas"?"Ciências Biológicas e Saúde":
+ careers.find(c=>c.name===name)?.area==="Tecnologia"?"Tecnologia":
+ careers.find(c=>c.name===name)?.area==="Negócios"?"Negócios e Economia":"Humanidades";
+ openGoalModal();
+}
+
+/* =========================
+   UNIVERSIDADES
+========================= */
+
+function renderUniversities(){
+ document.getElementById("universityList").innerHTML=universities.map(u=>`
+  <div class="university">
+   <div class="uni-logo">${u.short}</div>
+   <div class="uni-info">
+    <strong>${u.name}</strong>
+    <small>${u.kind} · ${u.route}</small>
+   </div>
+   <a class="uni-link" href="${u.url}" target="_blank" rel="noopener">Site oficial ↗</a>
+  </div>
+ `).join("");
+}
+
+/* =========================
+   OBJETIVO PESSOAL
+========================= */
+
+function openGoalModal(){
+ document.getElementById("goalInput").value=goal.name||"";
+ document.getElementById("goalArea").value=goal.area||"";
+ document.getElementById("goalYear").value=goal.year||"2027";
+ document.getElementById("goalModal").style.display="flex";
+}
+function saveGoal(){
+ goal={
+  name:document.getElementById("goalInput").value.trim(),
+  area:document.getElementById("goalArea").value,
+  year:document.getElementById("goalYear").value
+ };
+ persist("uniGoal",goal);
+ closeModal("goalModal");
+ renderGoal();
+ showToast("Seu objetivo foi atualizado.");
+}
+function renderGoal(){
+ document.getElementById("goalName").textContent=goal.name||"Seu próximo destino ainda está em aberto.";
+ document.getElementById("goalDescription").textContent=goal.name
+  ?`${goal.area||"Área não definida"} · Ingresso pretendido: ${goal.year}`
+  :"Defina uma universidade ou carreira para começar.";
+ document.getElementById("metricGoals").textContent=goal.name?1:0;
+ document.getElementById("goalStatus").textContent=goal.name?"Objetivo definido":"Em construção";
+}
+
+/* =========================
+   LISTA DE ETAPAS
+========================= */
+
+function renderTasks(){
+ const list=document.getElementById("taskList");
+ if(!tasks.length){
+  list.innerHTML='<div class="empty-state">Sua lista está vazia. Adicione uma etapa para começar.</div>';
+ }else{
+  list.innerHTML=tasks.map(t=>`
+   <div class="plan-item">
+    <input type="checkbox" ${t.done?"checked":""} aria-label="Concluir etapa"
+     onchange="toggleTask(${t.id})">
+    <label style="${t.done?"text-decoration:line-through;color:#9ba4b5":""}">
+     ${escapeHTML(t.text)}<br><small>${escapeHTML(t.category)}</small>
+    </label>
+    <button class="close-modal" style="width:27px;height:27px;font-size:13px" onclick="deleteTask(${t.id})" aria-label="Excluir etapa">×</button>
+   </div>
+  `).join("");
+ }
+ updateProgress();
+}
+function toggleTask(id){
+ tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);
+ persist("uniTasks",tasks);renderTasks();
+}
+function deleteTask(id){
+ tasks=tasks.filter(t=>t.id!==id);
+ persist("uniTasks",tasks);renderTasks();
+ showToast("Etapa removida.");
+}
+function openTaskModal(){
+ document.getElementById("taskInput").value="";
+ document.getElementById("taskModal").style.display="flex";
+}
+function addTask(){
+ const input=document.getElementById("taskInput");
+ const text=input.value.trim();
+ if(!text){input.focus();return}
+ tasks.push({
+  id:Date.now(),
+  text,
+  category:document.getElementById("taskCategory").value,
+  done:false
+ });
+ persist("uniTasks",tasks);
+ renderTasks();
+ closeModal("taskModal");
+ showToast("Etapa adicionada à sua trilha.");
+}
+function resetTasks(){
+ if(!confirm("Deseja restaurar a lista padrão? Suas etapas personalizadas serão substituídas."))return;
+ tasks=structuredClone(defaultTasks);
+ persist("uniTasks",tasks);renderTasks();
+ showToast("Etapas padrão restauradas.");
+}
+function updateProgress(){
+ const total=tasks.length;
+ const done=tasks.filter(t=>t.done).length;
+ const percent=total?Math.round(done/total*100):0;
+ document.getElementById("progressFill").style.width=percent+"%";
+ document.getElementById("progressLabel").textContent=percent+"%";
+ document.getElementById("metricProgress").textContent=percent+"%";
+ document.getElementById("metricTasks").textContent=done;
+ const stages=[
+  goal.name!=="",
+  goal.name!==""&&goal.area!=="",
+  done>=4,
+  done===total&&total>0
+ ];
+ stages.forEach((done,i)=>{
+  document.getElementById("step"+(i+1)).classList.toggle("done",done);
+ });
+}
+
+/* =========================
+   ANOTAÇÕES
+========================= */
+
+document.getElementById("personalNotes").value=notes;
+function saveNotes(){
+ notes=document.getElementById("personalNotes").value;
+ persist("uniNotes",notes);
+ document.getElementById("noteStatus").textContent="Salvo agora";
+ showToast("Anotações salvas.");
+}
+
+/* =========================
+   UTILITÁRIOS
+========================= */
+
+function closeModal(id){document.getElementById(id).style.display="none"}
+document.querySelectorAll(".modal-backdrop").forEach(modal=>{
+ modal.addEventListener("click",e=>{
+  if(e.target===modal)modal.style.display="none";
+ });
+});
+function showToast(message){
+ const toast=document.getElementById("toast");
+ toast.textContent=message;
+ toast.classList.add("show");
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>toast.classList.remove("show"),2600);
+}
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ }[char]));
+}
+
+/* =========================
+   INICIALIZAÇÃO
+========================= */
+
+renderCareers();
+renderUniversities();
+renderGoal();
+renderTasks();
+
+document.getElementById("personalNotes").addEventListener("input",()=>{
+ document.getElementById("noteStatus").textContent="Alterações não salvas";
+});
+</script>
+
+</body>
+</html>
