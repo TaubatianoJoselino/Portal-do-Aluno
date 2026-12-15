@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#142544">
+<title>Calendário 2027 | Instituto Fibonacci</title>
+
+<!-- LOGO UNIVERSAL — INSTITUTO FIBONACCI -->
+
+<script>
+const FIBONACCI_LOGO_SRC = "logo.jpg";
+</script>
+
+<style id="fibonacci-logo-style">
+.fibonacci-brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  flex-shrink: 0 !important;
+}
+
+.fibonacci-logo {
+  width: 44px !important;
+  height: 44px !important;
+  object-fit: contain !important;
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+
+@media(max-width:600px) {
+  .fibonacci-logo {
+    width: 38px !important;
+    height: 38px !important;
+  }
+}
+</style>
+
+<script id="fibonacci-logo-script">
+(function () {
+  function aplicarLogoFibonacci() {
+    const seletores = [
+      ".topbar .brand",
+      ".topbar .logo",
+      ".topbar .brand-area",
+      ".hotbar .brand",
+      ".hotbar .logo",
+      "header .brand",
+      "header .logo",
+      ".navbar-brand"
+    ];
+
+    let container = null;
+
+    for (const seletor of seletores) {
+      container = document.querySelector(seletor);
+      if (container) break;
+    }
+
+    if (!container) return;
+
+    container.classList.add("fibonacci-brand");
+
+    let logo = container.querySelector(".fibonacci-logo");
+
+    if (!logo) {
+      logo = document.createElement("img");
+      logo.className = "fibonacci-logo";
+      logo.alt = "Instituto Fibonacci";
+      container.prepend(logo);
+    }
+
+    logo.src = FIBONACCI_LOGO_SRC;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", aplicarLogoFibonacci);
+  } else {
+    aplicarLogoFibonacci();
+  }
+})();
+</script>
+
+<!-- FIM LOGO UNIVERSAL -->
+<style>
+:root{
+ --purple:#a241cc;
+ --purple-dark:#76239d;
+ --purple-light:#f5eafa;
+ --navy:#142544;
+ --navy2:#1c3155;
+ --ink:#151b43;
+ --muted:#71809e;
+ --bg:#f6f6fa;
+ --line:#e9eaf1;
+ --white:#fff;
+ --green:#24966b;
+ --blue:#3977c5;
+ --orange:#e58b35;
+ --red:#d95e68;
+ --shadow:0 8px 28px rgba(24,35,67,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.hidden{display:none!important}
+
+/* HEADER */
+.topbar{
+ height:76px;background:linear-gradient(110deg,var(--purple-dark),var(--purple));
+ color:white;display:flex;align-items:center;padding:0 30px;gap:24px;
+ position:sticky;top:0;z-index:100;box-shadow:0 3px 15px #24123b18;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:245px}
+.brand img{width:43px;height:43px;object-fit:contain;background:white;border-radius:10px;padding:4px}
+.brand strong{font-size:15px;display:block}
+.brand small{font-size:11px;opacity:.78}
+.menu-btn{border:0;background:#ffffff20;color:white;width:39px;height:39px;border-radius:10px;font-size:20px}
+.header-search{flex:1;max-width:570px;position:relative}
+.header-search input{width:100%;height:42px;border:0;outline:0;border-radius:10px;padding:0 16px 0 42px;background:#ffffffed;color:var(--ink)}
+.search-icon{position:absolute;left:15px;top:11px;color:#7b7890}
+.search-results{display:none;position:absolute;top:49px;left:0;right:0;background:white;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:8px;z-index:120;color:var(--ink)}
+.search-results.show{display:block}
+.search-results button{display:block;width:100%;text-align:left;border:0;background:white;padding:11px;border-radius:8px;color:var(--ink)}
+.search-results button:hover{background:var(--purple-light)}
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:14px}
+.header-actions button{border:0;background:#ffffff20;color:white;border-radius:10px;padding:10px 13px}
+.user-avatar{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:white;color:var(--purple-dark);font-weight:800}
+
+/* SIDEBAR */
+.sidebar{position:fixed;left:0;top:76px;bottom:0;width:260px;background:var(--navy);color:#e7ecf6;padding:23px 15px 25px;overflow-y:auto;transition:.25s;z-index:80}
+.sidebar.collapsed{width:78px}
+.nav-title{color:#8797b7;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.1px;padding:15px 12px 8px}
+.nav-link{display:flex;align-items:center;gap:13px;padding:11px 13px;border-radius:9px;color:#c8d2e4;font-size:13px;margin:3px 0;transition:.2s}
+.nav-link:hover{background:#ffffff12;color:white}
+.nav-link.active{background:linear-gradient(90deg,#a241cc,#8c35b4);color:white;font-weight:700}
+.nav-icon{width:20px;text-align:center;font-size:16px;flex-shrink:0}
+.nav-tag{margin-left:auto;font-size:9px;background:#ffffff18;padding:4px 6px;border-radius:5px}
+.sidebar.collapsed .nav-label,.sidebar.collapsed .nav-title,.sidebar.collapsed .nav-tag{display:none}
+.sidebar.collapsed .nav-link{justify-content:center;padding:13px 5px;font-size:0}
+.sidebar.collapsed .nav-icon{font-size:19px}
+
+/* MAIN */
+.main{margin-left:260px;padding:32px 35px 55px;min-height:calc(100vh - 76px);transition:.25s}
+.main.expanded{margin-left:78px}
+.breadcrumb{font-size:12px;color:var(--muted);margin-bottom:15px}
+.welcome{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:23px}
+.eyebrow{color:var(--purple);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:9px}
+h1{font-size:29px;letter-spacing:-.8px;margin:0 0 9px}
+.subtitle{font-size:14px;color:var(--muted);line-height:1.6;margin:0}
+.page-badge{background:var(--purple-light);color:var(--purple-dark);border-radius:9px;padding:9px 13px;font-size:11px;font-weight:800;white-space:nowrap}
+
+/* YEAR INTRO */
+.year-hero{
+ background:linear-gradient(115deg,#192e50,#293e64);
+ color:white;border-radius:15px;padding:23px 25px;
+ display:flex;justify-content:space-between;align-items:center;gap:20px;
+ margin-bottom:20px;position:relative;overflow:hidden;
+}
+.year-hero:after{
+ content:"2027";position:absolute;right:25px;top:-24px;
+ font-size:105px;font-weight:900;color:#ffffff0b;pointer-events:none;
+}
+.year-hero-content{position:relative;z-index:1}
+.year-hero .eyebrow{color:#dcb1ef}
+.year-hero h2{font-size:21px;margin:0 0 8px}
+.year-hero p{font-size:11px;color:#c8d2e4;line-height:1.7;margin:0;max-width:650px}
+.year-hero-side{position:relative;z-index:1;display:flex;gap:10px;flex-wrap:wrap}
+.hero-number{background:#ffffff12;border:1px solid #ffffff1b;border-radius:10px;padding:12px 15px;min-width:100px}
+.hero-number strong{font-size:22px;display:block}
+.hero-number span{font-size:9px;color:#c8d2e4}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:20px 0}
+.stat{background:white;border:1px solid var(--line);border-radius:12px;padding:15px}
+.stat-label{font-size:10px;color:var(--muted);font-weight:700}
+.stat-number{font-size:22px;font-weight:850;margin-top:7px;color:var(--navy)}
+.stat-note{font-size:10px;color:var(--muted);margin-top:4px}
+
+/* PANELS */
+.panel{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);margin-bottom:21px;overflow:hidden}
+.panel-header{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:18px 21px;border-bottom:1px solid var(--line)}
+.panel-header h2{font-size:15px;margin:0}
+.panel-header p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.panel-body{padding:19px 20px}
+
+/* FILTERS */
+.filter-layout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.field label{display:block;font-size:11px;font-weight:750;color:#6e7890;margin-bottom:7px}
+.field input,.field select{
+ width:100%;height:42px;border:1px solid var(--line);
+ background:#fbfbfd;border-radius:9px;padding:0 11px;color:var(--ink);
+ outline:none;font-size:12px;
+}
+.field input:focus,.field select:focus{border-color:var(--purple)}
+.filter-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.filter-actions span{font-size:11px;color:var(--muted)}
+.btn{border:0;border-radius:8px;padding:10px 13px;font-size:11px;font-weight:800;transition:.2s}
+.btn-primary{background:var(--purple);color:white}
+.btn-primary:hover{background:var(--purple-dark)}
+.btn-outline{background:white;border:1px solid var(--line);color:#59657d}
+.btn-outline:hover{border-color:var(--purple);color:var(--purple-dark)}
+.btn-dark{background:var(--navy);color:white}
+
+/* CATEGORY CHIPS */
+.quick-filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:white;color:#68748b;border-radius:20px;padding:8px 12px;font-size:10px;font-weight:750}
+.chip.active{background:var(--purple-light);border-color:#dfbde9;color:var(--purple-dark)}
+
+/* CALENDAR LAYOUT */
+.calendar-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.8fr);gap:18px;align-items:start}
+.calendar-box{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:white}
+.calendar-toolbar{display:flex;justify-content:space-between;align-items:center;padding:16px 17px;border-bottom:1px solid var(--line);gap:10px}
+.month-title{font-size:17px;font-weight:850;color:var(--navy)}
+.month-controls{display:flex;gap:7px;align-items:center}
+.month-controls button{border:1px solid var(--line);background:white;border-radius:8px;width:34px;height:33px;color:var(--navy);font-size:16px}
+.month-controls button:hover{border-color:var(--purple);color:var(--purple)}
+.month-controls .today-btn{width:auto;padding:0 10px;font-size:10px;font-weight:800}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.weekday{padding:11px 3px;text-align:center;font-size:9px;font-weight:850;color:var(--muted);background:#fafafd;border-bottom:1px solid var(--line)}
+.day-cell{
+ min-height:91px;border-right:1px solid #f0f0f5;border-bottom:1px solid #f0f0f5;
+ padding:7px 6px;position:relative;cursor:pointer;transition:.15s;background:white;
+}
+.day-cell:nth-child(7n){border-right:0}
+.day-cell:hover{background:#fbf7fd}
+.day-cell.other-month{background:#fafafd;color:#c3c8d4}
+.day-cell.selected{background:#f8effb;box-shadow:inset 0 0 0 2px #d9b4e8}
+.day-cell.today .day-number{background:var(--purple);color:white}
+.day-number{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:800}
+.day-events{display:flex;flex-direction:column;gap:4px;margin-top:5px}
+.day-event{
+ border-radius:4px;padding:4px 5px;font-size:8px;line-height:1.25;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:750;
+}
+.day-event.olympiad{background:#f2e6fa;color:#7d329e}
+.day-event.university{background:#e8f0fc;color:#3266a8}
+.day-event.registration{background:#fff2df;color:#a86b21}
+.day-event.result{background:#e6f5ee;color:#25805d}
+.more-events{font-size:8px;color:var(--muted);padding-left:3px;font-weight:700}
+.calendar-legend{display:flex;gap:13px;flex-wrap:wrap;padding:12px 15px;border-top:1px solid var(--line)}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:9px;color:var(--muted)}
+.legend-dot{width:8px;height:8px;border-radius:3px}
+
+/* SIDE AGENDA */
+.agenda-box{border:1px solid var(--line);border-radius:13px;background:white;overflow:hidden}
+.agenda-head{padding:16px;border-bottom:1px solid var(--line)}
+.agenda-head h3{font-size:14px;margin:0 0 5px}
+.agenda-head p{font-size:10px;color:var(--muted);margin:0}
+.agenda-list{padding:7px 14px;max-height:510px;overflow:auto}
+.agenda-item{display:grid;grid-template-columns:48px minmax(0,1fr);gap:11px;padding:13px 0;border-bottom:1px solid #f0f0f5}
+.agenda-item:last-child{border-bottom:0}
+.agenda-date{background:#f6f0fa;border-radius:9px;text-align:center;padding:7px 3px;height:max-content}
+.agenda-date strong{display:block;font-size:17px;color:var(--purple-dark)}
+.agenda-date span{font-size:8px;font-weight:800;color:var(--muted);text-transform:uppercase}
+.agenda-title{font-size:11px;font-weight:850;line-height:1.4;margin:0 0 5px}
+.agenda-meta{font-size:9px;color:var(--muted);line-height:1.5}
+.agenda-status{display:inline-block;font-size:8px;font-weight:800;border-radius:5px;padding:4px 6px;margin-top:6px}
+.status-confirmed{background:#e7f5ed;color:#25805d}
+.status-predicted{background:#fff3e3;color:#a76a20}
+.status-pending{background:#f0f1f5;color:#6e7890}
+.agenda-empty{text-align:center;padding:30px 12px;font-size:11px;color:var(--muted)}
+
+/* UPCOMING / MONTHLY */
+.section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:25px 0 13px}
+.section-heading h2{font-size:16px;margin:0}
+.section-heading p{font-size:10px;color:var(--muted);margin:5px 0 0}
+.event-list{display:flex;flex-direction:column;gap:9px}
+.event-row{
+ display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:13px;
+ align-items:center;padding:13px 14px;border:1px solid var(--line);
+ border-radius:11px;background:white;transition:.2s;
+}
+.event-row:hover{border-color:#d8b7e5;box-shadow:0 5px 16px #34204a0a}
+.event-date{border-radius:9px;background:#f5eafa;text-align:center;padding:8px 4px}
+.event-date strong{display:block;font-size:18px;color:var(--purple-dark)}
+.event-date span{font-size:8px;text-transform:uppercase;color:var(--muted);font-weight:850}
+.event-main strong{font-size:12px;display:block;margin-bottom:4px}
+.event-main p{font-size:10px;color:var(--muted);margin:0;line-height:1.5}
+.event-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.tag{font-size:8px;font-weight:800;border-radius:5px;padding:4px 6px;background:#f1f2f6;color:#69748c}
+.tag.purple{background:#f2e6fa;color:#7d329e}
+.tag.blue{background:#e8f0fc;color:#3266a8}
+.tag.green{background:#e6f5ee;color:#25805d}
+.tag.orange{background:#fff2df;color:#a86b21}
+.event-action{display:flex;gap:7px;align-items:center}
+.event-action button{white-space:nowrap}
+.undated-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.undated-card{border:1px solid var(--line);border-radius:10px;padding:13px;background:#fff}
+.undated-card strong{font-size:11px;display:block;margin-bottom:5px}
+.undated-card p{font-size:10px;color:var(--muted);line-height:1.5;margin:0 0 7px}
+.undated-card span{font-size:9px;font-weight:800;color:#a76a20}
+
+/* QUICK ACCESS */
+.access-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.access-item{border:1px solid var(--line);border-radius:10px;padding:13px;background:white;cursor:pointer;transition:.2s}
+.access-item:hover{border-color:var(--purple);transform:translateY(-2px)}
+.access-icon{font-size:20px;margin-bottom:8px}
+.access-item strong{font-size:11px;display:block}
+.access-item span{font-size:9px;color:var(--muted);display:block;margin-top:4px}
+
+/* MODAL */
+.modal-backdrop{position:fixed;inset:0;background:#10172c85;z-index:300;display:none;align-items:center;justify-content:center;padding:18px}
+.modal-backdrop.show{display:flex}
+.modal{background:white;border-radius:17px;width:min(590px,100%);max-height:88vh;overflow-y:auto;box-shadow:0 20px 70px #0003}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:19px 21px;border-bottom:1px solid var(--line)}
+.modal-head h2{font-size:16px;margin:0}
+.modal-close{border:0;background:#f1f1f6;width:32px;height:32px;border-radius:8px;font-size:19px;color:#536079}
+.modal-content{padding:21px}
+.modal-content p{font-size:12px;color:var(--muted);line-height:1.7}
+.modal-detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:15px 0}
+.detail-cell{padding:12px;border:1px solid var(--line);border-radius:9px}
+.detail-cell span{display:block;font-size:9px;color:var(--muted);margin-bottom:5px}
+.detail-cell strong{font-size:12px}
+.modal-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+
+/* FOOTER */
+.footer{margin-left:260px;background:var(--navy);color:#d8e0ee;padding:38px 35px 20px;transition:.25s}
+.footer.expanded{margin-left:78px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px}
+.footer-brand img{width:52px;height:52px;object-fit:contain;background:white;border-radius:10px;padding:5px;margin-bottom:12px}
+.footer h3{font-size:12px;color:white;margin:0 0 14px}
+.footer p,.footer a{font-size:11px;color:#aebbd0;line-height:1.8}
+.footer a{display:block;margin:5px 0}
+.footer a:hover{color:white}
+.footer-bottom{border-top:1px solid #ffffff1a;margin-top:28px;padding-top:16px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:10px;color:#94a4bf}
+
+/* MOBILE */
+.overlay{display:none;position:fixed;inset:76px 0 0;background:#0007;z-index:70}
+@media(max-width:1100px){
+ .filter-layout{grid-template-columns:repeat(2,1fr)}
+ .stats-grid{grid-template-columns:repeat(2,1fr)}
+ .calendar-layout{grid-template-columns:1fr}
+ .agenda-list{max-height:350px}
+ .access-grid{grid-template-columns:repeat(3,1fr)}
+ .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+ .topbar{padding:0 13px;gap:10px;height:68px}
+ .brand{min-width:0}.brand img{width:37px;height:37px}
+ .brand strong{font-size:12px}.brand small{display:none}
+ .header-search{display:none}
+ .header-actions{gap:7px}.header-actions button{padding:9px}
+ .sidebar{top:68px;transform:translateX(-100%);width:270px}
+ .sidebar.mobile-open{transform:translateX(0)}
+ .overlay{top:68px}.overlay.show{display:block}
+ .main,.main.expanded{margin-left:0;padding:23px 15px 40px}
+ .footer,.footer.expanded{margin-left:0;padding:30px 17px 18px}
+ .welcome{display:block}h1{font-size:25px}
+ .page-badge{display:inline-block;margin-top:15px}
+ .year-hero{display:block;padding:20px}
+ .year-hero-side{margin-top:15px}
+ .filter-layout{grid-template-columns:1fr}
+ .calendar-toolbar{padding:12px}
+ .day-cell{min-height:66px;padding:5px 3px}
+ .day-number{width:22px;height:22px;font-size:9px}
+ .day-event{font-size:7px;padding:3px 3px}
+ .weekday{font-size:8px}
+ .event-row{grid-template-columns:48px minmax(0,1fr)}
+ .event-action{grid-column:2;justify-content:flex-start}
+ .access-grid{grid-template-columns:repeat(2,1fr)}
+ .undated-list{grid-template-columns:1fr}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:20px}
+}
+@media(max-width:420px){
+ .footer-grid{grid-template-columns:1fr}
+ .stats-grid{grid-template-columns:repeat(2,1fr)}
+ .stat{padding:12px}
+ .stat-number{font-size:19px}
+ .hero-number{min-width:85px}
+ .calendar-toolbar{align-items:flex-start}
+ .month-title{font-size:14px}
+ .month-controls button{width:29px;height:30px}
+ .month-controls .today-btn{padding:0 7px}
+ .day-cell{min-height:57px}
+ .day-event{font-size:6px}
+}
+</style>
+</head>
+
+<body>
+<header class="topbar">
+ <button class="menu-btn" id="menuToggle" aria-label="Abrir menu">☰</button>
+ <div class="brand">
+  <img id="headerLogo" alt="Instituto Fibonacci">
+  <div><strong>Instituto Fibonacci</strong><small>Portal do Aluno</small></div>
+ </div>
+ <div class="header-search">
+  <span class="search-icon">⌕</span>
+  <input id="globalSearch" placeholder="Buscar no portal...">
+  <div class="search-results" id="globalResults"></div>
+ </div>
+ <div class="header-actions">
+  <button title="Notificações">♧</button>
+  <button title="Perfil">Estudante ▾</button>
+  <div class="user-avatar" id="userAvatar">A</div>
+ </div>
+</header>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="sidebar" id="sidebar">
+ <div class="nav-title">Portal</div>
+ <a class="nav-link" href="index.html"><span class="nav-icon">⌂</span><span class="nav-label">Dashboard</span></a>
+
+ <div class="nav-title">Minha jornada</div>
+ <a class="nav-link" href="minhas-olimpiadas.html"><span class="nav-icon">🏅</span><span class="nav-label">Minhas Olimpíadas</span></a>
+ <a class="nav-link" href="meus-cursos.html"><span class="nav-icon">▤</span><span class="nav-label">Meus Cursos</span></a>
+ <a class="nav-link" href="certificados.html"><span class="nav-icon">♧</span><span class="nav-label">Certificados</span></a>
+ <a class="nav-link" href="resultados.html"><span class="nav-icon">▥</span><span class="nav-label">Resultados</span></a>
+ <a class="nav-link" href="minhas-provas.html"><span class="nav-icon">▧</span><span class="nav-label">Minhas Provas</span></a>
+
+ <div class="nav-title">Acervo acadêmico</div>
+ <a class="nav-link" href="simulados.html"><span class="nav-icon">✎</span><span class="nav-label">Simulados</span></a>
+ <a class="nav-link" href="banco-de-provas.html"><span class="nav-icon">▤</span><span class="nav-label">Banco de Provas</span></a>
+ <a class="nav-link" href="banco-de-questoes.html"><span class="nav-icon">☷</span><span class="nav-label">Banco de Questões</span></a>
+ <a class="nav-link" href="trilha-universitaria.html"><span class="nav-icon">⌖</span><span class="nav-label">Trilha Universitária</span></a>
+ <a class="nav-link active" href="calendario.html"><span class="nav-icon">▦</span><span class="nav-label">Calendário</span></a>
+ <a class="nav-link" href="videoaulas.html"><span class="nav-icon">▷</span><span class="nav-label">Videoaulas</span></a>
+
+ <div class="nav-title">Conta</div>
+ <a class="nav-link" href="perfil.html"><span class="nav-icon">♙</span><span class="nav-label">Meu Perfil</span></a>
+ <a class="nav-link" href="configuracoes.html"><span class="nav-icon">⚙</span><span class="nav-label">Configurações</span></a>
+ <a class="nav-link" href="suporte.html"><span class="nav-icon">?</span><span class="nav-label">Suporte</span></a>
+</aside>
+
+<main class="main" id="main">
+ <div class="breadcrumb">Portal / Acervo acadêmico / Calendário</div>
+
+ <section class="welcome">
+  <div>
+   <div class="eyebrow">Planejamento acadêmico</div>
+   <h1>Calendário 2027</h1>
+   <p class="subtitle">As principais datas de olimpíadas científicas, vestibulares, inscrições, provas e resultados em um só lugar.</p>
+  </div>
+  <span class="page-badge">EDIÇÃO 2027</span>
+ </section>
+
+ <section class="year-hero">
+  <div class="year-hero-content">
+   <div class="eyebrow">Organize sua preparação</div>
+   <h2>Um ano inteiro de oportunidades.</h2>
+   <p>Acompanhe prazos de inscrição, etapas de competição, provas e resultados. Filtre por área, instituição e tipo de evento para encontrar o que importa para sua preparação.</p>
+  </div>
+  <div class="year-hero-side">
+   <div class="hero-number"><strong id="eventCount">0</strong><span>eventos no calendário</span></div>
+   <div class="hero-number"><strong>12</strong><span>meses de acompanhamento</span></div>
+  </div>
+ </section>
+
+ <section class="stats-grid">
+  <div class="stat">
+   <div class="stat-label">Olimpíadas</div>
+   <div class="stat-number" id="olympiadCount">0</div>
+   <div class="stat-note">Competições e etapas</div>
+  </div>
+  <div class="stat">
+   <div class="stat-label">Vestibulares</div>
+   <div class="stat-number" id="universityCount">0</div>
+   <div class="stat-note">Processos seletivos</div>
+  </div>
+  <div class="stat">
+   <div class="stat-label">Inscrições</div>
+   <div class="stat-number" id="registrationCount">0</div>
+   <div class="stat-note">Prazos cadastrados</div>
+  </div>
+  <div class="stat">
+   <div class="stat-label">Datas a confirmar</div>
+   <div class="stat-number" id="pendingCount">0</div>
+   <div class="stat-note">Aguardando cronograma oficial</div>
+  </div>
+ </section>
+
+ <section class="panel">
+  <div class="panel-header">
+   <div>
+    <h2>Filtrar calendário</h2>
+    <p>Selecione as instituições, modalidades e eventos que deseja acompanhar.</p>
+   </div>
+   <span class="tag purple">FILTROS</span>
+  </div>
+  <div class="panel-body">
+   <div class="filter-layout">
+    <div class="field">
+     <label>Buscar evento ou instituição</label>
+     <input id="searchFilter" placeholder="Ex.: OBMEP, FUVEST, inscrição...">
+    </div>
+    <div class="field">
+     <label>Categoria</label>
+     <select id="categoryFilter">
+      <option value="">Todas as categorias</option>
+      <option value="Olimpíada">Olimpíadas científicas</option>
+      <option value="Universidade">Vestibulares e universidades</option>
+     </select>
+    </div>
+    <div class="field">
+     <label>Instituição</label>
+     <select id="institutionFilter">
+      <option value="">Todas as instituições</option>
+     </select>
+    </div>
+    <div class="field">
+     <label>Tipo de evento</label>
+     <select id="typeFilter">
+      <option value="">Todos os eventos</option>
+      <option value="Inscrição">Inscrições</option>
+      <option value="Prova">Provas</option>
+      <option value="Resultado">Resultados</option>
+      <option value="Etapa">Etapas e fases</option>
+      <option value="Matrícula">Matrículas</option>
+     </select>
+    </div>
+    <div class="field">
+     <label>Área do conhecimento</label>
+     <select id="areaFilter">
+      <option value="">Todas as áreas</option>
+      <option value="Matemática">Matemática</option>
+      <option value="Física">Física</option>
+      <option value="Química">Química</option>
+      <option value="Biologia">Biologia</option>
+      <option value="Astronomia">Astronomia</option>
+      <option value="Informática">Informática</option>
+      <option value="Humanas">Ciências Humanas</option>
+      <option value="Geral">Geral / Vestibular</option>
+     </select>
+    </div>
+    <div class="field">
+     <label>Mês</label>
+     <select id="monthFilter">
+      <option value="">Todos os meses</option>
+      <option value="1">Janeiro</option>
+      <option value="2">Fevereiro</option>
+      <option value="3">Março</option>
+      <option value="4">Abril</option>
+      <option value="5">Maio</option>
+      <option value="6">Junho</option>
+      <option value="7">Julho</option>
+      <option value="8">Agosto</option>
+      <option value="9">Setembro</option>
+      <option value="10">Outubro</option>
+      <option value="11">Novembro</option>
+      <option value="12">Dezembro</option>
+     </select>
+    </div>
+    <div class="field">
+     <label>Situação da data</label>
+     <select id="statusFilter">
+      <option value="">Todas as situações</option>
+      <option value="confirmado">Data confirmada</option>
+      <option value="previsao">Previsão / período tradicional</option>
+      <option value="pendente">Data a definir</option>
+     </select>
+    </div>
+    <div class="field">
+     <label>Exibição</label>
+     <select id="viewFilter">
+      <option value="all">Todos os eventos</option>
+      <option value="dated">Somente datas definidas</option>
+      <option value="undated">Datas a confirmar</option>
+     </select>
+    </div>
+   </div>
+   <div class="filter-actions">
+    <span id="filterCount">Carregando calendário...</span>
+    <div style="display:flex;gap:8px">
+     <button class="btn btn-outline" id="clearFilters">Limpar filtros</button>
+     <button class="btn btn-primary" id="applyFilters">Aplicar filtros</button>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="panel">
+  <div class="panel-header">
+   <div>
+    <h2>Calendário mensal</h2>
+    <p>Selecione um dia para visualizar os eventos programados.</p>
+   </div>
+   <span class="tag purple">2027</span>
+  </div>
+  <div class="panel-body">
+   <div class="calendar-layout">
+    <div class="calendar-box">
+     <div class="calendar-toolbar">
+      <div class="month-title" id="monthTitle">Janeiro 2027</div>
+      <div class="month-controls">
+       <button id="prevMonth" aria-label="Mês anterior">‹</button>
+       <button class="today-btn" id="currentMonth">Hoje</button>
+       <button id="nextMonth" aria-label="Próximo mês">›</button>
+      </div>
+     </div>
+     <div class="calendar-grid" id="calendarGrid"></div>
+     <div class="calendar-legend">
+      <span class="legend-item"><i class="legend-dot" style="background:#a241cc"></i> Olimpíadas</span>
+      <span class="legend-item"><i class="legend-dot" style="background:#3977c5"></i> Vestibulares</span>
+      <span class="legend-item"><i class="legend-dot" style="background:#e58b35"></i> Inscrições</span>
+      <span class="legend-item"><i class="legend-dot" style="background:#24966b"></i> Resultados</span>
+     </div>
+    </div>
+
+    <aside class="agenda-box">
+     <div class="agenda-head">
+      <h3 id="agendaTitle">Agenda de janeiro</h3>
+      <p id="agendaSubtitle">Eventos e prazos do mês selecionado.</p>
+     </div>
+     <div class="agenda-list" id="agendaList"></div>
+    </aside>
+   </div>
+  </div>
+ </section>
+
+ <div class="section-heading">
+  <div>
+   <h2>Próximos eventos</h2>
+   <p>Datas definidas e prazos que merecem atenção.</p>
+  </div>
+  <span class="tag purple" id="upcomingCount">2027</span>
+ </div>
+ <section class="event-list" id="upcomingList"></section>
+
+ <div class="section-heading">
+  <div>
+   <h2>Calendários aguardando publicação</h2>
+   <p>Competições e processos seletivos para acompanhar ao longo do ano.</p>
+  </div>
+  <span class="tag orange">A CONFIRMAR</span>
+ </div>
+ <section class="undated-list" id="undatedList"></section>
+
+ <section class="panel" style="margin-top:24px">
+  <div class="panel-header">
+   <div>
+    <h2>Acesso rápido</h2>
+    <p>Abra diretamente os calendários e páginas oficiais.</p>
+   </div>
+  </div>
+  <div class="panel-body">
+   <div class="access-grid">
+    <a class="access-item" href="https://www.obmep.org.br/" target="_blank" rel="noopener">
+     <div class="access-icon">➗</div><strong>OBMEP</strong><span>Matemática</span>
+    </a>
+    <a class="access-item" href="https://www.obm.org.br/" target="_blank" rel="noopener">
+     <div class="access-icon">🏅</div><strong>OBM</strong><span>Matemática</span>
+    </a>
+    <a class="access-item" href="https://www.sbfisica.org.br/v1/olimpiada/" target="_blank" rel="noopener">
+     <div class="access-icon">⚛️</div><strong>OBF</strong><span>Física</span>
+    </a>
+    <a class="access-item" href="https://www.obquimica.org/" target="_blank" rel="noopener">
+     <div class="access-icon">🧪</div><strong>OBQ</strong><span>Química</span>
+    </a>
+    <a class="access-item" href="https://www.oba.org.br/" target="_blank" rel="noopener">
+     <div class="access-icon">🌌</div><strong>OBA</strong><span>Astronomia</span>
+    </a>
+    <a class="access-item" href="https://olimpiada.ic.unicamp.br/" target="_blank" rel="noopener">
+     <div class="access-icon">💻</div><strong>OBI</strong><span>Informática</span>
+    </a>
+    <a class="access-item" href="https://www.olimpiadadehistoria.com.br/" target="_blank" rel="noopener">
+     <div class="access-icon">📚</div><strong>ONHB</strong><span>História</span>
+    </a>
+    <a class="access-item" href="https://www.fuvest.br/" target="_blank" rel="noopener">
+     <div class="access-icon">🎓</div><strong>FUVEST / USP</strong><span>Vestibular</span>
+    </a>
+    <a class="access-item" href="https://www.comvest.unicamp.br/" target="_blank" rel="noopener">
+     <div class="access-icon">🏛️</div><strong>UNICAMP</strong><span>Vestibular</span>
+    </a>
+    <a class="access-item" href="https://www.vunesp.com.br/" target="_blank" rel="noopener">
+     <div class="access-icon">📘</div><strong>UNESP</strong><span>Vestibular</span>
+    </a>
+    <a class="access-item" href="https://www.insper.edu.br/" target="_blank" rel="noopener">
+     <div class="access-icon">📈</div><strong>INSPER</strong><span>Processo seletivo</span>
+    </a>
+    <a class="access-item" href="https://vestibular.fgv.br/" target="_blank" rel="noopener">
+     <div class="access-icon">📊</div><strong>FGV</strong><span>Vestibular</span>
+    </a>
+    <a class="access-item" href="https://www.ufabc.edu.br/" target="_blank" rel="noopener">
+     <div class="access-icon">🔬</div><strong>UFABC</strong><span>Ingresso</span>
+    </a>
+    <a class="access-item" href="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem" target="_blank" rel="noopener">
+     <div class="access-icon">📝</div><strong>ENEM</strong><span>Exame nacional</span>
+    </a>
+    <a class="access-item" href="https://www.vestibular.ita.br/" target="_blank" rel="noopener">
+     <div class="access-icon">✈️</div><strong>ITA</strong><span>Vestibular</span>
+    </a>
+    <a class="access-item" href="https://www.ime.eb.br/" target="_blank" rel="noopener">
+     <div class="access-icon">⚙️</div><strong>IME</strong><span>Vestibular</span>
+    </a>
+   </div>
+  </div>
+ </section>
+
+ <section class="panel">
+  <div class="panel-header">
+   <div>
+    <h2>Como interpretar as datas</h2>
+    <p>Transparência sobre o estágio de divulgação dos cronogramas.</p>
+   </div>
+  </div>
+  <div class="panel-body">
+   <div class="quick-filters">
+    <span class="chip active">Confirmada</span>
+    <span class="chip">Previsão</span>
+    <span class="chip">A definir</span>
+   </div>
+   <p style="font-size:11px;color:var(--muted);line-height:1.8;margin:12px 0 0">
+    <strong>Confirmada:</strong> data publicada em calendário, edital ou regulamento consultado.
+    <strong>Previsão:</strong> período de referência baseado no calendário tradicional da competição, ainda sujeito à publicação oficial.
+    <strong>A definir:</strong> a organização ainda não divulgou uma data ou período confiável para a edição 2027.
+    Consulte sempre o site oficial antes de realizar inscrições ou organizar deslocamentos.
+   </p>
+  </div>
+ </section>
+</main>
+
+<footer class="footer" id="footer">
+ <div class="footer-grid">
+  <div class="footer-brand">
+   <img id="footerLogo" alt="Instituto Fibonacci">
+   <h3>Instituto Fibonacci</h3>
+   <p>Educação, ciência e oportunidades para desenvolver talentos e transformar trajetórias.</p>
+   <a href="https://fibonacci.guisites.com.br/" target="_blank" rel="noopener">Site institucional ↗</a>
+  </div>
+  <div>
+   <h3>Portal do Aluno</h3>
+   <a href="index.html">Dashboard</a>
+   <a href="minhas-olimpiadas.html">Minhas Olimpíadas</a>
+   <a href="meus-cursos.html">Meus Cursos</a>
+   <a href="certificados.html">Certificados</a>
+   <a href="resultados.html">Resultados</a>
+   <a href="minhas-provas.html">Minhas Provas</a>
+   <a href="perfil.html">Meu Perfil</a>
+  </div>
+  <div>
+   <h3>Acervo Acadêmico</h3>
+   <a href="simulados.html">Simulados</a>
+   <a href="banco-de-provas.html">Banco de Provas</a>
+   <a href="banco-de-questoes.html">Banco de Questões</a>
+   <a href="trilha-universitaria.html">Trilha Universitária</a>
+   <a href="calendario.html">Calendário</a>
+   <a href="videoaulas.html">Videoaulas</a>
+  </div>
+  <div>
+   <h3>Institucional</h3>
+   <a href="https://fibonacci.guisites.com.br/" target="_blank" rel="noopener">Sobre o Instituto</a>
+   <a href="suporte.html">Suporte</a>
+   <a href="configuracoes.html">Configurações</a>
+   <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a>
+  </div>
+ </div>
+ <div class="footer-bottom">
+  <span>© <span id="year"></span> Instituto Fibonacci. Todos os direitos reservados.</span>
+  <span>Portal do Aluno · Ambiente de aprendizagem</span>
+ </div>
+</footer>
+
+<!-- EVENT DETAIL MODAL -->
+<div class="modal-backdrop" id="eventModal">
+ <div class="modal">
+  <div class="modal-head">
+   <h2 id="modalTitle">Detalhes do evento</h2>
+   <button class="modal-close" data-close="eventModal">×</button>
+  </div>
+  <div class="modal-content" id="modalContent"></div>
+ </div>
+</div>
+
+<script>
+/* ======================================================
+   CALENDÁRIO 2027
+   Datas confirmadas são cadastradas com status confirmado.
+   Datas ainda não publicadas ficam em undatedEvents.
+   ====================================================== */
+
+const $=id=>document.getElementById(id);
+$("headerLogo").src=LOGO_SRC;
+$("footerLogo").src=LOGO_SRC;
+$("year").textContent=new Date().getFullYear();
+
+let student={};
+try{student=JSON.parse(localStorage.getItem("studentProfile")||"{}")}catch(e){}
+const studentName=student.name||localStorage.getItem("studentName")||"Aluno";
+$("userAvatar").textContent=studentName.split(" ").filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase()||"A";
+
+/* SHELL / SIDEBAR */
+const sidebar=$("sidebar"),main=$("main"),footer=$("footer"),overlay=$("overlay");
+$("menuToggle").addEventListener("click",()=>{
+ if(window.innerWidth<=760){
+  sidebar.classList.toggle("mobile-open");
+  overlay.classList.toggle("show");
+ }else{
+  sidebar.classList.toggle("collapsed");
+  main.classList.toggle("expanded");
+  footer.classList.toggle("expanded");
+ }
+});
+overlay.addEventListener("click",()=>{
+ sidebar.classList.remove("mobile-open");
+ overlay.classList.remove("show");
+});
+
+/* MESES */
+const monthNames=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const weekNames=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+let currentMonth=0;
+let selectedDate="2027-01-01";
+
+/*
+  date: data no formato YYYY-MM-DD.
+  status: confirmado | previsao.
+  type: Inscrição | Prova | Resultado | Etapa | Matrícula.
+  category: Olimpíada | Universidade.
+  officialUrl: página oficial da organização.
+*/
+
+const events=[
+ /* JANEIRO — resultados e chamadas de vestibulares 2027 */
+ {
+  id:"fuvest-resultado-2027",date:"2027-01-26",
+  title:"FUVEST 2027 · 1ª chamada",
+  institution:"USP / FUVEST",category:"Universidade",
+  type:"Resultado",area:"Geral",status:"confirmado",
+  description:"Divulgação da primeira lista de convocados para matrícula do Vestibular FUVEST 2027.",
+  officialUrl:"https://www.fuvest.br/"
+ },
+ {
+  id:"unicamp-resultado-2027",date:"2027-01-25",
+  title:"UNICAMP 2027 · 1ª chamada",
+  institution:"UNICAMP",category:"Universidade",
+  type:"Resultado",area:"Geral",status:"confirmado",
+  description:"Divulgação da primeira chamada do Vestibular UNICAMP 2027.",
+  officialUrl:"https://www.comvest.unicamp.br/"
+ },
+ {
+  id:"unesp-resultado-2027",date:"2027-01-27",
+  title:"UNESP 2027 · resultado",
+  institution:"UNESP",category:"Universidade",
+  type:"Resultado",area:"Geral",status:"confirmado",
+  description:"Previsão de divulgação da lista de aprovados conforme calendário de referência do processo seletivo.",
+  officialUrl:"https://www.vunesp.com.br/",
+  note:"Confira a publicação oficial da Vunesp."
+ },
+
+ /* FEVEREIRO — resultado de premiação da OBF 2026 */
+ {
+  id:"obf-premiacao-3serie",date:"2027-01-08",
+  title:"OBF 2026 · Premiados da 3ª série",
+  institution:"OBF",category:"Olimpíada",
+  type:"Resultado",area:"Física",status:"confirmado",
+  description:"Divulgação dos premiados da 3ª série do ciclo OBF 2026.",
+  officialUrl:"https://www.sbfisica.org.br/v1/olimpiada/"
+ },
+ {
+  id:"obf-premiacao-demais",date:"2027-02-12",
+  title:"OBF 2026 · Premiados das demais séries",
+  institution:"OBF",category:"Olimpíada",
+  type:"Resultado",area:"Física",status:"confirmado",
+  description:"Divulgação dos premiados das demais séries do ciclo OBF 2026.",
+  officialUrl:"https://www.sbfisica.org.br/v1/olimpiada/"
+ },
+
+ /* MARÇO — calendário publicado da Seleta */
+ {
+  id:"obgp-inscricao",date:"2027-03-10",
+  title:"OBGP 2027.1 · Encerramento das inscrições",
+  institution:"OBGP",category:"Olimpíada",
+  type:"Inscrição",area:"Humanas",status:"confirmado",
+  description:"Último dia de inscrição para a Olimpíada Brasileira de Geopolítica 2027.1.",
+  officialUrl:"https://www.seletaeducacao.com.br/"
+ },
+ {
+  id:"obgp-prova",date:"2027-03-17",
+  title:"OBGP 2027.1 · Prova online",
+  institution:"OBGP",category:"Olimpíada",
+  type:"Prova",area:"Humanas",status:"confirmado",
+  description:"Aplicação online da prova da Olimpíada Brasileira de Geopolítica.",
+  officialUrl:"https://www.seletaeducacao.com.br/"
+ },
+ {
+  id:"obgp-resultado",date:"2027-03-24",
+  title:"OBGP 2027.1 · Resultado",
+  institution:"OBGP",category:"Olimpíada",
+  type:"Resultado",area:"Humanas",status:"confirmado",
+  description:"Divulgação dos resultados da edição 2027.1.",
+  officialUrl:"https://www.seletaeducacao.com.br/"
+ },
+
+ /* ABRIL */
+ {
+  id:"obmf-inscricao",date:"2027-03-31",
+  title:"OBMF 2027.1 · Encerramento das inscrições",
+  institution:"OBMF",category:"Olimpíada",
+  type:"Inscrição",area:"Matemática",status:"confirmado",
+  description:"Último dia para inscrição na Olimpíada Brasileira de Matemática Financeira.",
+  officialUrl:"https://www.seletaeducacao.com.br/"
+ },
+ {
+  id:"obmf-prova",date:"2027-04-07",
+  title:"OBMF 2027.1 · Prova online",
+  institution:"OBMF",category:"Olimpíada",
+  type:"Prova",area:"Matemática",status:"confirmado",
+  description:"Aplicação da prova online da edição 2027.1.",
+  officialUrl:"https://www.seletaeducacao.com.br/"
+ },
+ {
+  id:"obmf-resultado",date:"2027-04-14",
+  title:"OBMF 2027.1 · Resultado",
+  institution:"OBMF",category:"Olimpíada",
+  type:"Resultado",area:"Matemática",status:"confirmado",
+  description:"Divulgação dos resultados da competição.",
+  officialUrl:"https://www.seletaeducacao.com.br/"
+ },
+ {
+  id:"obiatec-inscricao",date:"2027-04-28",
+  title:"OBIATEC 2027 · Encerramento das inscrições",
+  institution:"OBIATEC",category:"Olimpíada",
+  type:"Inscrição",area:"Informática",status:"confirmado",
+  description:"Último dia de inscrição para a Olimpíada Brasileira de IA e Tecnologia.",
+  officialUrl:"https://www.seletaeducacao.com.br/"
+ },
+
+ /* MAIO */
+ {
+  id:"obiatec-prova",date:"2027-05-05",
+  title:"OBIATEC 2027 · Prova e início dos projetos",
+  institution:"OBIATEC",category:"Olimpíada",
+  type:"Prova",area:"Informática",status:"confirmado",
+  description:"Prova online e início da etapa de projetos da competição.",
+  officialUrl:"https://www.seletaeducacao.com.br/"
+ },
+ {
+  id:"obiatec-resultado",date:"2027-05-12",
+  title:"OBIATEC 2027 · Resultado",
+  institution:"OBIATEC",category:"Olimpíada",
+  type:"Resultado",area:"Informática",status:"confirmado",
+  description:"Divulgação dos resultados da edição.",
+  officialUrl:"https://www.seletaeducacao.com.br/"
+ },
+ {
+  id:"obli-inscricao",date:"2027-05-12",
+  title:"OBLI 2027.1 · Encerramento das inscrições",
+  institution:"OBLI",category:"Olimpíada",
+  type:"Inscrição",area:"Geral",status:"confirmado",
+  description:"Último dia para inscrição na Olimpíada Brasileira de Língua Inglesa.",
+  officialUrl:"https://www.seletaeducacao.com.br/"
+ },
+ {
+  id:"obli-prova",date:"2027-05-19",
+  title:"OBLI 2027.1 · Prova online",
+  institution:"OBLI",category:"Olimpíada",
+  type:"Prova",area:"Geral",status:"confirmado",
+  description:"Aplicação online da prova da Olimpíada Brasileira de Língua Inglesa.",
+  officialUrl:"https://www.seletaeducacao.com.br/"
+ },
+ {
+  id:"obli-resultado",date:"2027-05-26",
+  title:"OBLI 2027.1 · Resultado",
+  institution:"OBLI",category:"Olimpíada",
+  type:"Resultado",area:"Geral",status:"confirmado",
+  description:"Divulgação dos resultados da edição.",
+  officialUrl:"https://www.seletaeducacao.com.br/"
+ },
+ {
+  id:"obne-inscricao",date:"2027-05-26",
+  title:"OBNE 2027 · Encerramento das inscrições",
+  institution:"OBNE",category:"Olimpíada",
+  type:"Inscrição",area:"Geral",status:"confirmado",
+  description:"Último dia de inscrição para a Olimpíada Brasileira de Negócios e Empreendedorismo.",
+  officialUrl:"https://www.seletaeducacao.com.br/"
+ },
+
+ /* JUNHO */
+ {
+  id:"obne-prova",date:"2027-06-02",
+  title:"OBNE 2027 · Prova e início dos projetos",
+  institution:"OBNE",category:"Olimpíada",
+  type:"Prova",area:"Geral",status:"confirmado",
+  description:"Prova online e início da etapa de projetos da competição.",
+  officialUrl:"https://www.seletaeducacao.com.br/"
+ },
+ {
+  id:"obne-resultado",date:"2027-06-09",
+  title:"OBNE 2027 · Resultado",
+  institution:"OBNE",category:"Olimpíada",
+  type:"Resultado",area:"Geral",status:"confirmado",
+  description:"Divulgação dos resultados da edição.",
+  officialUrl:"https://www.seletaeducacao.com.br/"
+ },
+
+ /* SETEMBRO */
+ {
+  id:"tnbio-inscricao",date:"2027-08-25",
+  title:"TNBio 2027 · Encerramento das inscrições",
+  institution:"TNBio",category:"Olimpíada",
+  type:"Inscrição",area:"Biologia",status:"confirmado",
+  description:"Último dia de inscrição para o Torneio Nacional de Biologia.",
+  officialUrl:"https://www.seletaeducacao.com.br/"
+ },
+ {
+  id:"tnbio-prova",date:"2027-09-01",
+  title:"TNBio 2027 · Prova",
+  institution:"TNBio",category:"Olimpíada",
+  type:"Prova",area:"Biologia",status:"confirmado",
+  description:"Aplicação da prova do Torneio Nacional de Biologia.",
+  officialUrl:"https://www.seletaeducacao.com.br/"
+ },
+ {
+  id:"tnbio-resultado",date:"2027-09-08",
+  title:"TNBio 2027 · Resultado",
+  institution:"TNBio",category:"Olimpíada",
+  type:"Resultado",area:"Biologia",status:"confirmado",
+  description:"Divulgação dos resultados do torneio.",
+  officialUrl:"https://www.seletaeducacao.com.br/"
+ }
+];
+
+/* Datas de competições e vestibulares cuja edição 2027
+   ainda não tem calendário oficial completo publicado.
+   O mês é apenas uma referência de acompanhamento. */
+const undatedEvents=[
+ {
+  id:"obmep-2027",month:5,
+  title:"OBMEP 2027",
+  institution:"OBMEP",category:"Olimpíada",area:"Matemática",
+  period:"Período tradicional: primeiro semestre",
+  description:"Acompanhar publicação do regulamento, período de inscrição, primeira fase e calendário da segunda fase.",
+  officialUrl:"https://www.obmep.org.br/"
+ },
+ {
+  id:"obm-2027",month:6,
+  title:"OBM 2027",
+  institution:"OBM",category:"Olimpíada",area:"Matemática",
+  period:"Cronograma 2027 a publicar",
+  description:"Acompanhar regulamento, etapas classificatórias e calendário da Olimpíada Brasileira de Matemática.",
+  officialUrl:"https://www.obm.org.br/"
+ },
+ {
+  id:"oba-2027",month:5,
+  title:"OBA 2027",
+  institution:"OBA",category:"Olimpíada",area:"Astronomia",
+  period:"Período tradicional: maio",
+  description:"Acompanhar abertura das inscrições, aplicação da prova e divulgação dos resultados da Olimpíada Brasileira de Astronomia.",
+  officialUrl:"https://www.oba.org.br/"
+ },
+ {
+  id:"obf-2027",month:5,
+  title:"OBF 2027",
+  institution:"OBF",category:"Olimpíada",area:"Física",
+  period:"Cronograma 2027 a publicar",
+  description:"Acompanhar calendário das fases teóricas, etapas experimentais e critérios de classificação.",
+  officialUrl:"https://www.sbfisica.org.br/v1/olimpiada/"
+ },
+ {
+  id:"obq-2027",month:8,
+  title:"OBQ 2027",
+  institution:"OBQ",category:"Olimpíada",area:"Química",
+  period:"Cronograma 2027 a publicar",
+  description:"Acompanhar as etapas estaduais, classificação e prova nacional da Olimpíada Brasileira de Química.",
+  officialUrl:"https://www.obquimica.org/"
+ },
+ {
+  id:"obi-2027",month:6,
+  title:"OBI 2027",
+  institution:"OBI",category:"Olimpíada",area:"Informática",
+  period:"Período tradicional: primeiro semestre",
+  description:"Acompanhar inscrições, fase local, fase estadual e etapas nacionais da Olimpíada Brasileira de Informática.",
+  officialUrl:"https://olimpiada.ic.unicamp.br/"
+ },
+ {
+  id:"onhb-2027",month:5,
+  title:"ONHB 2027",
+  institution:"ONHB",category:"Olimpíada",area:"Humanas",
+  period:"Cronograma 2027 a publicar",
+  description:"Acompanhar inscrições, fases online e final da Olimpíada Nacional em História do Brasil.",
+  officialUrl:"https://www.olimpiadadehistoria.com.br/"
+ },
+ {
+  id:"obqep-2027",month:8,
+  title:"OBQEP 2027",
+  institution:"OBQEP",category:"Olimpíada",area:"Química",
+  period:"Cronograma 2027 a publicar",
+  description:"Acompanhar regulamento e calendário da Olimpíada Brasileira de Química das Escolas Públicas.",
+  officialUrl:"https://www.obquimica.org/"
+ },
+ {
+  id:"fuvest-2028",month:8,
+  title:"FUVEST 2028 · inscrições",
+  institution:"USP / FUVEST",category:"Universidade",area:"Geral",
+  period:"Janela de inscrição a confirmar",
+  description:"Acompanhar publicação do edital e abertura das inscrições para ingresso na USP em 2028.",
+  officialUrl:"https://www.fuvest.br/"
+ },
+ {
+  id:"unicamp-2028",month:8,
+  title:"UNICAMP 2028 · inscrições",
+  institution:"UNICAMP",category:"Universidade",area:"Geral",
+  period:"Janela de inscrição a confirmar",
+  description:"Acompanhar edital, inscrições e calendário do Vestibular UNICAMP para ingresso em 2028.",
+  officialUrl:"https://www.comvest.unicamp.br/"
+ },
+ {
+  id:"unesp-2028",month:9,
+  title:"UNESP 2028 · inscrições",
+  institution:"UNESP",category:"Universidade",area:"Geral",
+  period:"Janela de inscrição a confirmar",
+  description:"Acompanhar edital, inscrições e calendário do vestibular para ingresso em 2028.",
+  officialUrl:"https://www.vunesp.com.br/"
+ },
+ {
+  id:"enem-2027",month:11,
+  title:"ENEM 2027",
+  institution:"ENEM",category:"Universidade",area:"Geral",
+  period:"Aplicação no segundo semestre — data a publicar",
+  description:"Acompanhar edital, período de inscrição, solicitação de isenção e dias de aplicação do exame.",
+  officialUrl:"https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem"
+ },
+ {
+  id:"ita-2028",month:9,
+  title:"ITA 2028 · processo seletivo",
+  institution:"ITA",category:"Universidade",area:"Geral",
+  period:"Cronograma 2028 a publicar",
+  description:"Acompanhar edital e calendário do processo seletivo para ingresso em 2028.",
+  officialUrl:"https://www.vestibular.ita.br/"
+ },
+ {
+  id:"ime-2028",month:9,
+  title:"IME 2028 · processo seletivo",
+  institution:"IME",category:"Universidade",area:"Geral",
+  period:"Cronograma 2028 a publicar",
+  description:"Acompanhar publicação do edital e calendário do concurso de admissão.",
+  officialUrl:"https://www.ime.eb.br/"
+ },
+ {
+  id:"fgv-2028",month:8,
+  title:"FGV · processos seletivos 2028",
+  institution:"FGV",category:"Universidade",area:"Geral",
+  period:"Editais e períodos variam por curso",
+  description:"Acompanhar os processos seletivos, vestibulares e modalidades de ingresso da Fundação Getulio Vargas.",
+  officialUrl:"https://vestibular.fgv.br/"
+ },
+ {
+  id:"insper-2028",month:8,
+  title:"INSPER · processo seletivo 2028",
+  institution:"INSPER",category:"Universidade",area:"Geral",
+  period:"Calendário 2028 a publicar",
+  description:"Acompanhar edital, inscrições, provas e demais modalidades de ingresso.",
+  officialUrl:"https://www.insper.edu.br/"
+ },
+ {
+  id:"ufabc-2028",month:10,
+  title:"UFABC · ingresso 2028",
+  institution:"UFABC",category:"Universidade",area:"Geral",
+  period:"Forma de ingresso e cronograma a confirmar",
+  description:"Acompanhar os editais de ingresso e as possibilidades de seleção para a UFABC.",
+  officialUrl:"https://www.ufabc.edu.br/"
+ }
+];
+
+/* UTILITÁRIOS */
+function parseDate(date){
+ const [y,m,d]=date.split("-").map(Number);
+ return new Date(y,m-1,d,12);
+}
+function formatDate(date){
+ return parseDate(date).toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"});
+}
+function shortMonth(date){
+ return parseDate(date).toLocaleDateString("pt-BR",{month:"short"}).replace(".","");
+}
+function eventMonth(event){
+ return event.date?Number(event.date.slice(5,7)):event.month;
+}
+function eventDay(event){
+ return event.date?Number(event.date.slice(8,10)):null;
+}
+function typeClass(event){
+ if(event.type==="Inscrição")return "registration";
+ if(event.type==="Resultado")return "result";
+ return event.category==="Universidade"?"university":"olympiad";
+}
+function statusText(status){
+ if(status==="confirmado")return "DATA CONFIRMADA";
+ if(status==="previsao")return "PREVISÃO";
+ return "A DEFINIR";
+}
+function statusClass(status){
+ if(status==="confirmado")return "status-confirmed";
+ if(status==="previsao")return "status-predicted";
+ return "status-pending";
+}
+
+/* FILTROS */
+const institutionNames=[...new Set([
+ ...events.map(e=>e.institution),
+ ...undatedEvents.map(e=>e.institution)
+])].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+
+institutionNames.forEach(name=>{
+ const op=document.createElement("option");
+ op.value=name;op.textContent=name;
+ $("institutionFilter").appendChild(op);
+});
+
+let selectedCategory="";
+
+function getFilteredDated(){
+ const search=$("searchFilter").value.trim().toLowerCase();
+ const category=$("categoryFilter").value;
+ const institution=$("institutionFilter").value;
+ const type=$("typeFilter").value;
+ const area=$("areaFilter").value;
+ const month=$("monthFilter").value;
+ const status=$("statusFilter").value;
+ const view=$("viewFilter").value;
+
+ return events.filter(e=>{
+  const hay=[e.title,e.institution,e.description,e.area,e.category,e.type].join(" ").toLowerCase();
+  return (!search||hay.includes(search))&&
+   (!category||e.category===category)&&
+   (!institution||e.institution===institution)&&
+   (!type||e.type===type)&&
+   (!area||e.area===area)&&
+   (!month||eventMonth(e)===Number(month))&&
+   (!status||e.status===status)&&
+   view!=="undated";
+ }).sort((a,b)=>a.date.localeCompare(b.date));
+}
+
+function getFilteredUndated(){
+ const search=$("searchFilter").value.trim().toLowerCase();
+ const category=$("categoryFilter").value;
+ const institution=$("institutionFilter").value;
+ const area=$("areaFilter").value;
+ const month=$("monthFilter").value;
+ const status=$("statusFilter").value;
+ const view=$("viewFilter").value;
+
+ return undatedEvents.filter(e=>{
+  const hay=[e.title,e.institution,e.description,e.area,e.category,e.period].join(" ").toLowerCase();
+  return (!search||hay.includes(search))&&
+   (!category||e.category===category)&&
+   (!institution||e.institution===institution)&&
+   (!area||e.area===area)&&
+   (!month||e.month===Number(month))&&
+   (!status||status!=="confirmado")&&
+   view!=="dated";
+ });
+}
+
+/* CONTADORES */
+$("eventCount").textContent=events.length+undatedEvents.length;
+$("olympiadCount").textContent=events.filter(e=>e.category==="Olimpíada").length+undatedEvents.filter(e=>e.category==="Olimpíada").length;
+$("universityCount").textContent=events.filter(e=>e.category==="Universidade").length+undatedEvents.filter(e=>e.category==="Universidade").length;
+$("registrationCount").textContent=events.filter(e=>e.type==="Inscrição").length;
+$("pendingCount").textContent=undatedEvents.length;
+
+/* CALENDÁRIO */
+function renderCalendar(){
+ const grid=$("calendarGrid");
+ const year=2027;
+ const firstDay=new Date(year,currentMonth,1).getDay();
+ const daysInMonth=new Date(year,currentMonth+1,0).getDate();
+ const prevDays=new Date(year,currentMonth,0).getDate();
+
+ $("monthTitle").textContent=monthNames[currentMonth]+" "+year;
+ $("agendaTitle").textContent="Agenda de "+monthNames[currentMonth].toLowerCase();
+ grid.innerHTML="";
+
+ weekNames.forEach(day=>{
+  const el=document.createElement("div");
+  el.className="weekday";
+  el.textContent=day;
+  grid.appendChild(el);
+ });
+
+ const cells=Math.ceil((firstDay+daysInMonth)/7)*7;
+
+ for(let i=0;i<cells;i++){
+  let day,month=currentMonth,cellYear=year,other=false;
+
+  if(i<firstDay){
+   day=prevDays-firstDay+i+1;
+   month=currentMonth-1;
+   other=true;
+  }else if(i>=firstDay+daysInMonth){
+   day=i-firstDay-daysInMonth+1;
+   month=currentMonth+1;
+   other=true;
+  }else{
+   day=i-firstDay+1;
+  }
+
+  const cell=document.createElement("div");
+  cell.className="day-cell";
+  if(other)cell.classList.add("other-month");
+
+  const dateObj=new Date(year,month,day,12);
+  const iso=dateObj.getFullYear()+"-"+String(dateObj.getMonth()+1).padStart(2,"0")+"-"+String(day).padStart(2,"0");
+
+  if(selectedDate===iso)cell.classList.add("selected");
+
+  const number=document.createElement("div");
+  number.className="day-number";
+  number.textContent=day;
+  cell.appendChild(number);
+
+  const dayEvents=getFilteredDated().filter(e=>e.date===iso);
+  const eventContainer=document.createElement("div");
+  eventContainer.className="day-events";
+
+  dayEvents.slice(0,2).forEach(event=>{
+   const tag=document.createElement("div");
+   tag.className="day-event "+typeClass(event);
+   tag.textContent=event.institution+" · "+event.type;
+   tag.title=event.title;
+   eventContainer.appendChild(tag);
+  });
+
+  if(dayEvents.length>2){
+   const more=document.createElement("div");
+   more.className="more-events";
+   more.textContent="+"+(dayEvents.length-2)+" eventos";
+   eventContainer.appendChild(more);
+  }
+
+  cell.appendChild(eventContainer);
+  cell.addEventListener("click",()=>{
+   selectedDate=iso;
+   if(!other){
+    renderCalendar();
+    renderAgenda();
+   }else{
+    currentMonth=dateObj.getMonth();
+    selectedDate=iso;
+    renderCalendar();
+    renderAgenda();
+   }
+  });
+
+  grid.appendChild(cell);
+ }
+ renderAgenda();
+}
+
+/* AGENDA DO MÊS / DIA */
+function renderAgenda(){
+ const list=$("agendaList");
+ const monthEvents=getFilteredDated().filter(e=>eventMonth(e)===currentMonth+1);
+ const selectedEvents=monthEvents.filter(e=>e.date===selectedDate);
+ const showSelected=selectedEvents.length>0;
+ const items=showSelected?selectedEvents:monthEvents;
+
+ $("agendaSubtitle").textContent=showSelected
+  ?formatDate(selectedDate)+" · eventos do dia"
+  :"Todos os eventos com data definida no mês.";
+
+ if(!items.length){
+  list.innerHTML='<div class="agenda-empty">Nenhum evento encontrado para este período com os filtros atuais.</div>';
+  return;
+ }
+
+ list.innerHTML="";
+ items.forEach(e=>{
+  const d=eventDay(e);
+  const row=document.createElement("div");
+  row.className="agenda-item";
+  row.innerHTML=`
+   <div class="agenda-date"><strong>${String(d).padStart(2,"0")}</strong><span>${shortMonth(e.date)}</span></div>
+   <div>
+    <div class="agenda-title">${e.title}</div>
+    <div class="agenda-meta">${e.institution} · ${e.type}</div>
+    <span class="agenda-status ${statusClass(e.status)}">${statusText(e.status)}</span>
+   </div>`;
+  row.addEventListener("click",()=>openEvent(e));
+  row.style.cursor="pointer";
+  list.appendChild(row);
+ });
+}
+
+/* PRÓXIMOS EVENTOS */
+function renderUpcoming(){
+ const container=$("upcomingList");
+ const dated=getFilteredDated();
+ const future=dated.filter(e=>eventMonth(e)>=1);
+ const undated=getFilteredUndated();
+
+ $("filterCount").textContent=`${dated.length+undated.length} evento(s) encontrado(s)`;
+ $("upcomingCount").textContent=future.length+" datas";
+ container.innerHTML="";
+
+ const next=future.slice(0,12);
+ if(!next.length){
+  container.innerHTML='<div class="agenda-empty">Nenhuma data definida corresponde aos filtros.</div>';
+  return;
+ }
+
+ next.forEach(e=>{
+  const d=parseDate(e.date);
+  const row=document.createElement("article");
+  row.className="event-row";
+  row.innerHTML=`
+   <div class="event-date"><strong>${String(d.getDate()).padStart(2,"0")}</strong><span>${shortMonth(e.date)}</span></div>
+   <div class="event-main">
+    <strong>${e.title}</strong>
+    <p>${e.description}</p>
+    <div class="event-tags">
+     <span class="tag ${e.category==="Olimpíada"?"purple":"blue"}">${e.category}</span>
+     <span class="tag">${e.institution}</span>
+     <span class="tag">${e.type}</span>
+     <span class="tag green">Confirmada</span>
+    </div>
+   </div>
+   <div class="event-action"><button class="btn btn-outline" data-open-event="${e.id}">Detalhes</button></div>`;
+  container.appendChild(row);
+ });
+
+ renderUndated();
+}
+
+/* EVENTOS SEM DATA DEFINIDA */
+function renderUndated(){
+ const container=$("undatedList");
+ const items=getFilteredUndated();
+ container.innerHTML="";
+
+ if(!items.length){
+  container.innerHTML='<div class="agenda-empty" style="grid-column:1/-1">Nenhum evento a confirmar corresponde aos filtros.</div>';
+  return;
+ }
+
+ items.forEach(e=>{
+  const card=document.createElement("article");
+  card.className="undated-card";
+  card.innerHTML=`
+   <strong>${e.title}</strong>
+   <p>${e.description}</p>
+   <span>${e.period}</span>
+   <div class="event-tags">
+    <span class="tag ${e.category==="Olimpíada"?"purple":"blue"}">${e.category}</span>
+    <span class="tag">${e.institution}</span>
+   </div>
+   <div style="margin-top:10px"><button class="btn btn-outline" data-open-undated="${e.id}">Ver detalhes</button></div>`;
+  container.appendChild(card);
+ });
+}
+
+/* DETALHES */
+function openEvent(event){
+ $("modalTitle").textContent=event.title;
+ $("modalContent").innerHTML=`
+  <div class="eyebrow">${event.category} · ${event.type}</div>
+  <h2 style="font-size:19px;margin:0 0 10px">${event.title}</h2>
+  <p>${event.description}</p>
+  <div class="modal-detail-grid">
+   <div class="detail-cell"><span>Instituição</span><strong>${event.institution}</strong></div>
+   <div class="detail-cell"><span>Data</span><strong>${formatDate(event.date)}</strong></div>
+   <div class="detail-cell"><span>Área</span><strong>${event.area}</strong></div>
+   <div class="detail-cell"><span>Tipo</span><strong>${event.type}</strong></div>
+  </div>
+  <span class="agenda-status ${statusClass(event.status)}">${statusText(event.status)}</span>
+  ${event.note?`<p>${event.note}</p>`:""}
+  <div class="modal-actions">
+   <button class="btn btn-primary" onclick="window.open('${event.officialUrl}','_blank','noopener')">Acessar página oficial ↗</button>
+   <button class="btn btn-outline" onclick="closeModal()">Fechar</button>
+  </div>`;
+ $("eventModal").classList.add("show");
+}
+
+function openUndated(event){
+ $("modalTitle").textContent=event.title;
+ $("modalContent").innerHTML=`
+  <div class="eyebrow">${event.category} · CALENDÁRIO 2027</div>
+  <h2 style="font-size:19px;margin:0 0 10px">${event.title}</h2>
+  <p>${event.description}</p>
+  <div class="modal-detail-grid">
+   <div class="detail-cell"><span>Instituição</span><strong>${event.institution}</strong></div>
+   <div class="detail-cell"><span>Área</span><strong>${event.area}</strong></div>
+   <div class="detail-cell"><span>Período</span><strong>${event.period}</strong></div>
+   <div class="detail-cell"><span>Situação</span><strong>Data a confirmar</strong></div>
+  </div>
+  <span class="agenda-status status-pending">AGUARDANDO CRONOGRAMA OFICIAL</span>
+  <p>O calendário específico da edição ainda não foi confirmado. Acesse a página oficial para consultar novas publicações.</p>
+  <div class="modal-actions">
+   <button class="btn btn-primary" onclick="window.open('${event.officialUrl}','_blank','noopener')">Acessar página oficial ↗</button>
+   <button class="btn btn-outline" onclick="closeModal()">Fechar</button>
+  </div>`;
+ $("eventModal").classList.add("show");
+}
+function closeModal(){$("eventModal").classList.remove("show")}
+
+/* CLIQUES NOS EVENTOS */
+document.addEventListener("click",e=>{
+ const dated=e.target.closest("[data-open-event]");
+ const undated=e.target.closest("[data-open-undated]");
+
+ if(dated){
+  const event=events.find(x=>x.id===dated.dataset.openEvent);
+  if(event)openEvent(event);
+ }
+ if(undated){
+  const event=undatedEvents.find(x=>x.id===undated.dataset.openUndated);
+  if(event)openUndated(event);
+ }
+});
+
+document.querySelectorAll("[data-close]").forEach(btn=>{
+ btn.addEventListener("click",()=>$(btn.dataset.close).classList.remove("show"));
+});
+$("eventModal").addEventListener("click",e=>{
+ if(e.target===$("eventModal"))closeModal();
+});
+
+/* NAVEGAÇÃO ENTRE MESES */
+$("prevMonth").addEventListener("click",()=>{
+ currentMonth=Math.max(0,currentMonth-1);
+ selectedDate="2027-"+String(currentMonth+1).padStart(2,"0")+"-01";
+ renderCalendar();
+});
+$("nextMonth").addEventListener("click",()=>{
+ currentMonth=Math.min(11,currentMonth+1);
+ selectedDate="2027-"+String(currentMonth+1).padStart(2,"0")+"-01";
+ renderCalendar();
+});
+$("currentMonth").addEventListener("click",()=>{
+ currentMonth=0;
+ selectedDate="2027-01-01";
+ renderCalendar();
+});
+
+/* FILTROS */
+function refresh(){
+ renderCalendar();
+ renderUpcoming();
+}
+["searchFilter","categoryFilter","institutionFilter","typeFilter","areaFilter","monthFilter","statusFilter","viewFilter"].forEach(id=>{
+ $(id).addEventListener("input",refresh);
+ $(id).addEventListener("change",()=>{
+  if(id==="monthFilter"&&$(id).value){
+   currentMonth=Number($(id).value)-1;
+   selectedDate="2027-"+String(currentMonth+1).padStart(2,"0")+"-01";
+  }
+  refresh();
+ });
+});
+
+$("applyFilters").addEventListener("click",refresh);
+$("clearFilters").addEventListener("click",()=>{
+ ["searchFilter","categoryFilter","institutionFilter","typeFilter","areaFilter","monthFilter","statusFilter"].forEach(id=>$(id).value="");
+ $("viewFilter").value="all";
+ currentMonth=0;
+ selectedDate="2027-01-01";
+ refresh();
+});
+
+/* BUSCA GLOBAL */
+const searchItems=[
+ ["Dashboard","index.html"],
+ ["Minhas Olimpíadas","minhas-olimpiadas.html"],
+ ["Meus Cursos","meus-cursos.html"],
+ ["Certificados","certificados.html"],
+ ["Resultados","resultados.html"],
+ ["Minhas Provas","minhas-provas.html"],
+ ["Simulados","simulados.html"],
+ ["Banco de Provas","banco-de-provas.html"],
+ ["Banco de Questões","banco-de-questoes.html"],
+ ["Trilha Universitária","trilha-universitaria.html"],
+ ["Calendário","calendario.html"],
+ ["Videoaulas","videoaulas.html"],
+ ["Meu Perfil","perfil.html"],
+ ["Configurações","configuracoes.html"],
+ ["Suporte","suporte.html"]
+];
+
+$("globalSearch").addEventListener("input",()=>{
+ const term=$("globalSearch").value.trim().toLowerCase();
+ const box=$("globalResults");
+ if(!term){box.classList.remove("show");box.innerHTML="";return}
+ const matches=searchItems.filter(x=>x[0].toLowerCase().includes(term)).slice(0,7);
+ box.innerHTML=matches.length
+  ?matches.map(x=>`<button onclick="location.href='${x[1]}'">${x[0]}</button>`).join("")
+  :'<button>Nenhuma página encontrada</button>';
+ box.classList.add("show");
+});
+$("globalSearch").addEventListener("keydown",e=>{
+ if(e.key==="Enter"){
+  const first=$("globalResults").querySelector("button[onclick]");
+  if(first)first.click();
+ }
+ if(e.key==="Escape")$("globalResults").classList.remove("show");
+});
+document.addEventListener("click",e=>{
+ if(!e.target.closest(".header-search"))$("globalResults").classList.remove("show");
+});
+
+/* INICIALIZAÇÃO */
+renderCalendar();
+renderUpcoming();
+</scrip>
+</body>
+</html>
