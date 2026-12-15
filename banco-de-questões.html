@@ -1,0 +1,1172 @@
+OCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banco de Questões | Portal do Aluno</title>
+
+<!-- LOGO UNIVERSAL — INSTITUTO FIBONACCI -->
+
+<script>
+const FIBONACCI_LOGO_SRC = "logo.jpg";
+</script>
+
+<style id="fibonacci-logo-style">
+.fibonacci-brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  flex-shrink: 0 !important;
+}
+
+.fibonacci-logo {
+  width: 44px !important;
+  height: 44px !important;
+  object-fit: contain !important;
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+
+@media(max-width:600px) {
+  .fibonacci-logo {
+    width: 38px !important;
+    height: 38px !important;
+  }
+}
+</style>
+
+<script id="fibonacci-logo-script">
+(function () {
+  function aplicarLogoFibonacci() {
+    const seletores = [
+      ".topbar .brand",
+      ".topbar .logo",
+      ".topbar .brand-area",
+      ".hotbar .brand",
+      ".hotbar .logo",
+      "header .brand",
+      "header .logo",
+      ".navbar-brand"
+    ];
+
+    let container = null;
+
+    for (const seletor of seletores) {
+      container = document.querySelector(seletor);
+      if (container) break;
+    }
+
+    if (!container) return;
+
+    container.classList.add("fibonacci-brand");
+
+    let logo = container.querySelector(".fibonacci-logo");
+
+    if (!logo) {
+      logo = document.createElement("img");
+      logo.className = "fibonacci-logo";
+      logo.alt = "Instituto Fibonacci";
+      container.prepend(logo);
+    }
+
+    logo.src = FIBONACCI_LOGO_SRC;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", aplicarLogoFibonacci);
+  } else {
+    aplicarLogoFibonacci();
+  }
+})();
+</script>
+
+<!-- FIM LOGO UNIVERSAL -->
+
+<style>
+:root{
+ --purple:#a241cc;--purple-dark:#76239d;--purple-light:#f5eafa;
+ --navy:#142544;--navy2:#1c3155;--ink:#151b43;
+ --muted:#71809e;--bg:#f6f6fa;--line:#e9eaf1;--white:#fff;
+ --green:#159b70;--orange:#d66b25;--blue:#2875d7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select{font:inherit}
+a{text-decoration:none;color:inherit}
+svg{display:block;width:21px;height:21px;flex-shrink:0}
+
+/* HEADER ORIGINAL */
+.topbar{
+ min-height:82px;background:linear-gradient(110deg,#7620a9,#a241cc 55%,#8525bd);
+ display:flex;align-items:center;padding:0 30px;gap:30px;position:sticky;top:0;
+ z-index:100;color:white;box-shadow:0 4px 20px #35144b20
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:235px}
+.brand img{width:53px;height:53px;object-fit:contain;border-radius:50%;background:#fff}
+.brand-name{font-size:17px;font-weight:750;line-height:1.12;letter-spacing:-.4px}
+.search-area{flex:1;max-width:570px;position:relative}
+.search-box{
+ display:flex;align-items:center;gap:12px;height:46px;padding:0 16px;
+ background:#ffffff20;border:1px solid #ffffff38;border-radius:12px;transition:.2s
+}
+.search-box:focus-within{background:white;color:var(--ink)}
+.search-box input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:inherit;font-size:13px}
+.search-box input::placeholder{color:#ffffffd9}
+.search-box:focus-within input::placeholder{color:#8790a5}
+.search-results{
+ display:none;position:absolute;top:54px;left:0;width:100%;background:white;color:var(--ink);
+ border:1px solid var(--line);border-radius:12px;box-shadow:0 15px 40px #101b3b20;overflow:hidden;z-index:150
+}
+.search-results.show{display:block}
+.search-result{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid #f0f1f5;cursor:pointer}
+.search-result:hover{background:#f8f2fb}
+.search-result-icon{width:33px;height:33px;display:grid;place-items:center;border-radius:9px;background:var(--purple-light);color:var(--purple-dark)}
+.search-result strong{display:block;font-size:13px}
+.search-result small{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.search-empty{padding:18px;font-size:13px;color:var(--muted)}
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:13px}
+.header-icon{width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:white;cursor:pointer}
+.header-icon:hover{background:#ffffff20}
+.account-menu{position:relative}
+.profile-selector{
+ display:flex;align-items:center;gap:11px;padding:11px 15px;border:1px solid #ffffff30;
+ border-radius:10px;color:white;background:#ffffff1c;font-size:13px;font-weight:700;cursor:pointer;transition:.2s
+}
+.profile-selector:hover,.profile-selector.open{background:#ffffff32}
+.profile-selector .chevron{transition:transform .2s;font-size:12px}
+.profile-selector.open .chevron{transform:rotate(180deg)}
+.account-dropdown{
+ display:none;position:absolute;top:53px;right:0;width:245px;padding:9px;background:white;color:var(--ink);
+ border:1px solid var(--line);border-radius:13px;box-shadow:0 15px 40px #101b3b22;z-index:200
+}
+.account-dropdown.show{display:block;animation:drop .18s ease}
+@keyframes drop{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.account-heading{padding:10px 11px;border-bottom:1px solid var(--line);margin-bottom:7px}
+.account-heading strong{font-size:12px;display:block}
+.account-heading small{font-size:10px;color:var(--muted)}
+.account-option{display:flex;align-items:center;gap:11px;width:100%;padding:12px 11px;border-radius:9px;font-size:12px;text-align:left;border:0;background:white;cursor:pointer}
+.account-option:hover{background:#f7f0fb}
+.account-option .option-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:#f2e7f8;color:var(--purple-dark)}
+.account-option strong{display:block;font-size:12px}
+.account-option small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.account-option.current{background:#faf5fd}
+.account-option .check{margin-left:auto;color:var(--purple);font-weight:bold}
+.profile-avatar{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:white;color:var(--purple)}
+.mobile-toggle{display:none;width:37px;height:37px;border:0;border-radius:8px;background:#ffffff20;color:white}
+
+/* SIDEBAR ORIGINAL */
+.layout{display:flex;min-height:calc(100vh - 82px)}
+.sidebar{
+ width:248px;flex-shrink:0;background:linear-gradient(180deg,#142544,#10203c);color:white;
+ padding:20px 12px;position:sticky;top:82px;height:calc(100vh - 82px);
+ overflow-y:auto;transition:width .3s,transform .3s;z-index:90
+}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:#ffffff30;border-radius:10px}
+.nav-heading{padding:17px 14px 8px;color:#8998b7;font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+.nav-link{display:flex;align-items:center;gap:13px;min-height:47px;padding:11px 14px;margin:2px 0;border-radius:7px;position:relative;color:#e4e9f4;font-size:13px;transition:.2s}
+.nav-link svg{width:20px;height:20px}
+.nav-link:hover{background:#ffffff13}
+.nav-link.active{background:#ffffff17;color:white}
+.nav-link.active:before{content:"";position:absolute;left:-12px;top:0;bottom:0;width:4px;background:var(--purple)}
+.nav-label{flex:1}
+.work-tag{font-size:8px;font-weight:800;white-space:nowrap;color:#f1d9ff;background:#ffffff1c;padding:4px 6px;border-radius:4px}
+.collapse-btn{position:absolute;right:11px;top:9px;border:0;width:26px;height:26px;border-radius:6px;color:white;background:#ffffff16;cursor:pointer}
+.sidebar.collapsed{width:76px}
+.sidebar.collapsed .nav-heading,.sidebar.collapsed .nav-label,.sidebar.collapsed .work-tag{display:none}
+.sidebar.collapsed .nav-link{justify-content:center;padding:13px 5px}
+
+/* ÁREA CENTRAL */
+.main{flex:1;min-width:0;max-width:1800px;margin:auto;padding:34px clamp(20px,3vw,45px) 50px}
+.breadcrumb{font-size:11px;color:#8490a9;margin-bottom:19px}
+.breadcrumb strong{color:#4d5875}
+.page-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:23px}
+.eyebrow{font-size:11px;font-weight:800;color:#7481a2;letter-spacing:1px;text-transform:uppercase}
+.page-heading h1{font-size:35px;letter-spacing:-1.2px;margin:8px 0;color:#10173e}
+.page-heading p{color:#697899;font-size:13px;line-height:1.7;max-width:720px}
+.date-chip{border:1px solid var(--line);background:white;padding:11px 15px;border-radius:10px;color:#65718d;font-size:12px;white-space:nowrap}
+
+/* DESTAQUE */
+.hero{
+ background:linear-gradient(110deg,#7620a9,#a241cc 57%,#8525bd);
+ border-radius:13px;color:white;padding:26px 29px;position:relative;overflow:hidden;
+ box-shadow:0 8px 22px #76239d17
+}
+.hero:after{content:"∑";position:absolute;right:55px;top:-49px;font-size:190px;font-weight:800;color:#ffffff12;line-height:1}
+.hero h2{font-size:23px;letter-spacing:-.5px;margin-bottom:8px;position:relative;z-index:1}
+.hero p{font-size:12px;color:#f4e8fa;line-height:1.7;max-width:680px;position:relative;z-index:1}
+.hero-numbers{display:flex;gap:36px;flex-wrap:wrap;margin-top:20px;position:relative;z-index:1}
+.hero-number strong{display:block;font-size:23px}
+.hero-number span{font-size:10px;color:#eedcf7}
+
+/* INDICADORES */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:18px 0 24px}
+.stat{background:white;border:1px solid var(--line);border-radius:12px;min-height:100px;padding:16px;display:flex;align-items:center;gap:13px;transition:.2s}
+.stat:hover{transform:translateY(-3px);box-shadow:0 9px 23px #1b24430d}
+.stat-icon{width:43px;height:43px;flex-shrink:0;display:grid;place-items:center;border-radius:11px}
+.stat-icon svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stat-purple .stat-icon{background:#f1e6f8;color:#922cc1}
+.stat-blue .stat-icon{background:#e9f1fc;color:#2875d7}
+.stat-green .stat-icon{background:#e7f6ef;color:#159b70}
+.stat-orange .stat-icon{background:#fff1e8;color:#d66b25}
+.stat-number{font-size:26px;font-weight:800;letter-spacing:-1px}
+.stat-label{font-size:10px;color:var(--muted);font-weight:650;margin-top:4px}
+
+/* TÍTULOS E PAINÉIS */
+.section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:29px 0 14px}
+.section-heading h2{font-size:19px;letter-spacing:-.5px}
+.section-heading p{font-size:11px;color:var(--muted);margin-top:5px}
+.section-heading a{font-size:11px;color:var(--purple-dark);font-weight:700;white-space:nowrap}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.panel-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 19px;border-bottom:1px solid #eef0f5}
+.panel-header h2{font-size:15px;font-weight:750}
+.panel-header a{color:var(--purple-dark);font-size:11px;font-weight:700;white-space:nowrap}
+.panel-body{padding:15px 18px}
+
+/* QUESTÕES DO DIA */
+.daily-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.daily-card{background:white;border:1px solid var(--line);border-radius:12px;padding:17px;transition:.2s}
+.daily-card:hover{transform:translateY(-3px);border-color:#d9c4e7;box-shadow:0 10px 25px #1a20420c}
+.daily-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.daily-label{font-size:9px;font-weight:850;letter-spacing:.6px;color:var(--purple-dark);background:var(--purple-light);padding:6px 8px;border-radius:5px}
+.daily-card h3{font-size:14px;margin:14px 0 7px}
+.daily-card p{font-size:11px;color:#77829d;line-height:1.6;min-height:36px}
+.daily-meta{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0;font-size:10px;color:var(--muted)}
+.pill{font-size:9px;padding:5px 8px;background:#f1f2f7;color:#647087;border-radius:5px;font-weight:700}
+.pill.purple{background:var(--purple-light);color:var(--purple-dark)}
+.pill.green{background:#e7f6ef;color:#15845e}
+.btn{border:0;border-radius:8px;padding:10px 14px;font-size:11px;font-weight:750;cursor:pointer;transition:.2s}
+.btn-primary{background:var(--purple);color:white}
+.btn-primary:hover{background:var(--purple-dark)}
+.btn-light{background:var(--purple-light);color:var(--purple-dark)}
+.btn-outline{background:white;border:1px solid var(--line);color:#59667d}
+.daily-card .btn{width:100%}
+
+/* ACESSO RÁPIDO */
+.quick-panel{background:white;border:1px solid var(--line);border-radius:12px;padding:16px}
+.quick-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.quick-item{border:1px solid var(--line);background:white;border-radius:10px;padding:13px 7px;text-align:center;color:var(--ink);cursor:pointer;transition:.2s}
+.quick-item:hover,.quick-item.active{border-color:var(--purple);background:#faf5fd;color:var(--purple-dark)}
+.quick-icon{font-size:21px;display:block;margin-bottom:7px}
+.quick-item strong{font-size:10px;display:block}
+.quick-item small{font-size:9px;color:var(--muted);display:block;margin-top:4px}
+
+/* FILTROS */
+.filter-panel{background:white;border:1px solid var(--line);border-radius:12px;padding:17px}
+.filter-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.filter-top strong{font-size:13px}
+.clear-filters{border:0;background:none;color:var(--purple);font-size:11px;font-weight:750;cursor:pointer}
+.filters{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));gap:11px}
+.filters-extra{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-top:12px}
+.field label{display:block;font-size:10px;color:#778197;margin-bottom:6px;font-weight:750}
+.field input,.field select{height:40px;width:100%;border:1px solid var(--line);border-radius:8px;background:white;padding:0 10px;color:var(--ink);font-size:11px;outline:none}
+.field input:focus,.field select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #a241cc12}
+
+/* RESULTADOS */
+.results-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:17px;margin-top:18px}
+.results-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.results-head strong{font-size:14px}
+.results-head span{font-size:10px;color:var(--muted)}
+.question-list{display:flex;flex-direction:column;gap:11px}
+.question-card{background:white;border:1px solid var(--line);border-radius:12px;padding:17px;transition:.2s}
+.question-card:hover{border-color:#d9c4e7;box-shadow:0 8px 20px #1a20420a}
+.q-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.q-number{font-size:10px;color:var(--muted)}
+.question-card h3{font-size:13px;line-height:1.65;margin:13px 0 9px;color:#27334a;font-weight:650}
+.q-meta{display:flex;gap:13px;flex-wrap:wrap;font-size:10px;color:var(--muted)}
+.q-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid #f0f0f4;gap:10px}
+.q-bottom small{font-size:10px;color:var(--muted)}
+.side-card{background:white;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.side-card h3{font-size:12px;margin-bottom:12px}
+.area-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f0f1f5;font-size:11px}
+.area-item:last-child{border:0}
+.area-item span:last-child{color:var(--muted);font-size:10px}
+.progress-track{height:7px;background:#f0eaf4;border-radius:10px;margin-top:8px;overflow:hidden}
+.progress-fill{height:100%;background:var(--purple);border-radius:10px;transition:width .3s}
+.tip{background:#fbf5fe;border:1px solid #f0e0f8;border-radius:10px;padding:13px}
+.tip strong{font-size:11px;color:var(--purple-dark)}
+.tip p{font-size:10px;color:#776783;line-height:1.6;margin-top:7px}
+.empty{background:white;border:1px dashed #d9dce6;border-radius:12px;padding:35px;text-align:center;color:var(--muted);font-size:12px}
+.pagination{display:flex;justify-content:center;gap:6px;margin:19px 0}
+.pagination button{width:32px;height:32px;border:1px solid var(--line);background:white;border-radius:7px;font-size:11px;color:#657087;cursor:pointer}
+.pagination button.active{background:var(--purple);color:white;border-color:var(--purple)}
+
+/* MONTAR LISTA */
+.list-builder{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px 19px;background:white;border:1px solid var(--line);border-radius:12px}
+.list-builder strong{font-size:13px}
+.list-builder p{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.5}
+
+/* MODAIS */
+.overlay{position:fixed;inset:0;background:#101a2db8;z-index:300;display:none;align-items:center;justify-content:center;padding:18px}
+.overlay.show{display:flex}
+.modal{background:white;border-radius:14px;width:min(680px,100%);max-height:90vh;overflow:auto;padding:23px;box-shadow:0 20px 70px #101a3d35}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.modal-head h2{font-size:17px}
+.close{border:0;background:#f1f2f6;border-radius:7px;width:32px;height:32px;font-size:20px;cursor:pointer;color:#58647d}
+.modal-body{font-size:12px;line-height:1.8;padding-top:15px}
+.modal-question{font-size:14px;font-weight:700;line-height:1.7;margin:18px 0}
+.option{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:9px;margin:8px 0;cursor:pointer;font-size:12px;transition:.15s}
+.option:hover{border-color:#d6b0e7;background:#fcf8fe}
+.option.correct{border-color:var(--green);background:#effaf5}
+.option.wrong{border-color:#d95365;background:#fff3f4}
+.option input{accent-color:var(--purple);margin-top:4px}
+.explanation{display:none;margin-top:15px;padding:14px;background:#f3faf6;border:1px solid #d7eee2;border-radius:9px;font-size:11px;line-height:1.7}
+.explanation.show{display:block}
+.modal-actions{display:flex;justify-content:space-between;gap:8px;margin-top:17px}
+.builder-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.builder-grid .field.full{grid-column:1/-1}
+.builder-result{display:none;margin-top:15px;padding:13px;background:#f4f8ff;border-radius:9px;color:#405274;font-size:11px;line-height:1.7}
+.builder-result.show{display:block}
+
+/* FOOTER ORIGINAL */
+.footer{margin-top:43px;background:#142544;color:#e8eaf3;border-radius:13px;overflow:hidden}
+.footer-main{padding:32px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:28px}
+.footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.footer-logo{width:49px;height:49px;object-fit:contain;border-radius:50%;background:white}
+.footer-brand strong{font-size:14px;line-height:1.2}
+.footer-description{max-width:280px;color:#b4bfd3;font-size:11px;line-height:1.8}
+.footer-column h3{color:white;font-size:12px;margin-bottom:15px;letter-spacing:.3px}
+.footer-column a{display:block;color:#b9c4d9;font-size:11px;margin:11px 0;transition:.2s}
+.footer-column a:hover{color:#fff;padding-left:3px}
+.footer-contact{display:flex;flex-direction:column;gap:11px;color:#b9c4d9;font-size:11px}
+.footer-contact a:hover{color:white}
+.footer-social{display:flex;gap:8px;margin-top:17px}
+.footer-social a{width:32px;height:32px;display:grid;place-items:center;border:1px solid #ffffff28;border-radius:8px;color:white;font-size:12px;transition:.2s}
+.footer-social a:hover{background:var(--purple);border-color:var(--purple)}
+.footer-bottom{border-top:1px solid #ffffff1c;padding:16px 30px;display:flex;justify-content:space-between;align-items:center;gap:15px;color:#aab6cc;font-size:10px}
+.footer-bottom strong{color:white}
+
+/* RESPONSIVIDADE */
+@media(max-width:1100px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .quick-grid{grid-template-columns:repeat(3,1fr)}
+ .results-layout{grid-template-columns:1fr}
+ .side-column{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ .filters{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .topbar{min-height:68px;padding:0 12px;gap:10px}
+ .mobile-toggle{display:grid;place-items:center}
+ .brand{min-width:auto;gap:7px}
+ .brand img{width:39px;height:39px}
+ .brand-name{font-size:12px}
+ .search-box{height:39px;padding:0 10px;gap:7px}
+ .search-box input{font-size:11px}
+ .header-actions{display:none}
+ .layout{min-height:calc(100vh - 68px)}
+ .sidebar{position:fixed;top:68px;left:0;bottom:0;width:min(83vw,310px);height:auto;transform:translateX(-105%);transition:transform .3s;box-shadow:10px 0 30px #101a3d30}
+ .sidebar.open{transform:translateX(0)}
+ .sidebar.collapsed{width:min(83vw,310px)}
+ .sidebar.collapsed .nav-heading,.sidebar.collapsed .nav-label,.sidebar.collapsed .work-tag{display:block}
+ .sidebar.collapsed .nav-link{justify-content:flex-start;padding:11px 14px}
+ .collapse-btn{display:none}
+ .mobile-overlay.show{display:block;position:fixed;inset:68px 0 0;background:#101a3d75;z-index:80}
+ .main{padding:22px 14px 32px}
+ .page-heading{display:block}
+ .page-heading h1{font-size:29px}
+ .date-chip{display:inline-block;margin-top:12px}
+ .hero{padding:22px 19px}
+ .hero h2{font-size:20px}
+ .hero:after{right:10px;font-size:130px}
+ .hero-numbers{gap:20px}
+ .stats{gap:10px}
+ .stat{padding:12px;min-height:90px;gap:9px}
+ .stat-icon{width:36px;height:36px}
+ .stat-number{font-size:23px}
+ .stat-label{font-size:9px}
+ .daily-grid{grid-template-columns:1fr}
+ .quick-grid{grid-template-columns:repeat(3,1fr);gap:8px}
+ .quick-item{padding:11px 5px}
+ .filters,.filters-extra{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .side-column{grid-template-columns:1fr}
+ .footer-main{padding:24px 19px;gap:23px;grid-template-columns:1fr 1fr}
+ .footer-bottom{padding:15px 19px;flex-direction:column;align-items:flex-start}
+ .q-bottom{align-items:flex-start;flex-direction:column}
+ .list-builder{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:420px){
+ .brand-name{display:none}
+ .quick-grid{grid-template-columns:repeat(2,1fr)}
+ .filters,.filters-extra{grid-template-columns:1fr 1fr}
+ .footer-main{grid-template-columns:1fr}
+ .builder-grid{grid-template-columns:1fr}
+ .builder-grid .field.full{grid-column:auto}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+
+<button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg>
+</button>
+
+<a href="index.html" class="brand">
+<img class="brand-logo" alt="Instituto Fibonacci">
+<div class="brand-name">Instituto<br>Fibonacci</div>
+</a>
+
+<div class="search-area">
+<div class="search-box">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/>
+</svg>
+<input id="searchInput" type="search" placeholder="Buscar no portal..." autocomplete="off">
+</div>
+<div class="search-results" id="searchResults"></div>
+</div>
+
+<div class="header-actions">
+<button class="header-icon" aria-label="Notificações">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>
+</svg>
+</button>
+
+<div class="account-menu">
+<button class="profile-selector" id="profileSelector" aria-expanded="false">
+<span id="currentProfile">Estudante</span><span class="chevron">⌄</span>
+</button>
+<div class="account-dropdown" id="accountDropdown">
+<div class="account-heading"><strong>Alternar ambiente</strong><small>Selecione o perfil que deseja acessar.</small></div>
+<div class="account-option current">
+<div class="option-icon">♙</div><div><strong>Estudante</strong><small>Portal do estudante</small></div><span class="check">✓</span>
+</div>
+<a href="portal-educador.html" class="account-option">
+<div class="option-icon">♧</div><div><strong>Educador</strong><small>Acessar ambiente do educador</small></div>
+</a>
+</div>
+</div>
+
+<a href="perfil.html" class="profile-avatar" aria-label="Meu perfil">
+<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="5"/><path d="M3 22a9 9 0 0 1 18 0z"/></svg>
+</a>
+</div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+<button class="collapse-btn" id="collapseBtn">‹</button>
+
+<div class="nav-heading">Portal</div>
+<a href="index.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg>
+<span class="nav-label">Dashboard</span>
+</a>
+
+<div class="nav-heading">Minha jornada</div>
+<a href="minhas-olimpiadas.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 4h8v4a4 4 0 0 1-8 0z"/><path d="M8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 0v5m-4 4h8m-6-4h4"/></svg>
+<span class="nav-label">Minhas Olimpíadas</span>
+</a>
+<a href="meus-cursos.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H12v17H5.5A2.5 2.5 0 0 0 3 22z"/><path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H12v17h6.5a2.5 2.5 0 0 1 2.5 2z"/></svg>
+<span class="nav-label">Meus Cursos</span>
+</a>
+<a href="certificados.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5"/><circle cx="16" cy="16" r="2"/></svg>
+<span class="nav-label">Certificados</span>
+</a>
+<a href="resultados.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V12h4v8zM10 20V5h4v15zM16 20V9h4v11z"/></svg>
+<span class="nav-label">Resultados</span>
+</a>
+<a href="minhas-provas.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5M8 12h8M8 16h8"/></svg>
+<span class="nav-label">Minhas Provas</span>
+</a>
+
+<div class="nav-heading">Acervo acadêmico</div>
+<a href="simulados.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h2m3 0h3M8 16h8"/></svg>
+<span class="nav-label">Simulados</span><span class="work-tag">EM OBRAS</span>
+</a>
+<a href="banco-de-provas.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 3h16v18H4zM8 8h8M8 12h8M8 16h5"/></svg>
+<span class="nav-label">Banco de Provas</span><span class="work-tag">EM OBRAS</span>
+</a>
+<a href="banco-de-questoes.html" class="nav-link active">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5h14M5 12h14M5 19h14"/><circle cx="3" cy="5" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="3" cy="19" r="1"/></svg>
+<span class="nav-label">Banco de Questões</span><span class="work-tag">EM OBRAS</span>
+</a>
+<a href="trilha-universitaria.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m2 9 10-6 10 6-10 6zM5 11v6l7 4 7-4v-6"/></svg>
+<span class="nav-label">Trilha Universitária</span><span class="work-tag">EM OBRAS</span>
+</a>
+<a href="calendario.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2"/></svg>
+<span class="nav-label">Calendário</span><span class="work-tag">EM OBRAS</span>
+</a>
+<a href="videoaulas.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 8 6 4-6 4z"/></svg>
+<span class="nav-label">Videoaulas</span><span class="work-tag">EM OBRAS</span>
+</a>
+
+<div class="nav-heading">Conta</div>
+<a href="perfil.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+<span class="nav-label">Meu Perfil</span>
+</a>
+<a href="configuracoes.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19 13l2 1-2 4-2-1-2 2v2h-5v-2l-2-2-2 1-2-4 2-1v-2l-2-1 2-4 2 1 2-2V5h5v2l2 2 2-1 2 4-2 1z"/></svg>
+<span class="nav-label">Configurações</span>
+</a>
+<a href="suporte.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01"/></svg>
+<span class="nav-label">Suporte</span>
+</a>
+</aside>
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<main class="main">
+
+<div class="breadcrumb">Portal do Aluno / Acervo Acadêmico / <strong>Banco de Questões</strong></div>
+
+<section class="page-heading">
+<div>
+<div class="eyebrow">Acervo acadêmico</div>
+<h1>Banco de Questões</h1>
+<p>Pratique com questões de olimpíadas científicas e vestibulares. Organize seus estudos por disciplina, instituição, ano, fase e nível de dificuldade.</p>
+</div>
+<div class="date-chip" id="currentDate"></div>
+</section>
+
+<section class="hero">
+<h2>Milhares de questões. Um caminho para ir além.</h2>
+<p>Explore o acervo, resolva desafios selecionados diariamente, monte suas próprias listas e acompanhe seu desempenho em cada disciplina.</p>
+<div class="hero-numbers">
+<div class="hero-number"><strong>9.248+</strong><span>Questões no acervo</span></div>
+<div class="hero-number"><strong>35+</strong><span>Instituições e competições</span></div>
+<div class="hero-number"><strong>12</strong><span>Disciplinas e áreas</span></div>
+</div>
+</section>
+
+<section class="stats">
+<div class="stat stat-purple">
+<div class="stat-icon"><svg viewBox="0 0 24 24"><path d="M5 5h14M5 12h14M5 19h14"/><circle cx="3" cy="5" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="3" cy="19" r="1"/></svg></div>
+<div><div class="stat-number">9.248</div><div class="stat-label">Questões no acervo</div></div>
+</div>
+<div class="stat stat-blue">
+<div class="stat-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h1m4 0h1m-6 4h1m4 0h1"/></svg></div>
+<div><div class="stat-number">35+</div><div class="stat-label">Instituições e olimpíadas</div></div>
+</div>
+<div class="stat stat-green">
+<div class="stat-icon"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></div>
+<div><div class="stat-number" id="solvedCount">0</div><div class="stat-label">Questões respondidas</div></div>
+</div>
+<div class="stat stat-orange">
+<div class="stat-icon"><svg viewBox="0 0 24 24"><path d="M12 3v18m-7-5 7 5 7-5M5 8l7-5 7 5"/></svg></div>
+<div><div class="stat-number" id="accuracy">—</div><div class="stat-label">Índice de acertos</div></div>
+</div>
+</section>
+
+<div class="section-heading">
+<div><h2>Questões do Dia</h2><p>Três desafios selecionados para você praticar hoje.</p></div>
+<span class="date-chip" id="dailyDate"></span>
+</div>
+
+<section class="daily-grid" id="dailyGrid">
+<article class="daily-card">
+<div class="daily-top"><span class="daily-label">DESAFIO DO DIA</span><span class="pill">Matemática</span></div>
+<h3>O padrão escondido</h3>
+<p>Observe uma sequência numérica, identifique sua regularidade e determine o próximo termo.</p>
+<div class="daily-meta"><span>OBMEP</span><span>Intermediário</span><span>5 alternativas</span></div>
+<button class="btn btn-primary" onclick="openQuestion(1)">Resolver questão →</button>
+</article>
+<article class="daily-card">
+<div class="daily-top"><span class="daily-label">DESAFIO DO DIA</span><span class="pill">Física</span></div>
+<h3>Movimento uniforme</h3>
+<p>Use os conceitos de deslocamento e tempo para encontrar a velocidade média de um móvel.</p>
+<div class="daily-meta"><span>OBF</span><span>Intermediário</span><span>5 alternativas</span></div>
+<button class="btn btn-primary" onclick="openQuestion(2)">Resolver questão →</button>
+</article>
+<article class="daily-card">
+<div class="daily-top"><span class="daily-label">DESAFIO DO DIA</span><span class="pill">Química</span></div>
+<h3>Estrutura atômica</h3>
+<p>Revise as partículas fundamentais do átomo e suas propriedades elétricas.</p>
+<div class="daily-meta"><span>OBQ</span><span>Intermediário</span><span>5 alternativas</span></div>
+<button class="btn btn-primary" onclick="openQuestion(3)">Resolver questão →</button>
+</article>
+</section>
+
+<div class="section-heading">
+<div><h2>Acesso Rápido</h2><p>Entre diretamente na categoria que deseja estudar.</p></div>
+</div>
+
+<section class="quick-panel">
+<div class="quick-grid">
+<button class="quick-item" data-category="Olimpíadas"><span class="quick-icon">🏅</span><strong>Olimpíadas</strong><small>Competições científicas</small></button>
+<button class="quick-item" data-category="Universidades"><span class="quick-icon">🎓</span><strong>Universidades</strong><small>Vestibulares</small></button>
+<button class="quick-item" data-subject="Matemática"><span class="quick-icon">∑</span><strong>Matemática</strong><small>Exatas</small></button>
+<button class="quick-item" data-subject="Física"><span class="quick-icon">⚛</span><strong>Física</strong><small>Ciências</small></button>
+<button class="quick-item" data-subject="Química"><span class="quick-icon">🧪</span><strong>Química</strong><small>Ciências</small></button>
+<button class="quick-item" data-subject="Biologia"><span class="quick-icon">🧬</span><strong>Biologia</strong><small>Ciências</small></button>
+<button class="quick-item" data-subject="Português"><span class="quick-icon">📚</span><strong>Português</strong><small>Linguagens</small></button>
+<button class="quick-item" data-subject="História"><span class="quick-icon">🏛</span><strong>História</strong><small>Humanas</small></button>
+<button class="quick-item" data-subject="Geografia"><span class="quick-icon">🌎</span><strong>Geografia</strong><small>Humanas</small></button>
+<button class="quick-item" data-level="Difícil"><span class="quick-icon">🔥</span><strong>Desafios</strong><small>Nível difícil</small></button>
+<button class="quick-item" data-year="2026"><span class="quick-icon">📅</span><strong>Mais recentes</strong><small>Edição 2026</small></button>
+<button class="quick-item" data-reset="true"><span class="quick-icon">⌕</span><strong>Ver tudo</strong><small>Acervo completo</small></button>
+</div>
+</section>
+
+<div class="section-heading">
+<div><h2>Montar minha lista</h2><p>Personalize uma sessão de estudos com seus próprios critérios.</p></div>
+</div>
+
+<section class="list-builder">
+<div><strong>Crie uma lista personalizada de exercícios</strong><p>Escolha as disciplinas, instituições, dificuldades e quantidade de questões para sua próxima sessão.</p></div>
+<button class="btn btn-primary" onclick="openBuilder()">＋ Montar lista</button>
+</section>
+
+<div class="section-heading">
+<div><h2>Explore o acervo</h2><p>Combine filtros para encontrar exatamente o que procura.</p></div>
+</div>
+
+<section class="filter-panel">
+<div class="filter-top">
+<strong>⌕ Filtros de pesquisa</strong>
+<button class="clear-filters" onclick="clearFilters()">Limpar filtros</button>
+</div>
+
+<div class="filters">
+<div class="field"><label>BUSCAR QUESTÃO</label><input id="search" placeholder="Palavra-chave, assunto ou código..."></div>
+<div class="field"><label>CATEGORIA</label><select id="category"><option value="">Todas</option><option>Olimpíadas</option><option>Universidades</option></select></div>
+<div class="field"><label>INSTITUIÇÃO</label>
+<select id="institution">
+<option value="">Todas</option><option>OBMEP</option><option>OBM</option><option>OBF</option><option>OBQ</option><option>OBA</option><option>OBB</option><option>OBI</option><option>ONHB</option><option>ONC</option><option>FUVEST / USP</option><option>UNICAMP</option><option>UNESP</option><option>FGV</option><option>ENEM</option><option>ITA</option><option>IME</option>
+</select></div>
+<div class="field"><label>DISCIPLINA</label>
+<select id="subject"><option value="">Todas</option><option>Matemática</option><option>Física</option><option>Química</option><option>Biologia</option><option>Português</option><option>História</option><option>Geografia</option><option>Filosofia</option><option>Sociologia</option><option>Inglês</option><option>Ciências</option><option>Computação</option></select></div>
+<div class="field"><label>NÍVEL</label><select id="level"><option value="">Todos</option><option>Fácil</option><option>Médio</option><option>Difícil</option><option>Avançado</option></select></div>
+</div>
+
+<div class="filters-extra">
+<div class="field"><label>ANO</label><select id="year"><option value="">Todos</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option></select></div>
+<div class="field"><label>FASE / ETAPA</label><select id="stage"><option value="">Todas</option><option>1ª fase</option><option>2ª fase</option><option>3ª fase</option><option>Única</option></select></div>
+<div class="field"><label>FORMATO</label><select id="format"><option value="">Todos</option><option>Alternativas</option><option>Dissertativa</option><option>Verdadeiro ou falso</option></select></div>
+<div class="field"><label>ORDENAR POR</label><select id="sort"><option value="recent">Mais recentes</option><option value="easy">Mais fáceis</option><option value="hard">Mais difíceis</option></select></div>
+</div>
+</section>
+
+<div class="results-layout">
+<section>
+<div class="results-head">
+<div><strong>Questões do acervo</strong><br><span id="resultLabel">9.248 questões encontradas</span></div>
+<span id="pageLabel">Página 1</span>
+</div>
+<div class="question-list" id="questionList"></div>
+<div class="pagination" id="pagination"></div>
+</section>
+
+<aside class="side-column">
+<div class="side-card">
+<h3>Distribuição por disciplina</h3>
+<div class="area-item"><span>Matemática</span><span>2.840</span></div>
+<div class="area-item"><span>Física</span><span>1.420</span></div>
+<div class="area-item"><span>Química</span><span>1.180</span></div>
+<div class="area-item"><span>Biologia</span><span>1.050</span></div>
+<div class="area-item"><span>Português</span><span>920</span></div>
+<div class="area-item"><span>Humanas</span><span>1.120</span></div>
+<div class="area-item"><span>Outras áreas</span><span>718</span></div>
+</div>
+
+<div class="side-card">
+<h3>Seu progresso</h3>
+<div style="font-size:11px;color:#7b879a">Questões respondidas</div>
+<div class="progress-track"><div class="progress-fill" id="progressBar" style="width:0%"></div></div>
+<p id="progressText" style="font-size:10px;color:#8490a3;margin-top:8px">Nenhuma questão respondida ainda.</p>
+<button class="btn btn-light" style="width:100%;margin-top:13px" onclick="showSolved()">Ver meu histórico</button>
+</div>
+
+<div class="tip">
+<strong>✦ Dica de estudo</strong>
+<p>Alterne entre questões de diferentes níveis. Consolide os fundamentos e avance gradualmente para desafios mais complexos.</p>
+</div>
+</aside>
+</div>
+
+<!-- FOOTER ORIGINAL -->
+<footer class="footer">
+<div class="footer-main">
+<div>
+<div class="footer-brand">
+<img class="footer-logo brand-logo" alt="Logo Instituto Fibonacci">
+<strong>Instituto de Matemática<br>Fibonacci</strong>
+</div>
+<p class="footer-description">Educação matemática como instrumento de transformação social. Conhecimento, oportunidades e desenvolvimento acadêmico para estudantes de todo o Brasil.</p>
+<div class="footer-social">
+<a href="https://www.instagram.com/institutofibonacci_/" target="_blank" rel="noopener" aria-label="Instagram">ig</a>
+<a href="https://instfibonacci.com.br/" target="_blank" rel="noopener" aria-label="Site institucional">↗</a>
+</div>
+</div>
+<div class="footer-column">
+<h3>Portal do Aluno</h3>
+<a href="minhas-olimpiadas.html">Minhas Olimpíadas</a>
+<a href="certificados.html">Certificados</a>
+<a href="resultados.html">Resultados</a>
+<a href="minhas-provas.html">Minhas Provas</a>
+</div>
+<div class="footer-column">
+<h3>Acervo Acadêmico</h3>
+<a href="simulados.html">Simulados</a>
+<a href="banco-de-provas.html">Banco de Provas</a>
+<a href="banco-de-questoes.html">Banco de Questões</a>
+<a href="trilha-universitaria.html">Trilha Universitária</a>
+</div>
+<div class="footer-column">
+<h3>Institucional</h3>
+<div class="footer-contact">
+<a href="https://instfibonacci.com.br/" target="_blank" rel="noopener">Site institucional</a>
+<a href="https://www.instagram.com/institutofibonacci_/" target="_blank" rel="noopener">@institutofibonacci_</a>
+<a href="tel:+5512996745177">(12) 99674-5177</a>
+<a href="https://wa.me/5512996745177" target="_blank" rel="noopener">Atendimento pelo WhatsApp</a>
+<a href="suporte.html">Central de suporte</a>
+</div>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© <span id="year"></span> <strong>Instituto de Matemática Fibonacci.</strong> Todos os direitos reservados.</span>
+<span>Portal do Aluno · Educação que transforma.</span>
+</div>
+</footer>
+
+</main>
+</div>
+
+<!-- MODAL DE QUESTÃO -->
+<div class="overlay" id="questionModal">
+<div class="modal">
+<div class="modal-head"><h2 id="modalTitle">Resolver questão</h2><button class="close" onclick="closeModal()">×</button></div>
+<div class="modal-body" id="modalBody"></div>
+</div>
+</div>
+
+<!-- MODAL DE LISTA -->
+<div class="overlay" id="builderModal">
+<div class="modal">
+<div class="modal-head"><h2>Montar lista personalizada</h2><button class="close" onclick="closeBuilder()">×</button></div>
+<div class="modal-body">
+<p>Defina os critérios da sua sessão de exercícios.</p>
+<div class="builder-grid">
+<div class="field"><label>CATEGORIA</label><select id="buildCategory"><option value="">Todas</option><option>Olimpíadas</option><option>Universidades</option></select></div>
+<div class="field"><label>DISCIPLINA</label><select id="buildSubject"><option value="">Todas</option><option>Matemática</option><option>Física</option><option>Química</option><option>Biologia</option><option>Português</option><option>História</option><option>Geografia</option></select></div>
+<div class="field"><label>DIFICULDADE</label><select id="buildLevel"><option value="">Todas</option><option>Fácil</option><option>Médio</option><option>Difícil</option><option>Avançado</option></select></div>
+<div class="field"><label>QUANTIDADE</label><select id="buildCount"><option value="5">5 questões</option><option value="10" selected>10 questões</option><option value="15">15 questões</option><option value="20">20 questões</option></select></div>
+<div class="field full"><label>NOME DA LISTA</label><input id="buildName" placeholder="Ex.: Revisão de Matemática"></div>
+</div>
+<div class="builder-result" id="builderResult"></div>
+<div class="modal-actions">
+<button class="btn btn-outline" onclick="closeBuilder()">Cancelar</button>
+<button class="btn btn-primary" onclick="createList()">Gerar minha lista →</button>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+/* LOGO */
+document.querySelectorAll(".brand-logo").forEach(img=>img.src=LOGO_SRC);
+
+/* MENU LATERAL */
+const sidebar=document.getElementById("sidebar");
+const mobileToggle=document.getElementById("mobileToggle");
+const collapseBtn=document.getElementById("collapseBtn");
+const mobileOverlay=document.getElementById("mobileOverlay");
+function isMobile(){return window.innerWidth<=760}
+mobileToggle.addEventListener("click",()=>{
+ sidebar.classList.toggle("open");
+ mobileOverlay.classList.toggle("show");
+});
+mobileOverlay.addEventListener("click",()=>{
+ sidebar.classList.remove("open");
+ mobileOverlay.classList.remove("show");
+});
+collapseBtn.addEventListener("click",()=>{
+ if(!isMobile()){
+  sidebar.classList.toggle("collapsed");
+  collapseBtn.textContent=sidebar.classList.contains("collapsed")?"›":"‹";
+ }
+});
+window.addEventListener("resize",()=>{
+ if(!isMobile()){
+  sidebar.classList.remove("open");
+  mobileOverlay.classList.remove("show");
+ }
+});
+
+/* SELETOR DE PERFIL */
+const profileSelector=document.getElementById("profileSelector");
+const accountDropdown=document.getElementById("accountDropdown");
+profileSelector.addEventListener("click",()=>{
+ const opened=accountDropdown.classList.toggle("show");
+ profileSelector.classList.toggle("open",opened);
+ profileSelector.setAttribute("aria-expanded",opened);
+});
+document.addEventListener("click",e=>{
+ if(!e.target.closest(".account-menu")){
+  accountDropdown.classList.remove("show");
+  profileSelector.classList.remove("open");
+  profileSelector.setAttribute("aria-expanded","false");
+ }
+});
+
+/* DATA */
+const today=new Date();
+document.getElementById("currentDate").textContent=today.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long",year:"numeric"});
+document.getElementById("dailyDate").textContent=today.toLocaleDateString("pt-BR",{day:"2-digit",month:"long"});
+document.getElementById("year").textContent=today.getFullYear();
+
+/* QUESTÕES DO CATÁLOGO */
+const questions=[
+{id:1,category:"Olimpíadas",institution:"OBMEP",subject:"Matemática",year:2025,stage:"1ª fase",level:"Fácil",format:"Alternativas",title:"Sequências numéricas",text:"Observe a sequência 2, 5, 8, 11, ... Qual é o próximo número?",options:["12","13","14","15","16"],answer:2,explanation:"A sequência aumenta de 3 em 3. Portanto, 11 + 3 = 14."},
+{id:2,category:"Olimpíadas",institution:"OBF",subject:"Física",year:2025,stage:"1ª fase",level:"Médio",format:"Alternativas",title:"Movimento uniforme",text:"Um móvel percorre 120 metros em 10 segundos, mantendo velocidade constante. Qual é sua velocidade média?",options:["8 m/s","10 m/s","12 m/s","15 m/s","20 m/s"],answer:2,explanation:"A velocidade média é a razão entre distância e tempo: 120 ÷ 10 = 12 m/s."},
+{id:3,category:"Olimpíadas",institution:"OBQ",subject:"Química",year:2025,stage:"Única",level:"Médio",format:"Alternativas",title:"Estrutura atômica",text:"Qual partícula subatômica possui carga elétrica negativa?",options:["Próton","Nêutron","Elétron","Núcleo","Pósitron"],answer:2,explanation:"O elétron possui carga negativa. Prótons possuem carga positiva e nêutrons não possuem carga elétrica."},
+{id:4,category:"Olimpíadas",institution:"OBB",subject:"Biologia",year:2024,stage:"1ª fase",level:"Médio",format:"Alternativas",title:"Biologia celular",text:"Qual organela é responsável pela maior parte da produção de ATP na respiração celular aeróbica?",options:["Ribossomo","Lisossomo","Mitocôndria","Complexo golgiense","Retículo endoplasmático"],answer:2,explanation:"A mitocôndria é o principal local de produção de ATP na respiração celular aeróbica."},
+{id:5,category:"Universidades",institution:"FUVEST / USP",subject:"Matemática",year:2025,stage:"1ª fase",level:"Médio",format:"Alternativas",title:"Funções",text:"Se f(x) = 2x + 3, qual é o valor de f(4)?",options:["7","8","10","11","12"],answer:3,explanation:"Substituindo x por 4: f(4) = 2 × 4 + 3 = 11."},
+{id:6,category:"Universidades",institution:"UNICAMP",subject:"Física",year:2024,stage:"Única",level:"Difícil",format:"Alternativas",title:"Energia potencial",text:"Um corpo de massa 2 kg está a 5 metros de altura. Considerando g = 10 m/s², qual é sua energia potencial gravitacional?",options:["10 J","25 J","50 J","75 J","100 J"],answer:4,explanation:"Epg = m × g × h = 2 × 10 × 5 = 100 J."},
+{id:7,category:"Universidades",institution:"UNESP",subject:"Química",year:2025,stage:"1ª fase",level:"Fácil",format:"Alternativas",title:"Ligações químicas",text:"A ligação predominante entre átomos de sódio e cloro no NaCl é:",options:["Covalente","Metálica","Iônica","Dativa","De hidrogênio"],answer:2,explanation:"O sódio transfere um elétron ao cloro, formando íons de cargas opostas que se atraem."},
+{id:8,category:"Universidades",institution:"ENEM",subject:"Português",year:2025,stage:"Única",level:"Médio",format:"Alternativas",title:"Interpretação de texto",text:"Em um texto argumentativo, a tese corresponde principalmente:",options:["À apresentação de dados sem opinião","À ideia central defendida pelo autor","À conclusão de uma pesquisa experimental","À descrição do cenário","À citação de uma autoridade"],answer:1,explanation:"A tese é o posicionamento ou ideia central que o autor procura defender."},
+{id:9,category:"Universidades",institution:"ENEM",subject:"História",year:2024,stage:"Única",level:"Médio",format:"Alternativas",title:"História do Brasil",text:"A Independência do Brasil foi proclamada em:",options:["1789","1808","1822","1888","1889"],answer:2,explanation:"A Independência do Brasil foi proclamada em 7 de setembro de 1822."},
+{id:10,category:"Olimpíadas",institution:"OBA",subject:"Física",year:2023,stage:"Única",level:"Fácil",format:"Alternativas",title:"Astronomia básica",text:"Qual é a estrela mais próxima da Terra?",options:["Sirius","Alpha Centauri","Sol","Betelgeuse","Vega"],answer:2,explanation:"O Sol é a estrela mais próxima da Terra."},
+{id:11,category:"Universidades",institution:"FGV",subject:"Geografia",year:2025,stage:"1ª fase",level:"Avançado",format:"Alternativas",title:"Geografia econômica",text:"A globalização econômica caracteriza-se principalmente pela:",options:["Redução total dos fluxos comerciais","Ampliação da integração entre mercados e economias","Extinção das empresas multinacionais","Eliminação das diferenças regionais","Autarquia de todos os países"],answer:1,explanation:"A globalização amplia a integração econômica, comercial, financeira e produtiva entre países."},
+{id:12,category:"Olimpíadas",institution:"OBM",subject:"Matemática",year:2024,stage:"2ª fase",level:"Difícil",format:"Alternativas",title:"Teoria dos números",text:"Qual é o menor inteiro positivo que deixa resto 2 quando dividido por 5 e resto 3 quando dividido por 7?",options:["12","17","22","27","32"],answer:1,explanation:"17 deixa resto 2 na divisão por 5 e resto 3 na divisão por 7."},
+{id:13,category:"Olimpíadas",institution:"OBI",subject:"Computação",year:2025,stage:"1ª fase",level:"Médio",format:"Alternativas",title:"Lógica computacional",text:"Em programação, uma estrutura condicional é utilizada para:",options:["Repetir sempre o mesmo bloco","Tomar decisões com base em condições","Armazenar imagens","Desligar o computador","Criar automaticamente uma rede"],answer:1,explanation:"Estruturas condicionais permitem executar diferentes caminhos de acordo com uma condição lógica."},
+{id:14,category:"Olimpíadas",institution:"ONHB",subject:"História",year:2025,stage:"1ª fase",level:"Difícil",format:"Alternativas",title:"Análise de fontes históricas",text:"Na pesquisa histórica, a análise crítica de uma fonte deve considerar:",options:["Apenas a data de publicação","Somente a opinião do pesquisador","Contexto, autoria, finalidade e circulação","A quantidade de páginas","A preferência do leitor"],answer:2,explanation:"A interpretação de fontes históricas exige considerar sua produção, autoria, contexto e finalidade."},
+{id:15,category:"Universidades",institution:"ITA",subject:"Matemática",year:2024,stage:"1ª fase",level:"Avançado",format:"Alternativas",title:"Álgebra",text:"Se x + 1/x = 3, com x diferente de zero, qual é o valor de x² + 1/x²?",options:["5","7","9","11","13"],answer:1,explanation:"Elevando a igualdade ao quadrado: x² + 2 + 1/x² = 9. Logo, x² + 1/x² = 7."},
+{id:16,category:"Universidades",institution:"IME",subject:"Física",year:2023,stage:"2ª fase",level:"Avançado",format:"Alternativas",title:"Dinâmica",text:"Um corpo de massa 4 kg sofre uma força resultante de 20 N. Qual é sua aceleração?",options:["2 m/s²","4 m/s²","5 m/s²","10 m/s²","80 m/s²"],answer:2,explanation:"Pela segunda lei de Newton, F = m × a. Assim, a = 20 ÷ 4 = 5 m/s²."},
+{id:17,category:"Universidades",institution:"FUVEST / USP",subject:"Biologia",year:2025,stage:"1ª fase",level:"Médio",format:"Alternativas",title:"Genética",text:"A unidade básica da hereditariedade, que corresponde a um segmento funcional de DNA, é chamada:",options:["Cromátide","Gene","Ribossomo","Centríolo","Lisossomo"],answer:1,explanation:"Um gene é uma sequência de DNA associada à produção de um produto funcional."},
+{id:18,category:"Universidades",institution:"UNESP",subject:"Português",year:2024,stage:"1ª fase",level:"Médio",format:"Alternativas",title:"Figuras de linguagem",text:"A expressão 'o tempo voa' é um exemplo de:",options:["Hipérbole","Metáfora","Eufemismo","Antítese","Ironia"],answer:1,explanation:"A expressão atribui ao tempo uma ação figurada, caracterizando uma metáfora."}
+];
+
+const TOTAL_CATALOG=9248;
+const perPage=6;
+let page=1;
+let currentQuestion=null;
+let showOnlySolved=false;
+let quick={category:"",subject:"",level:"",year:""};
+let solved=JSON.parse(localStorage.getItem("questionProgress")||"{}");
+
+const $=id=>document.getElementById(id);
+const levels={Fácil:1,Médio:2,Difícil:3,Avançado:4};
+const letters=["A","B","C","D","E"];
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+/* FILTROS */
+function filteredQuestions(){
+ let arr=questions.filter(q=>{
+  const term=$("search").value.trim().toLowerCase();
+  const content=[q.title,q.text,q.institution,q.subject,q.id].join(" ").toLowerCase();
+  return (!term||content.includes(term))
+   &&(!$("category").value||q.category===$("category").value)
+   &&(!$("institution").value||q.institution===$("institution").value)
+   &&(!$("subject").value||q.subject===$("subject").value)
+   &&(!$("level").value||q.level===$("level").value)
+   &&(!$("year").value||String(q.year)===$("year").value)
+   &&(!$("stage").value||q.stage===$("stage").value)
+   &&(!$("format").value||q.format===$("format").value)
+   &&(!quick.category||q.category===quick.category)
+   &&(!quick.subject||q.subject===quick.subject)
+   &&(!quick.level||q.level===quick.level)
+   &&(!quick.year||String(q.year)===quick.year)
+   &&(!showOnlySolved||solved[q.id]!==undefined);
+ });
+ const sort=$("sort").value;
+ if(sort==="easy")arr.sort((a,b)=>levels[a.level]-levels[b.level]);
+ if(sort==="hard")arr.sort((a,b)=>levels[b.level]-levels[a.level]);
+ if(sort==="recent")arr.sort((a,b)=>b.year-a.year);
+ return arr;
+}
+
+function render(){
+ const arr=filteredQuestions();
+ const pages=Math.max(1,Math.ceil(arr.length/perPage));
+ page=Math.min(page,pages);
+ const visible=arr.slice((page-1)*perPage,page*perPage);
+
+ const hasFilters=Boolean(
+  $("search").value||$("category").value||$("institution").value||
+  $("subject").value||$("level").value||$("year").value||
+  $("stage").value||$("format").value||quick.category||quick.subject||
+  quick.level||quick.year||showOnlySolved
+ );
+
+ $("resultLabel").textContent=hasFilters
+  ?`${arr.length} questões encontradas nesta seleção`
+  :"9.248 questões no acervo · catálogo em expansão";
+ $("pageLabel").textContent=`Página ${page} de ${pages}`;
+
+ $("questionList").innerHTML=visible.length?visible.map(q=>`
+ <article class="question-card">
+  <div class="q-top">
+   <div class="tags">
+    <span class="pill purple">${escapeHTML(q.category)}</span>
+    <span class="pill">${escapeHTML(q.subject)}</span>
+    <span class="pill">${escapeHTML(q.level)}</span>
+    ${solved[q.id]!==undefined?'<span class="pill green">Respondida</span>':""}
+   </div>
+   <span class="q-number">#${String(q.id).padStart(4,"0")}</span>
+  </div>
+  <h3>${escapeHTML(q.title)} — ${escapeHTML(q.text)}</h3>
+  <div class="q-meta">
+   <span>▣ ${escapeHTML(q.institution)}</span>
+   <span>◷ ${q.year}</span>
+   <span>▤ ${escapeHTML(q.stage)}</span>
+   <span>◉ ${escapeHTML(q.format)}</span>
+  </div>
+  <div class="q-bottom">
+   <small>${solved[q.id]===undefined?"Ainda não respondida":solved[q.id]?"✓ Você acertou":"Você já respondeu"}</small>
+   <button class="btn btn-primary" onclick="openQuestion(${q.id})">${solved[q.id]===undefined?"Resolver questão":"Revisar questão"} →</button>
+  </div>
+ </article>`).join(""):`<div class="empty"><strong>Nenhuma questão encontrada</strong><p style="margin:8px 0 13px">Altere os filtros ou limpe sua pesquisa.</p><button class="btn btn-light" onclick="clearFilters()">Limpar filtros</button></div>`;
+
+ let buttons="";
+ if(pages>1){
+  const start=Math.max(1,Math.min(page-3,pages-6));
+  const end=Math.min(pages,start+6);
+  if(start>1)buttons+='<button onclick="goPage(1)">1</button>';
+  for(let i=start;i<=end;i++)buttons+=`<button class="${page===i?"active":""}" onclick="goPage(${i})">${i}</button>`;
+  if(end<pages)buttons+=`<button onclick="goPage(${pages})">… ${pages}</button>`;
+ }
+ $("pagination").innerHTML=buttons;
+ renderProgress();
+}
+
+function goPage(n){page=n;render();$("questionList").scrollIntoView({behavior:"smooth",block:"start"})}
+
+function renderProgress(){
+ const values=Object.values(solved);
+ const done=values.length;
+ const correct=values.filter(Boolean).length;
+ $("solvedCount").textContent=done;
+ $("accuracy").textContent=done?Math.round(correct/done*100)+"%":"—";
+ $("progressBar").style.width=Math.min(100,done/TOTAL_CATALOG*100)+"%";
+ $("progressText").textContent=done?`${done} respondidas · ${correct} acertos · ${done-correct} erros.`:"Nenhuma questão respondida ainda.";
+}
+
+/* RESOLUÇÃO */
+function openQuestion(id){
+ const q=questions.find(x=>x.id===id);
+ if(!q)return;
+ currentQuestion=q;
+ const previous=solved[q.id];
+
+ $("modalTitle").textContent=`${q.institution} · ${q.subject}`;
+ $("modalBody").innerHTML=`
+  <div class="tags">
+   <span class="pill purple">${escapeHTML(q.category)}</span>
+   <span class="pill">${q.year}</span>
+   <span class="pill">${escapeHTML(q.level)}</span>
+   <span class="pill">${escapeHTML(q.stage)}</span>
+  </div>
+  <div class="modal-question">${escapeHTML(q.text)}</div>
+  <div id="options">
+   ${q.options.map((option,i)=>`
+    <label class="option" id="option${i}">
+     <input type="radio" name="answer" value="${i}">
+     <span><b>${letters[i]}.</b> ${escapeHTML(option)}</span>
+    </label>`).join("")}
+  </div>
+  <div class="explanation" id="explanation"></div>
+  <div class="modal-actions">
+   <button class="btn btn-outline" onclick="closeQuestion()">Fechar</button>
+   <button class="btn btn-primary" id="checkAnswer" onclick="checkAnswer()">Conferir resposta</button>
+  </div>
+  <p style="font-size:9px;color:#9aa2b0;margin-top:13px">Questão demonstrativa para funcionamento do protótipo.</p>
+ `;
+ $("questionModal").classList.add("show");
+
+ if(previous!==undefined){
+  const radio=document.querySelector(`input[name="answer"][value="${q.answer}"]`);
+  if(radio)radio.checked=true;
+  showExplanation(previous);
+ }
+}
+
+function checkAnswer(){
+ const selected=document.querySelector('input[name="answer"]:checked');
+ if(!selected){alert("Selecione uma alternativa antes de conferir.");return}
+ const result=Number(selected.value)===currentQuestion.answer;
+ solved[currentQuestion.id]=result;
+ localStorage.setItem("questionProgress",JSON.stringify(solved));
+ showExplanation(result);
+ render();
+}
+
+function showExplanation(result){
+ const q=currentQuestion;
+ document.querySelectorAll(".option").forEach((el,i)=>{
+  el.classList.remove("correct","wrong");
+  if(i===q.answer)el.classList.add("correct");
+  const selected=el.querySelector("input").checked;
+  if(selected&&i!==q.answer)el.classList.add("wrong");
+  el.querySelector("input").disabled=true;
+ });
+ const box=$("explanation");
+ box.classList.add("show");
+ box.innerHTML=`<b>${result?"✓ Resposta correta!":"Resposta incorreta."}</b><br>
+ Alternativa correta: <b>${letters[q.answer]} — ${escapeHTML(q.options[q.answer])}</b>
+ <br><br><b>Resolução comentada</b><br>${escapeHTML(q.explanation)}`;
+ $("checkAnswer").textContent="Resposta conferida";
+ $("checkAnswer").disabled=true;
+}
+function closeQuestion(){$("questionModal").classList.remove("show")}
+
+/* ACESSO RÁPIDO */
+document.querySelectorAll(".quick-item").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".quick-item").forEach(item=>item.classList.remove("active"));
+  button.classList.add("active");
+  quick={
+   category:button.dataset.category||"",
+   subject:button.dataset.subject||"",
+   level:button.dataset.level||"",
+   year:button.dataset.year||""
+  };
+  if(button.dataset.reset){clearFilters();return}
+  $("category").value=quick.category;
+  $("subject").value=quick.subject;
+  $("level").value=quick.level;
+  $("year").value=quick.year;
+  showOnlySolved=false;
+  page=1;
+  render();
+  $("questionList").scrollIntoView({behavior:"smooth",block:"start"});
+ });
+});
+
+/* LIMPAR E FILTRAR */
+["search","category","institution","subject","level","year","stage","format","sort"].forEach(id=>{
+ $(id).addEventListener(id==="search"?"input":"change",()=>{
+  page=1;
+  showOnlySolved=false;
+  render();
+ });
+});
+
+function clearFilters(){
+ ["search","category","institution","subject","level","year","stage","format"].forEach(id=>$(id).value="");
+ quick={category:"",subject:"",level:"",year:""};
+ showOnlySolved=false;
+ document.querySelectorAll(".quick-item").forEach(item=>item.classList.remove("active"));
+ page=1;
+ render();
+}
+function showSolved(){
+ showOnlySolved=true;
+ quick={category:"",subject:"",level:"",year:""};
+ document.querySelectorAll(".quick-item").forEach(item=>item.classList.remove("active"));
+ page=1;
+ render();
+ $("resultLabel").textContent=`${Object.keys(solved).length} questões respondidas no seu histórico`;
+ $("questionList").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* MONTAR LISTA */
+function openBuilder(){
+ $("builderResult").classList.remove("show");
+ $("builderResult").innerHTML="";
+ $("builderModal").classList.add("show");
+}
+function closeBuilder(){$("builderModal").classList.remove("show")}
+
+function createList(){
+ const category=$("buildCategory").value;
+ const subject=$("buildSubject").value;
+ const level=$("buildLevel").value;
+ const count=Number($("buildCount").value);
+ const name=$("buildName").value.trim()||"Minha lista de exercícios";
+
+ const list=questions.filter(q=>
+  (!category||q.category===category)&&
+  (!subject||q.subject===subject)&&
+  (!level||q.level===level)
+ );
+
+ if(!list.length){
+  $("builderResult").innerHTML="Não há questões de demonstração cadastradas com essa combinação. Experimente outros critérios.";
+  $("builderResult").classList.add("show");
+  return;
+ }
+
+ const chosen=list.slice(0,count);
+ const ids=chosen.map(q=>q.id);
+ const savedLists=JSON.parse(localStorage.getItem("customQuestionLists")||"[]");
+ const entry={name,ids,createdAt:new Date().toISOString(),criteria:{category,subject,level,count}};
+ savedLists.unshift(entry);
+ localStorage.setItem("customQuestionLists",JSON.stringify(savedLists));
+
+ $("builderResult").innerHTML=`<b>✓ Lista criada: ${escapeHTML(name)}</b><br>${chosen.length} questão(ões) selecionada(s).<br>Critérios: ${escapeHTML(category||"Todas as categorias")} · ${escapeHTML(subject||"Todas as disciplinas")} · ${escapeHTML(level||"Todos os níveis")}.<br><br><button class="btn btn-primary" onclick="startCustomList(${JSON.stringify(ids)})">Começar a resolver →</button>`;
+ $("builderResult").classList.add("show");
+}
+
+function startCustomList(ids){
+ closeBuilder();
+ clearFilters();
+ const selected=questions.filter(q=>ids.includes(q.id));
+ if(selected.length)openQuestion(selected[0].id);
+}
+
+/* BUSCA GLOBAL DO PORTAL */
+const globalInput=$("searchInput");
+const searchResults=$("searchResults");
+const destinations=[
+ ["Dashboard","Página inicial","index.html","⌂"],
+ ["Minhas Olimpíadas","Inscrições e competições","minhas-olimpiadas.html","🏅"],
+ ["Meus Cursos","Cursos e módulos","meus-cursos.html","▤"],
+ ["Certificados","Certificados e premiações","certificados.html","♧"],
+ ["Resultados","Resultados de competições","resultados.html","▥"],
+ ["Minhas Provas","Histórico de avaliações","minhas-provas.html","▣"],
+ ["Simulados","Simulados de olimpíadas e universidades","simulados.html","◷"],
+ ["Banco de Provas","Provas anteriores e gabaritos","banco-de-provas.html","▤"],
+ ["Banco de Questões","Exercícios por disciplina e instituição","banco-de-questoes.html","❖"],
+ ["Trilha Universitária","Universidades e vestibulares","trilha-universitaria.html","⌁"],
+ ["Calendário","Datas e etapas","calendario.html","▦"],
+ ["Videoaulas","Aulas e conteúdos","videoaulas.html","▷"],
+ ["Meu Perfil","Dados da conta","perfil.html","♙"],
+ ["Configurações","Preferências da conta","configuracoes.html","⚙"],
+ ["Suporte","Ajuda e atendimento","suporte.html","◌"]
+];
+
+function updateGlobalSearch(){
+ const term=globalInput.value.trim().toLowerCase();
+ if(!term){searchResults.classList.remove("show");searchResults.innerHTML="";return}
+ const found=destinations.filter(item=>(item[0]+" "+item[1]).toLowerCase().includes(term)).slice(0,7);
+ searchResults.innerHTML=found.length?found.map(item=>`
+  <a class="search-result" href="${item[2]}">
+   <span class="search-result-icon">${item[3]}</span>
+   <span><strong>${item[0]}</strong><small>${item[1]}</small></span>
+  </a>`).join(""):`<div class="search-empty">Nenhuma página encontrada.</div>`;
+ searchResults.classList.add("show");
+}
+globalInput.addEventListener("input",updateGlobalSearch);
+globalInput.addEventListener("keydown",e=>{
+ if(e.key==="Enter"){
+  const term=globalInput.value.trim();
+  $("search").value=term;
+  searchResults.classList.remove("show");
+  page=1;render();
+ }
+});
+document.addEventListener("click",e=>{
+ if(!e.target.closest(".search-area"))searchResults.classList.remove("show");
+});
+
+/* FECHAR MODAIS AO CLICAR FORA */
+$("questionModal").addEventListener("click",e=>{if(e.target===$("questionModal"))closeQuestion()});
+$("builderModal").addEventListener("click",e=>{if(e.target===$("builderModal"))closeBuilder()});
+
+/* INICIALIZAÇÃO */
+render();
+</>
+</body>
+</html>
