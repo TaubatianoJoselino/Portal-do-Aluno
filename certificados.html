@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -6,82 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Certificados | Instituto Fibonacci</title>
 
-<!-- LOGO UNIVERSAL — INSTITUTO FIBONACCI -->
-
 <script>
 const FIBONACCI_LOGO_SRC = "logo.jpg";
 </script>
 
-<style id="fibonacci-logo-style">
-.fibonacci-brand {
-  display: flex !important;
-  align-items: center !important;
-  gap: 12px !important;
-  flex-shrink: 0 !important;
-}
-
-.fibonacci-logo {
-  width: 44px !important;
-  height: 44px !important;
-  object-fit: contain !important;
-  display: block !important;
-  flex-shrink: 0 !important;
-}
-
-@media(max-width:600px) {
-  .fibonacci-logo {
-    width: 38px !important;
-    height: 38px !important;
-  }
-}
-</style>
-
-<script id="fibonacci-logo-script">
-(function () {
-  function aplicarLogoFibonacci() {
-    const seletores = [
-      ".topbar .brand",
-      ".topbar .logo",
-      ".topbar .brand-area",
-      ".hotbar .brand",
-      ".hotbar .logo",
-      "header .brand",
-      "header .logo",
-      ".navbar-brand"
-    ];
-
-    let container = null;
-
-    for (const seletor of seletores) {
-      container = document.querySelector(seletor);
-      if (container) break;
-    }
-
-    if (!container) return;
-
-    container.classList.add("fibonacci-brand");
-
-    let logo = container.querySelector(".fibonacci-logo");
-
-    if (!logo) {
-      logo = document.createElement("img");
-      logo.className = "fibonacci-logo";
-      logo.alt = "Instituto Fibonacci";
-      container.prepend(logo);
-    }
-
-    logo.src = FIBONACCI_LOGO_SRC;
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", aplicarLogoFibonacci);
-  } else {
-    aplicarLogoFibonacci();
-  }
-})();
-</script>
-
-<!-- FIM LOGO UNIVERSAL -->
 <style>
 :root{
  --purple:#a241cc;
@@ -133,6 +60,7 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
  align-items:center;
  gap:12px;
  min-width:235px;
+ flex-shrink:0;
 }
 
 .brand img{
@@ -350,8 +278,6 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
  color:var(--purple);
 }
 
-/* MENU LATERAL */
-
 .mobile-toggle{
  display:none;
  width:37px;
@@ -360,7 +286,10 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
  border-radius:8px;
  background:#ffffff20;
  color:white;
+ cursor:pointer;
 }
+
+/* MENU LATERAL */
 
 .layout{display:flex;min-height:calc(100vh - 82px)}
 
@@ -996,14 +925,14 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 
 <header class="topbar">
 
-<button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu">
+<button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-expanded="false">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 <path d="M3 6h18M3 12h18M3 18h18"/>
 </svg>
 </button>
 
 <a href="index.html" class="brand">
-<img class="brand-logo" alt="Instituto Fibonacci">
+<img class="brand-logo" id="headerLogo" alt="Instituto Fibonacci">
 <div class="brand-name">Instituto<br>Fibonacci</div>
 </a>
 
@@ -1020,7 +949,7 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 
 <div class="header-actions">
 
-<button class="header-icon" aria-label="Notificações">
+<button class="header-icon" id="notificationButton" aria-label="Notificações" title="Notificações">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
 <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
 <path d="M10 21h4"/>
@@ -1065,7 +994,7 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 <div class="layout">
 
 <aside class="sidebar" id="sidebar">
-<button class="collapse-btn" id="collapseBtn">‹</button>
+<button class="collapse-btn" id="collapseBtn" aria-label="Recolher menu">‹</button>
 
 <div class="nav-heading">Portal</div>
 
@@ -1148,6 +1077,22 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 <span class="work-tag">EM OBRAS</span>
 </a>
 
+<a href="biblioteca-digital.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22z"/>
+<path d="M4 5v17M8 6h8M8 10h8"/>
+</svg>
+<span class="nav-label">Biblioteca Digital</span>
+</a>
+
+<a href="guia-olimpico.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<path d="M4 3h13a3 3 0 0 1 3 3v15H7a3 3 0 0 1-3-3z"/>
+<path d="M4 17a3 3 0 0 1 3-3h13M8 7h8M8 10h5"/>
+</svg>
+<span class="nav-label">Guia Olímpico</span>
+</a>
+
 <a href="trilha-universitaria.html" class="nav-link">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
 <path d="m2 9 10-6 10 6-10 6zM5 11v6l7 4 7-4v-6"/>
@@ -1220,7 +1165,7 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 </div>
 
 <div class="heading-icon">
-<svg viewBox="0 0 24 24">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
 <rect x="4" y="3" width="16" height="13" rx="2"/>
 <path d="M8 7h8M8 11h5"/>
 <circle cx="16" cy="17" r="3"/>
@@ -1278,8 +1223,6 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 </div>
 </div>
 
-<!-- EDIÇÃO 2027.1 -->
-
 <details class="edition searchable" data-edition="2027.1" open>
 <summary class="edition-header">
 <div class="edition-heading">
@@ -1309,8 +1252,6 @@ Nenhum certificado disponibilizado nesta edição até o momento.
 </div>
 </div>
 </details>
-
-<!-- EDIÇÃO 2026.2 -->
 
 <details class="edition searchable" data-edition="2026.2" open>
 <summary class="edition-header">
@@ -1342,8 +1283,6 @@ Nenhum certificado disponibilizado nesta edição até o momento.
 </div>
 </details>
 
-<!-- EDIÇÃO 2026.1 -->
-
 <details class="edition searchable" data-edition="2026.1">
 <summary class="edition-header">
 <div class="edition-heading">
@@ -1373,8 +1312,6 @@ Nenhum certificado disponibilizado nesta edição até o momento.
 </div>
 </div>
 </details>
-
-<!-- EDIÇÃO 2025.2 -->
 
 <details class="edition searchable" data-edition="2025.2">
 <summary class="edition-header">
@@ -1414,15 +1351,13 @@ Nenhum certificado disponibilizado nesta edição até o momento.
 <p>Os certificados serão disponibilizados nesta página conforme a publicação oficial de cada edição. A visualização e o download estarão disponíveis quando os documentos forem vinculados à sua conta.</p>
 </div>
 
-<!-- FOOTER INSTITUCIONAL -->
-
 <footer class="footer">
 
 <div class="footer-main">
 
 <div>
 <div class="footer-brand">
-<img class="footer-logo brand-logo" alt="Logo Instituto Fibonacci">
+<img class="footer-logo" id="footerLogo" alt="Logo Instituto Fibonacci">
 <strong>Instituto de Matemática<br>Fibonacci</strong>
 </div>
 <p class="footer-description">
@@ -1447,6 +1382,8 @@ Educação matemática como instrumento de transformação social. Conhecimento,
 <a href="simulados.html">Simulados</a>
 <a href="banco-de-provas.html">Banco de Provas</a>
 <a href="banco-de-questoes.html">Banco de Questões</a>
+<a href="biblioteca-digital.html">Biblioteca Digital</a>
+<a href="guia-olimpico.html">Guia Olímpico</a>
 <a href="trilha-universitaria.html">Trilha Universitária</a>
 </div>
 
@@ -1474,12 +1411,10 @@ Educação matemática como instrumento de transformação social. Conhecimento,
 </div>
 
 <script>
+/* LOGOS */
 
-/* APLICAÇÃO DA LOGO */
-
-document.querySelectorAll(".brand-logo").forEach(img=>{
- img.src=LOGO_SRC;
-});
+document.getElementById("headerLogo").src=FIBONACCI_LOGO_SRC;
+document.getElementById("footerLogo").src=FIBONACCI_LOGO_SRC;
 
 /* MENU LATERAL */
 
@@ -1488,17 +1423,23 @@ const mobileToggle=document.getElementById("mobileToggle");
 const collapseBtn=document.getElementById("collapseBtn");
 const mobileOverlay=document.getElementById("mobileOverlay");
 
-function isMobile(){return window.innerWidth<=760}
+function isMobile(){
+ return window.innerWidth<=760;
+}
 
-mobileToggle.addEventListener("click",()=>{
- sidebar.classList.toggle("open");
- mobileOverlay.classList.toggle("show");
-});
-
-mobileOverlay.addEventListener("click",()=>{
+function closeMobileMenu(){
  sidebar.classList.remove("open");
  mobileOverlay.classList.remove("show");
+ mobileToggle.setAttribute("aria-expanded","false");
+}
+
+mobileToggle.addEventListener("click",()=>{
+ const opened=sidebar.classList.toggle("open");
+ mobileOverlay.classList.toggle("show",opened);
+ mobileToggle.setAttribute("aria-expanded",String(opened));
 });
+
+mobileOverlay.addEventListener("click",closeMobileMenu);
 
 collapseBtn.addEventListener("click",()=>{
  if(!isMobile()){
@@ -1509,8 +1450,17 @@ collapseBtn.addEventListener("click",()=>{
 
 window.addEventListener("resize",()=>{
  if(!isMobile()){
-  sidebar.classList.remove("open");
-  mobileOverlay.classList.remove("show");
+  closeMobileMenu();
+ }
+});
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){
+  closeMobileMenu();
+  accountDropdown.classList.remove("show");
+  profileSelector.classList.remove("open");
+  profileSelector.setAttribute("aria-expanded","false");
+  results.classList.remove("show");
  }
 });
 
@@ -1522,7 +1472,7 @@ const accountDropdown=document.getElementById("accountDropdown");
 profileSelector.addEventListener("click",()=>{
  const opened=accountDropdown.classList.toggle("show");
  profileSelector.classList.toggle("open",opened);
- profileSelector.setAttribute("aria-expanded",opened);
+ profileSelector.setAttribute("aria-expanded",String(opened));
 });
 
 document.addEventListener("click",e=>{
@@ -1531,6 +1481,12 @@ document.addEventListener("click",e=>{
   profileSelector.classList.remove("open");
   profileSelector.setAttribute("aria-expanded","false");
  }
+});
+
+/* NOTIFICAÇÕES */
+
+document.getElementById("notificationButton").addEventListener("click",()=>{
+ alert("Você não possui novas notificações.");
 });
 
 /* ANO */
@@ -1550,12 +1506,17 @@ function updateCertificateCounters(){
 
   total+=count;
 
-  edition.querySelector(".edition-count").textContent=
-   count===1?"1 certificado":`${count} certificados`;
+  const countElement=edition.querySelector(".edition-count");
+  if(countElement){
+   countElement.textContent=count===1
+    ?"1 certificado"
+    :`${count} certificados`;
+  }
 
-  edition.querySelector(".edition-empty")?.style.setProperty(
-   "display",count===0?"flex":"none"
-  );
+  const empty=edition.querySelector(".edition-empty");
+  if(empty){
+   empty.style.display=count===0?"flex":"none";
+  }
 
   medals+=edition.querySelectorAll(".medal").length;
  });
@@ -1647,7 +1608,10 @@ function showSuggestions(value){
 
    button.addEventListener("click",navigate);
    button.addEventListener("keydown",e=>{
-    if(e.key==="Enter")navigate();
+    if(e.key==="Enter"||e.key===" "){
+     e.preventDefault();
+     navigate();
+    }
    });
 
    results.append(button);
@@ -1689,15 +1653,18 @@ document.addEventListener("click",e=>{
 
 /* LINKS DA NAVEGAÇÃO */
 
+const currentPage=location.pathname.split("/").pop()||"index.html";
+
 document.querySelectorAll(".nav-link").forEach(link=>{
- if(link.getAttribute("href")===location.pathname.split("/").pop()){
+ const href=link.getAttribute("href");
+
+ if(href===currentPage){
   link.classList.add("active");
  }else{
   link.classList.remove("active");
  }
 });
-
 </script>
 
 </body>
-</html
+</html>
