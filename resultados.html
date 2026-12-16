@@ -1,87 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Resultados | Instituto Fibonacci</title>
-
-<!-- LOGO UNIVERSAL — INSTITUTO FIBONACCI -->
+<title>Resultados | Portal do Aluno — Instituto Fibonacci</title>
 
 <script>
 const FIBONACCI_LOGO_SRC = "logo.jpg";
 </script>
-
-<style id="fibonacci-logo-style">
-.fibonacci-brand {
-  display: flex !important;
-  align-items: center !important;
-  gap: 12px !important;
-  flex-shrink: 0 !important;
-}
-
-.fibonacci-logo {
-  width: 44px !important;
-  height: 44px !important;
-  object-fit: contain !important;
-  display: block !important;
-  flex-shrink: 0 !important;
-}
-
-@media(max-width:600px) {
-  .fibonacci-logo {
-    width: 38px !important;
-    height: 38px !important;
-  }
-}
-</style>
-
-<script id="fibonacci-logo-script">
-(function () {
-  function aplicarLogoFibonacci() {
-    const seletores = [
-      ".topbar .brand",
-      ".topbar .logo",
-      ".topbar .brand-area",
-      ".hotbar .brand",
-      ".hotbar .logo",
-      "header .brand",
-      "header .logo",
-      ".navbar-brand"
-    ];
-
-    let container = null;
-
-    for (const seletor of seletores) {
-      container = document.querySelector(seletor);
-      if (container) break;
-    }
-
-    if (!container) return;
-
-    container.classList.add("fibonacci-brand");
-
-    let logo = container.querySelector(".fibonacci-logo");
-
-    if (!logo) {
-      logo = document.createElement("img");
-      logo.className = "fibonacci-logo";
-      logo.alt = "Instituto Fibonacci";
-      container.prepend(logo);
-    }
-
-    logo.src = FIBONACCI_LOGO_SRC;
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", aplicarLogoFibonacci);
-  } else {
-    aplicarLogoFibonacci();
-  }
-})();
-</script>
-
-<!-- FIM LOGO UNIVERSAL -->
 
 <style>
 :root{
@@ -113,15 +39,15 @@ button,input,select{font:inherit}
 a{text-decoration:none;color:inherit}
 svg{display:block;width:21px;height:21px;flex-shrink:0}
 
-/* HEADER / HOTBAR */
+/* HEADER */
 
 .topbar{
- min-height:82px;
+ min-height:76px;
  background:linear-gradient(110deg,#7620a9,#a241cc 55%,#8525bd);
  display:flex;
  align-items:center;
- padding:0 30px;
- gap:30px;
+ padding:0 25px;
+ gap:24px;
  position:sticky;
  top:0;
  z-index:100;
@@ -132,20 +58,20 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 .brand{
  display:flex;
  align-items:center;
- gap:12px;
+ gap:11px;
  min-width:235px;
 }
 
 .brand img{
- width:53px;
- height:53px;
+ width:48px;
+ height:48px;
  object-fit:contain;
  border-radius:50%;
- background:#fff;
+ background:white;
 }
 
 .brand-name{
- font-size:17px;
+ font-size:16px;
  font-weight:750;
  line-height:1.12;
  letter-spacing:-.4px;
@@ -161,11 +87,11 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
  display:flex;
  align-items:center;
  gap:12px;
- height:46px;
- padding:0 16px;
+ height:43px;
+ padding:0 15px;
  background:#ffffff20;
  border:1px solid #ffffff38;
- border-radius:12px;
+ border-radius:11px;
  transition:.2s;
 }
 
@@ -190,7 +116,7 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 .search-results{
  display:none;
  position:absolute;
- top:54px;
+ top:51px;
  left:0;
  width:100%;
  background:white;
@@ -233,12 +159,12 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
  margin-left:auto;
  display:flex;
  align-items:center;
- gap:13px;
+ gap:12px;
 }
 
 .header-icon{
- width:40px;
- height:40px;
+ width:39px;
+ height:39px;
  display:grid;
  place-items:center;
  border:0;
@@ -250,15 +176,13 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 
 .header-icon:hover{background:#ffffff20}
 
-/* SELETOR DE PERFIL */
-
 .account-menu{position:relative}
 
 .profile-selector{
  display:flex;
  align-items:center;
  gap:11px;
- padding:11px 15px;
+ padding:10px 14px;
  border:1px solid #ffffff30;
  border-radius:10px;
  color:white;
@@ -282,7 +206,7 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 .account-dropdown{
  display:none;
  position:absolute;
- top:53px;
+ top:51px;
  right:0;
  width:245px;
  padding:9px;
@@ -342,16 +266,14 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 .account-option .check{margin-left:auto;color:var(--purple);font-weight:bold}
 
 .profile-avatar{
- width:42px;
- height:42px;
+ width:40px;
+ height:40px;
  display:grid;
  place-items:center;
  border-radius:50%;
  background:white;
  color:var(--purple);
 }
-
-/* MENU */
 
 .mobile-toggle{
  display:none;
@@ -361,19 +283,22 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
  border-radius:8px;
  background:#ffffff20;
  color:white;
+ cursor:pointer;
 }
 
-.layout{display:flex;min-height:calc(100vh - 82px)}
+/* ESTRUTURA */
+
+.layout{display:flex;min-height:calc(100vh - 76px)}
 
 .sidebar{
  width:248px;
  flex-shrink:0;
  background:linear-gradient(180deg,#142544,#10203c);
  color:white;
- padding:20px 12px;
+ padding:18px 12px;
  position:sticky;
- top:82px;
- height:calc(100vh - 82px);
+ top:76px;
+ height:calc(100vh - 76px);
  overflow-y:auto;
  transition:width .3s,transform .3s;
  z-index:90;
@@ -383,7 +308,7 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 .sidebar::-webkit-scrollbar-thumb{background:#ffffff30;border-radius:10px}
 
 .nav-heading{
- padding:17px 14px 8px;
+ padding:16px 14px 8px;
  color:#8998b7;
  font-size:10px;
  font-weight:800;
@@ -395,17 +320,17 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
  display:flex;
  align-items:center;
  gap:13px;
- min-height:47px;
- padding:11px 14px;
+ min-height:44px;
+ padding:10px 14px;
  margin:2px 0;
  border-radius:7px;
  position:relative;
  color:#e4e9f4;
- font-size:13px;
+ font-size:12px;
  transition:.2s;
 }
 
-.nav-link svg{width:20px;height:20px}
+.nav-link svg{width:19px;height:19px}
 .nav-link:hover{background:#ffffff13}
 .nav-link.active{background:#ffffff17;color:white}
 
@@ -568,7 +493,7 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
  margin-top:4px;
 }
 
-/* FILTROS */
+/* RESULTADOS */
 
 .results-panel{
  background:white;
@@ -734,10 +659,7 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
  stroke-width:1.7;
 }
 
-.empty-state h3{
- font-size:14px;
- margin-bottom:7px;
-}
+.empty-state h3{font-size:14px;margin-bottom:7px}
 
 .empty-state p{
  max-width:440px;
@@ -872,8 +794,6 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 
 .footer-bottom strong{color:white}
 
-/* PESQUISA GLOBAL */
-
 .searchable.search-hidden{display:none!important}
 
 /* MOBILE */
@@ -912,7 +832,7 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
  .sidebar.collapsed .nav-heading,
  .sidebar.collapsed .nav-label,
  .sidebar.collapsed .work-tag{display:block}
- .sidebar.collapsed .nav-link{justify-content:flex-start;padding:11px 14px}
+ .sidebar.collapsed .nav-link{justify-content:flex-start;padding:10px 14px}
  .collapse-btn{display:none}
  .mobile-overlay.show{
   display:block;
@@ -963,7 +883,7 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 </button>
 
 <a href="index.html" class="brand">
-<img class="brand-logo" alt="Instituto Fibonacci">
+<img class="brand-logo" src="logo.jpg" alt="Instituto Fibonacci">
 <div class="brand-name">Instituto<br>Fibonacci</div>
 </a>
 
@@ -1025,7 +945,7 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 <div class="layout">
 
 <aside class="sidebar" id="sidebar">
-<button class="collapse-btn" id="collapseBtn">‹</button>
+<button class="collapse-btn" id="collapseBtn" aria-label="Recolher menu">‹</button>
 
 <div class="nav-heading">Portal</div>
 
@@ -1041,7 +961,7 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 <a href="minhas-olimpiadas.html" class="nav-link">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
 <path d="M8 4h8v4a4 4 0 0 1-8 0z"/>
-<path d="M8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 0v5m-4 4h8m-6-4h4"/>
+<path d="M8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 0v5m-4 4h8"/>
 </svg>
 <span class="nav-label">Minhas Olimpíadas</span>
 </a>
@@ -1079,6 +999,22 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 </a>
 
 <div class="nav-heading">Acervo acadêmico</div>
+
+<a href="biblioteca-digital.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/>
+<path d="M4 5h16M8 7v9m4-9v9m4-9v9"/>
+</svg>
+<span class="nav-label">Biblioteca Digital</span>
+</a>
+
+<a href="guia-olimpico.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+<path d="M12 3 3 7.5 12 12l9-4.5z"/>
+<path d="M5 9v6l7 4 7-4V9m3-1.5V15"/>
+</svg>
+<span class="nav-label">Guia Olímpico</span>
+</a>
 
 <a href="simulados.html" class="nav-link">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -1180,7 +1116,7 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 </div>
 
 <div class="heading-icon">
-<svg viewBox="0 0 24 24">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
 <path d="M4 20V12h4v8zM10 20V5h4v15zM16 20V9h4v11z"/>
 </svg>
 </div>
@@ -1240,12 +1176,7 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 </div>
 
 <div class="filters">
-<input
- class="filter-search"
- id="resultSearch"
- type="search"
- placeholder="Buscar olimpíada..."
->
+<input class="filter-search" id="resultSearch" type="search" placeholder="Buscar olimpíada...">
 
 <select class="filter" id="yearFilter">
 <option value="all">Todos os anos</option>
@@ -1342,15 +1273,13 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 <p>Os resultados oficiais serão exibidos nesta área após a divulgação pelas respectivas organizações. As informações apresentadas nesta versão são demonstrativas e ainda não estão vinculadas a um sistema de inscrições ou notas.</p>
 </div>
 
-<!-- FOOTER INSTITUCIONAL -->
-
 <footer class="footer">
 
 <div class="footer-main">
 
 <div>
 <div class="footer-brand">
-<img class="footer-logo brand-logo" alt="Logo Instituto Fibonacci">
+<img class="footer-logo" src="logo.jpg" alt="Logo Instituto Fibonacci">
 <strong>Instituto de Matemática<br>Fibonacci</strong>
 </div>
 <p class="footer-description">
@@ -1372,6 +1301,8 @@ Educação matemática como instrumento de transformação social. Conhecimento,
 
 <div class="footer-column">
 <h3>Acervo Acadêmico</h3>
+<a href="biblioteca-digital.html">Biblioteca Digital</a>
+<a href="guia-olimpico.html">Guia Olímpico</a>
 <a href="simulados.html">Simulados</a>
 <a href="banco-de-provas.html">Banco de Provas</a>
 <a href="banco-de-questoes.html">Banco de Questões</a>
@@ -1402,11 +1333,10 @@ Educação matemática como instrumento de transformação social. Conhecimento,
 </div>
 
 <script>
+/* LOGO */
 
-/* APLICAÇÃO DA LOGO */
-
-document.querySelectorAll(".brand-logo").forEach(img=>{
- img.src=LOGO_SRC;
+document.querySelectorAll(".brand-logo,.footer-logo").forEach(img=>{
+ img.src=FIBONACCI_LOGO_SRC;
 });
 
 /* MENU LATERAL */
@@ -1416,7 +1346,9 @@ const mobileToggle=document.getElementById("mobileToggle");
 const collapseBtn=document.getElementById("collapseBtn");
 const mobileOverlay=document.getElementById("mobileOverlay");
 
-function isMobile(){return window.innerWidth<=760}
+function isMobile(){
+ return window.innerWidth<=760;
+}
 
 mobileToggle.addEventListener("click",()=>{
  sidebar.classList.toggle("open");
@@ -1465,6 +1397,14 @@ document.addEventListener("click",e=>{
 
 document.getElementById("year").textContent=new Date().getFullYear();
 
+/* NORMALIZAÇÃO */
+
+function normalize(text){
+ return String(text||"").normalize("NFD")
+  .replace(/[\u0300-\u036f]/g,"")
+  .toLowerCase();
+}
+
 /* FILTROS DE RESULTADOS */
 
 const resultSearch=document.getElementById("resultSearch");
@@ -1502,12 +1442,6 @@ const input=document.getElementById("searchInput");
 const results=document.getElementById("searchResults");
 const main=document.getElementById("dashboard");
 
-function normalize(text){
- return text.normalize("NFD")
-  .replace(/[\u0300-\u036f]/g,"")
-  .toLowerCase();
-}
-
 function getSearchItems(){
  return [...main.querySelectorAll(".searchable")].map(el=>({
   el,
@@ -1520,12 +1454,10 @@ function getSearchItems(){
 function performSearch(value){
  const term=normalize(value.trim());
  const items=getSearchItems();
- let matches=0;
 
  items.forEach(item=>{
   const found=!term||normalize(item.content).includes(term);
   item.el.classList.toggle("search-hidden",!found);
-  if(found)matches++;
  });
 
  return items.filter(item=>
@@ -1618,16 +1550,14 @@ document.addEventListener("click",e=>{
  }
 });
 
-/* LINKS DA NAVEGAÇÃO */
+/* NAVEGAÇÃO ATIVA */
+
+const currentPage=location.pathname.split("/").pop()||"index.html";
 
 document.querySelectorAll(".nav-link").forEach(link=>{
- if(link.getAttribute("href")===location.pathname.split("/").pop()){
-  link.classList.add("active");
- }else{
-  link.classList.remove("active");
- }
+ const href=link.getAttribute("href");
+ link.classList.toggle("active",href===currentPage);
 });
-
 </script>
 
 </body>
