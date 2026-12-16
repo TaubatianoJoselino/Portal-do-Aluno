@@ -1,86 +1,13 @@
-OCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Videoaulas | Portal do Aluno</title>
 
-<!-- LOGO UNIVERSAL — INSTITUTO FIBONACCI -->
-
 <script>
 const FIBONACCI_LOGO_SRC = "logo.jpg";
 </script>
-
-<style id="fibonacci-logo-style">
-.fibonacci-brand {
-  display: flex !important;
-  align-items: center !important;
-  gap: 12px !important;
-  flex-shrink: 0 !important;
-}
-
-.fibonacci-logo {
-  width: 44px !important;
-  height: 44px !important;
-  object-fit: contain !important;
-  display: block !important;
-  flex-shrink: 0 !important;
-}
-
-@media(max-width:600px) {
-  .fibonacci-logo {
-    width: 38px !important;
-    height: 38px !important;
-  }
-}
-</style>
-
-<script id="fibonacci-logo-script">
-(function () {
-  function aplicarLogoFibonacci() {
-    const seletores = [
-      ".topbar .brand",
-      ".topbar .logo",
-      ".topbar .brand-area",
-      ".hotbar .brand",
-      ".hotbar .logo",
-      "header .brand",
-      "header .logo",
-      ".navbar-brand"
-    ];
-
-    let container = null;
-
-    for (const seletor of seletores) {
-      container = document.querySelector(seletor);
-      if (container) break;
-    }
-
-    if (!container) return;
-
-    container.classList.add("fibonacci-brand");
-
-    let logo = container.querySelector(".fibonacci-logo");
-
-    if (!logo) {
-      logo = document.createElement("img");
-      logo.className = "fibonacci-logo";
-      logo.alt = "Instituto Fibonacci";
-      container.prepend(logo);
-    }
-
-    logo.src = FIBONACCI_LOGO_SRC;
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", aplicarLogoFibonacci);
-  } else {
-    aplicarLogoFibonacci();
-  }
-})();
-</script>
-
-<!-- FIM LOGO UNIVERSAL -->
 
 <style>
 :root{
@@ -94,7 +21,6 @@ const FIBONACCI_LOGO_SRC = "logo.jpg";
  --bg:#f6f6fa;
  --line:#e9eaf1;
  --white:#fff;
- --green:#159b70;
  --orange:#e89a35;
 }
 
@@ -107,7 +33,8 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 /* HEADER / HOTBAR */
 
 .topbar{
- min-height:82px;background:linear-gradient(110deg,#7620a9,#a241cc 55%,#8525bd);
+ min-height:82px;
+ background:linear-gradient(110deg,#7620a9,#a241cc 55%,#8525bd);
  display:flex;align-items:center;padding:0 30px;gap:30px;
  position:sticky;top:0;z-index:100;color:white;
  box-shadow:0 4px 20px #35144b20;
@@ -118,15 +45,16 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 .search-area{flex:1;max-width:570px;position:relative}
 .search-box{
  display:flex;align-items:center;gap:12px;height:46px;padding:0 16px;
- background:#ffffff20;border:1px solid #ffffff38;border-radius:12px;transition:.2s;
+ background:#ffffff20;border:1px solid #ffffff38;border-radius:12px;
 }
 .search-box:focus-within{background:white;color:var(--ink)}
 .search-box input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:inherit;font-size:13px}
 .search-box input::placeholder{color:#ffffffd9}
 .search-box:focus-within input::placeholder{color:#8790a5}
 .search-results{
- display:none;position:absolute;top:54px;left:0;width:100%;background:white;color:var(--ink);
- border:1px solid var(--line);border-radius:12px;box-shadow:0 15px 40px #101b3b20;
+ display:none;position:absolute;top:54px;left:0;width:100%;
+ background:white;color:var(--ink);border:1px solid var(--line);
+ border-radius:12px;box-shadow:0 15px 40px #101b3b20;
  overflow:hidden;z-index:150;
 }
 .search-results.show{display:block}
@@ -140,23 +68,21 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 .header-icon{width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:white;cursor:pointer}
 .header-icon:hover{background:#ffffff20}
 
-/* SELETOR DE PERFIL */
-
 .account-menu{position:relative}
 .profile-selector{
  display:flex;align-items:center;gap:11px;padding:11px 15px;
- border:1px solid #ffffff30;border-radius:10px;color:white;background:#ffffff1c;
- font-size:13px;font-weight:700;cursor:pointer;transition:.2s;
+ border:1px solid #ffffff30;border-radius:10px;color:white;
+ background:#ffffff1c;font-size:13px;font-weight:700;cursor:pointer;
 }
 .profile-selector:hover,.profile-selector.open{background:#ffffff32}
-.profile-selector .chevron{transition:transform .2s;font-size:12px}
+.profile-selector .chevron{transition:transform .2s}
 .profile-selector.open .chevron{transform:rotate(180deg)}
 .account-dropdown{
- display:none;position:absolute;top:53px;right:0;width:245px;padding:9px;background:white;color:var(--ink);
- border:1px solid var(--line);border-radius:13px;box-shadow:0 15px 40px #101b3b22;z-index:200;
+ display:none;position:absolute;top:53px;right:0;width:245px;padding:9px;
+ background:white;color:var(--ink);border:1px solid var(--line);
+ border-radius:13px;box-shadow:0 15px 40px #101b3b22;z-index:200;
 }
-.account-dropdown.show{display:block;animation:drop .18s ease}
-@keyframes drop{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.account-dropdown.show{display:block}
 .account-heading{padding:10px 11px;border-bottom:1px solid var(--line);margin-bottom:7px}
 .account-heading strong{font-size:12px;display:block}
 .account-heading small{font-size:10px;color:var(--muted)}
@@ -165,28 +91,29 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
  border-radius:9px;font-size:12px;text-align:left;border:0;background:white;cursor:pointer;
 }
 .account-option:hover{background:#f7f0fb}
-.account-option .option-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:#f2e7f8;color:var(--purple-dark)}
+.option-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:#f2e7f8;color:var(--purple-dark)}
 .account-option strong{display:block;font-size:12px}
 .account-option small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
 .account-option.current{background:#faf5fd}
 .account-option .check{margin-left:auto;color:var(--purple);font-weight:bold}
 .profile-avatar{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:white;color:var(--purple)}
 
-/* MENU MOBILE */
+.mobile-toggle{display:none;width:37px;height:37px;border:0;border-radius:8px;background:#ffffff20;color:white;cursor:pointer}
 
-.mobile-toggle{display:none;width:37px;height:37px;border:0;border-radius:8px;background:#ffffff20;color:white}
+/* LAYOUT E SIDEBAR */
+
 .layout{display:flex;min-height:calc(100vh - 82px)}
 .sidebar{
  width:248px;flex-shrink:0;background:linear-gradient(180deg,#142544,#10203c);
- color:white;padding:20px 12px;position:sticky;top:82px;height:calc(100vh - 82px);
- overflow-y:auto;transition:width .3s,transform .3s;z-index:90;
+ color:white;padding:20px 12px;position:sticky;top:82px;
+ height:calc(100vh - 82px);overflow-y:auto;transition:width .3s,transform .3s;z-index:90;
 }
 .sidebar::-webkit-scrollbar{width:4px}
 .sidebar::-webkit-scrollbar-thumb{background:#ffffff30;border-radius:10px}
 .nav-heading{padding:17px 14px 8px;color:#8998b7;font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
 .nav-link{
- display:flex;align-items:center;gap:13px;min-height:47px;padding:11px 14px;margin:2px 0;
- border-radius:7px;position:relative;color:#e4e9f4;font-size:13px;transition:.2s;
+ display:flex;align-items:center;gap:13px;min-height:47px;padding:11px 14px;
+ margin:2px 0;border-radius:7px;position:relative;color:#e4e9f4;font-size:13px;transition:.2s;
 }
 .nav-link svg{width:20px;height:20px}
 .nav-link:hover{background:#ffffff13}
@@ -210,25 +137,20 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 .welcome p{color:#697899;font-size:14px;line-height:1.65;max-width:720px}
 .date-chip{border:1px solid var(--line);background:white;padding:11px 15px;border-radius:10px;color:#65718d;font-size:12px;white-space:nowrap}
 
-/* AVISO EM OBRAS */
+/* AVISO */
 
 .construction-banner{
  display:flex;align-items:center;justify-content:space-between;gap:20px;
- padding:19px 22px;background:#fff9ef;border:1px solid #f1dfbf;border-radius:12px;
- margin-bottom:22px;
+ padding:19px 22px;background:#fff9ef;border:1px solid #f1dfbf;border-radius:12px;margin-bottom:22px;
 }
 .construction-info{display:flex;align-items:center;gap:15px}
 .construction-icon{
  width:45px;height:45px;flex-shrink:0;display:grid;place-items:center;
  border-radius:11px;background:#ffedcf;color:#a66a16;
 }
-.construction-icon svg{width:23px;height:23px}
 .construction-info strong{display:block;font-size:13px;color:#80531c;margin-bottom:5px}
 .construction-info p{font-size:11px;color:#987b51;line-height:1.6}
-.status-pill{
- white-space:nowrap;padding:8px 12px;border-radius:30px;
- background:#ffefd3;color:#a66a16;font-size:9px;font-weight:900;letter-spacing:.7px;
-}
+.status-pill{white-space:nowrap;padding:8px 12px;border-radius:30px;background:#ffefd3;color:#a66a16;font-size:9px;font-weight:900;letter-spacing:.7px}
 
 /* DESTAQUE */
 
@@ -246,14 +168,10 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
  width:270px;height:270px;right:-85px;top:-95px;
 }
 .hero-visual:after{width:190px;height:190px;right:-45px;top:-55px}
-.hero-label{
- position:relative;z-index:1;width:max-content;padding:8px 11px;
- border-radius:30px;background:#ffffff20;font-size:9px;font-weight:800;letter-spacing:1px;
-}
+.hero-label{position:relative;z-index:1;width:max-content;padding:8px 11px;border-radius:30px;background:#ffffff20;font-size:9px;font-weight:800;letter-spacing:1px}
 .video-placeholder{
  position:relative;z-index:1;align-self:center;width:76px;height:76px;
- display:grid;place-items:center;border:1px solid #ffffff70;
- background:#ffffff18;border-radius:50%;
+ display:grid;place-items:center;border:1px solid #ffffff70;background:#ffffff18;border-radius:50%;
 }
 .video-placeholder svg{width:30px;height:30px}
 .hero-visual small{position:relative;z-index:1;font-size:10px;letter-spacing:1px;color:#ffffffbd}
@@ -261,16 +179,11 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 .hero-content .eyebrow{color:var(--purple)}
 .hero-content h2{font-size:23px;line-height:1.3;letter-spacing:-.5px;margin:12px 0}
 .hero-content p{font-size:12px;color:#77829d;line-height:1.8}
-.hero-note{
- margin-top:17px;padding:12px 14px;border-radius:8px;
- background:#f7effb;color:var(--purple-dark);font-size:11px;line-height:1.6;font-weight:650;
-}
+.hero-note{margin-top:17px;padding:12px 14px;border-radius:8px;background:#f7effb;color:var(--purple-dark);font-size:11px;line-height:1.6;font-weight:650}
 
 /* DISCIPLINAS */
 
-.section-heading{
- display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin:31px 0 15px;
-}
+.section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin:31px 0 15px}
 .section-heading h2{font-size:19px;letter-spacing:-.5px}
 .section-heading p{font-size:11px;color:#77829d;margin-top:5px}
 .section-heading small{font-size:10px;color:#8290aa}
@@ -281,40 +194,24 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 }
 .subject-card:hover{transform:translateY(-3px);box-shadow:0 9px 22px #1b24430d}
 .subject-top{display:flex;justify-content:space-between;align-items:center}
-.subject-icon{
- width:41px;height:41px;display:grid;place-items:center;border-radius:10px;
- background:#f1e6f8;color:var(--purple-dark);font-size:19px;font-weight:800;
-}
-.subject-status{
- font-size:8px;font-weight:900;letter-spacing:.5px;color:#a66a16;
- background:#fff4e2;padding:6px 8px;border-radius:20px;
-}
+.subject-icon{width:41px;height:41px;display:grid;place-items:center;border-radius:10px;background:#f1e6f8;color:var(--purple-dark);font-size:19px;font-weight:800}
+.subject-status{font-size:8px;font-weight:900;letter-spacing:.5px;color:#a66a16;background:#fff4e2;padding:6px 8px;border-radius:20px}
 .subject-card h3{font-size:14px;margin-top:15px}
 .subject-card p{font-size:10px;color:#77829d;line-height:1.6;margin-top:6px}
 
-/* FORMATO DO ACERVO */
+/* FORMATO */
 
-.format-panel{
- margin-top:23px;background:white;border:1px solid var(--line);border-radius:12px;padding:22px;
-}
-.format-panel h2{font-size:16px}
-.format-intro{font-size:11px;color:#77829d;margin-top:6px;line-height:1.6}
+.format-panel,.roadmap{margin-top:23px;background:white;border:1px solid var(--line);border-radius:12px;padding:22px}
+.format-panel h2,.roadmap h2{font-size:16px}
+.format-intro,.roadmap>p{font-size:11px;color:#77829d;margin-top:6px;line-height:1.6}
 .format-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:20px}
 .format-item{padding:14px;border-radius:9px;background:#faf9fc;border:1px solid #f0edf4}
-.format-item .format-icon{
- width:34px;height:34px;border-radius:8px;background:#f0eafa;color:var(--purple-dark);
- display:grid;place-items:center;margin-bottom:11px;
-}
+.format-icon{width:34px;height:34px;border-radius:8px;background:#f0eafa;color:var(--purple-dark);display:grid;place-items:center;margin-bottom:11px}
 .format-item strong{font-size:12px;display:block;margin-bottom:5px}
 .format-item p{font-size:10px;color:#77829d;line-height:1.6}
 
 /* ETAPAS */
 
-.roadmap{
- margin-top:22px;background:white;border:1px solid var(--line);border-radius:12px;padding:22px;
-}
-.roadmap h2{font-size:16px}
-.roadmap>p{font-size:11px;color:#77829d;margin-top:6px;line-height:1.6}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:22px}
 .step{border-left:3px solid #e5d1ef;padding:3px 0 3px 13px}
 .step-number{font-size:9px;color:var(--purple);font-weight:900;letter-spacing:.7px}
@@ -329,13 +226,10 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 }
 .bottom-message h3{font-size:15px}
 .bottom-message p{font-size:11px;color:#c5cede;margin-top:6px;line-height:1.6}
-.bottom-message a{
- background:white;color:#142544;padding:11px 15px;border-radius:8px;
- font-size:10px;font-weight:800;white-space:nowrap;transition:.2s;
-}
+.bottom-message a{background:white;color:#142544;padding:11px 15px;border-radius:8px;font-size:10px;font-weight:800;white-space:nowrap;transition:.2s}
 .bottom-message a:hover{background:#f1e6f8}
 
-/* FOOTER INSTITUCIONAL */
+/* FOOTER */
 
 .footer{margin-top:43px;background:#142544;color:#e8eaf3;border-radius:13px;overflow:hidden}
 .footer-main{padding:32px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:28px}
@@ -349,29 +243,17 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 .footer-contact{display:flex;flex-direction:column;gap:11px;color:#b9c4d9;font-size:11px}
 .footer-contact a:hover{color:white}
 .footer-social{display:flex;gap:8px;margin-top:17px}
-.footer-social a{
- width:32px;height:32px;display:grid;place-items:center;border:1px solid #ffffff28;
- border-radius:8px;color:white;font-size:12px;transition:.2s;
-}
+.footer-social a{width:32px;height:32px;display:grid;place-items:center;border:1px solid #ffffff28;border-radius:8px;color:white;font-size:12px;transition:.2s}
 .footer-social a:hover{background:var(--purple);border-color:var(--purple)}
-.footer-bottom{
- border-top:1px solid #ffffff1c;padding:16px 30px;display:flex;
- justify-content:space-between;align-items:center;gap:15px;color:#aab6cc;font-size:10px;
-}
+.footer-bottom{border-top:1px solid #ffffff1c;padding:16px 30px;display:flex;justify-content:space-between;align-items:center;gap:15px;color:#aab6cc;font-size:10px}
 .footer-bottom strong{color:white}
 
-/* PESQUISA */
+/* BUSCA */
 
 .searchable.search-hidden{display:none!important}
-.search-feedback{
- display:none;margin:0 0 18px;padding:13px 16px;background:white;
- border:1px solid var(--line);border-radius:9px;color:#687596;font-size:12px;
-}
+.search-feedback{display:none;margin:0 0 18px;padding:13px 16px;background:white;border:1px solid var(--line);border-radius:9px;color:#687596;font-size:12px}
 .search-feedback.show{display:block}
-.no-results{
- display:none;padding:35px 20px;text-align:center;color:#77829d;
- background:white;border-radius:12px;border:1px dashed #d5d8e4;
-}
+.no-results{display:none;padding:35px 20px;text-align:center;color:#77829d;background:white;border-radius:12px;border:1px dashed #d5d8e4}
 .no-results.show{display:block}
 .mobile-overlay{display:none}
 
@@ -392,10 +274,7 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
  .search-box svg{width:17px}
  .header-actions{display:none}
  .layout{min-height:calc(100vh - 68px)}
- .sidebar{
-  position:fixed;top:68px;left:0;bottom:0;width:min(83vw,310px);height:auto;
-  transform:translateX(-105%);transition:transform .3s;box-shadow:10px 0 30px #101a3d30;
- }
+ .sidebar{position:fixed;top:68px;left:0;bottom:0;width:min(83vw,310px);height:auto;transform:translateX(-105%);transition:transform .3s;box-shadow:10px 0 30px #101a3d30}
  .sidebar.open{transform:translateX(0)}
  .sidebar.collapsed{width:min(83vw,310px)}
  .sidebar.collapsed .nav-heading,.sidebar.collapsed .nav-label,.sidebar.collapsed .work-tag{display:block}
@@ -412,8 +291,7 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
  .hero-visual{min-height:190px}
  .hero-content{padding:23px}
  .subject-grid{grid-template-columns:1fr 1fr}
- .format-grid{grid-template-columns:1fr}
- .steps{grid-template-columns:1fr}
+ .format-grid,.steps{grid-template-columns:1fr}
  .bottom-message{align-items:flex-start;flex-direction:column}
  .footer-main{padding:24px 19px;gap:23px}
  .footer-bottom{padding:15px 19px;flex-direction:column;align-items:flex-start}
@@ -452,7 +330,6 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 </div>
 
 <div class="header-actions">
-
 <button class="header-icon" aria-label="Notificações">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
 <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
@@ -462,22 +339,18 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 
 <div class="account-menu">
 <button class="profile-selector" id="profileSelector" aria-expanded="false">
-<span id="currentProfile">Estudante</span>
-<span class="chevron">⌄</span>
+<span id="currentProfile">Estudante</span><span class="chevron">⌄</span>
 </button>
-
 <div class="account-dropdown" id="accountDropdown">
 <div class="account-heading">
 <strong>Alternar ambiente</strong>
 <small>Selecione o perfil que deseja acessar.</small>
 </div>
-
 <div class="account-option current">
 <div class="option-icon">♙</div>
 <div><strong>Estudante</strong><small>Portal do estudante</small></div>
 <span class="check">✓</span>
 </div>
-
 <a href="portal-educador.html" class="account-option">
 <div class="option-icon">♧</div>
 <div><strong>Educador</strong><small>Acessar ambiente do educador</small></div>
@@ -491,146 +364,103 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 <path d="M3 22a9 9 0 0 1 18 0z"/>
 </svg>
 </a>
-
 </div>
 </header>
 
 <div class="layout">
 
 <aside class="sidebar" id="sidebar">
-
 <button class="collapse-btn" id="collapseBtn">‹</button>
 
 <div class="nav-heading">Portal</div>
-
 <a href="index.html" class="nav-link">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/>
-</svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg>
 <span class="nav-label">Dashboard</span>
 </a>
 
 <div class="nav-heading">Minha jornada</div>
 
 <a href="minhas-olimpiadas.html" class="nav-link">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<path d="M8 4h8v4a4 4 0 0 1-8 0z"/>
-<path d="M8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 0v5m-4 4h8m-6-4h4"/>
-</svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 4h8v4a4 4 0 0 1-8 0z"/><path d="M8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 0v5m-4 4h8m-6-4h4"/></svg>
 <span class="nav-label">Minhas Olimpíadas</span>
 </a>
 
 <a href="meus-cursos.html" class="nav-link">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H12v17H5.5A2.5 2.5 0 0 0 3 22z"/>
-<path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H12v17h6.5a2.5 2.5 0 0 1 2.5 2z"/>
-</svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H12v17H5.5A2.5 2.5 0 0 0 3 22z"/><path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H12v17h6.5a2.5 2.5 0 0 1 2.5 2z"/></svg>
 <span class="nav-label">Meus Cursos</span>
 </a>
 
 <a href="certificados.html" class="nav-link">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<rect x="4" y="3" width="16" height="18" rx="2"/>
-<path d="M8 8h8M8 12h5"/>
-<circle cx="16" cy="16" r="2"/>
-</svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5"/><circle cx="16" cy="16" r="2"/></svg>
 <span class="nav-label">Certificados</span>
 </a>
 
 <a href="resultados.html" class="nav-link">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<path d="M4 20V12h4v8zM10 20V5h4v15zM16 20V9h4v11z"/>
-</svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V12h4v8zM10 20V5h4v15zM16 20V9h4v11z"/></svg>
 <span class="nav-label">Resultados</span>
 </a>
 
 <a href="minhas-provas.html" class="nav-link">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
-<path d="M14 3v5h5M8 12h8M8 16h8"/>
-</svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5M8 12h8M8 16h8"/></svg>
 <span class="nav-label">Minhas Provas</span>
 </a>
 
 <div class="nav-heading">Acervo acadêmico</div>
 
+<a href="biblioteca-digital.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+<span class="nav-label">Biblioteca Digital</span>
+</a>
+
+<a href="guia-olimpico.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+<span class="nav-label">Guia Olímpico</span>
+</a>
+
 <a href="simulados.html" class="nav-link">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<rect x="4" y="3" width="16" height="18" rx="2"/>
-<path d="M8 8h8M8 12h2m3 0h3M8 16h8"/>
-</svg>
-<span class="nav-label">Simulados</span>
-<span class="work-tag">EM OBRAS</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h2m3 0h3M8 16h8"/></svg>
+<span class="nav-label">Simulados</span><span class="work-tag">EM OBRAS</span>
 </a>
 
 <a href="banco-de-provas.html" class="nav-link">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<path d="M4 3h16v18H4zM8 8h8M8 12h8M8 16h5"/>
-</svg>
-<span class="nav-label">Banco de Provas</span>
-<span class="work-tag">EM OBRAS</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 3h16v18H4zM8 8h8M8 12h8M8 16h5"/></svg>
+<span class="nav-label">Banco de Provas</span><span class="work-tag">EM OBRAS</span>
 </a>
 
 <a href="banco-de-questoes.html" class="nav-link">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<path d="M5 5h14M5 12h14M5 19h14"/>
-<circle cx="3" cy="5" r="1"/>
-<circle cx="3" cy="12" r="1"/>
-<circle cx="3" cy="19" r="1"/>
-</svg>
-<span class="nav-label">Banco de Questões</span>
-<span class="work-tag">EM OBRAS</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5h14M5 12h14M5 19h14"/><circle cx="3" cy="5" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="3" cy="19" r="1"/></svg>
+<span class="nav-label">Banco de Questões</span><span class="work-tag">EM OBRAS</span>
 </a>
 
 <a href="trilha-universitaria.html" class="nav-link">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<path d="m2 9 10-6 10 6-10 6zM5 11v6l7 4 7-4v-6"/>
-</svg>
-<span class="nav-label">Trilha Universitária</span>
-<span class="work-tag">EM OBRAS</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m2 9 10-6 10 6-10 6zM5 11v6l7 4 7-4v-6"/></svg>
+<span class="nav-label">Trilha Universitária</span><span class="work-tag">EM OBRAS</span>
 </a>
 
 <a href="calendario.html" class="nav-link">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<rect x="3" y="5" width="18" height="16" rx="2"/>
-<path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2"/>
-</svg>
-<span class="nav-label">Calendário</span>
-<span class="work-tag">EM OBRAS</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2"/></svg>
+<span class="nav-label">Calendário</span><span class="work-tag">EM OBRAS</span>
 </a>
 
 <a href="videoaulas.html" class="nav-link active">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<rect x="3" y="4" width="18" height="16" rx="2"/>
-<path d="m10 8 6 4-6 4z"/>
-</svg>
-<span class="nav-label">Videoaulas</span>
-<span class="work-tag">EM OBRAS</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 8 6 4-6 4z"/></svg>
+<span class="nav-label">Videoaulas</span><span class="work-tag">EM OBRAS</span>
 </a>
 
 <div class="nav-heading">Conta</div>
 
 <a href="perfil.html" class="nav-link">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<circle cx="12" cy="8" r="4"/>
-<path d="M4 21a8 8 0 0 1 16 0"/>
-</svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
 <span class="nav-label">Meu Perfil</span>
 </a>
 
 <a href="configuracoes.html" class="nav-link">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<circle cx="12" cy="12" r="3"/>
-<path d="M19 13l2 1-2 4-2-1-2 2v2h-5v-2l-2-2-2 1-2-4 2-1v-2l-2-1 2-4 2 1 2-2V5h5v2l2 2 2-1 2 4-2 1z"/>
-</svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19 13l2 1-2 4-2-1-2 2v2h-5v-2l-2-2-2 1-2-4 2-1v-2l-2-1 2-4 2 1 2-2V5h5v2l2 2 2-1 2 4-2 1z"/></svg>
 <span class="nav-label">Configurações</span>
 </a>
 
 <a href="suporte.html" class="nav-link">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<circle cx="12" cy="12" r="9"/>
-<path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01"/>
-</svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01"/></svg>
 <span class="nav-label">Suporte</span>
 </a>
 
@@ -657,12 +487,7 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 <section class="construction-banner searchable" data-search="em obras desenvolvimento preparação acervo videoaulas">
 <div class="construction-info">
 <div class="construction-icon">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<path d="m14 7 3-3 3 3-3 3"/>
-<path d="m4 20 10-10"/>
-<path d="m7 4 13 13"/>
-<path d="m4 7 3-3 3 3-3 3"/>
-</svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m14 7 3-3 3 3-3 3"/><path d="m4 20 10-10"/><path d="m7 4 13 13"/><path d="m4 7 3-3 3 3-3 3"/></svg>
 </div>
 <div>
 <strong>Estamos construindo essa área!</strong>
@@ -676,13 +501,10 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 <div class="hero-visual">
 <span class="hero-label">INSTITUTO FIBONACCI · APRENDIZAGEM</span>
 <div class="video-placeholder">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-<path d="m9 6 10 6-10 6z"/>
-</svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m9 6 10 6-10 6z"/></svg>
 </div>
 <small>UM NOVO ESPAÇO DE CONHECIMENTO</small>
 </div>
-
 <div class="hero-content">
 <div class="eyebrow">Uma nova experiência está chegando</div>
 <h2>Aprender, aprofundar e ir além.</h2>
@@ -702,55 +524,37 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 <section class="subject-grid">
 
 <article class="subject-card searchable" data-search="matemática álgebra geometria raciocínio lógico olimpíadas">
-<div class="subject-top">
-<div class="subject-icon">∑</div>
-<span class="subject-status">EM BREVE</span>
-</div>
+<div class="subject-top"><div class="subject-icon">∑</div><span class="subject-status">EM BREVE</span></div>
 <h3>Matemática</h3>
 <p>Raciocínio lógico, álgebra, geometria, combinatória e resolução de problemas.</p>
 </article>
 
 <article class="subject-card searchable" data-search="física mecânica óptica eletricidade ciências">
-<div class="subject-top">
-<div class="subject-icon">⚛</div>
-<span class="subject-status">EM BREVE</span>
-</div>
+<div class="subject-top"><div class="subject-icon">⚛</div><span class="subject-status">EM BREVE</span></div>
 <h3>Física</h3>
 <p>Conceitos fundamentais, mecânica, óptica, eletricidade e questões comentadas.</p>
 </article>
 
 <article class="subject-card searchable" data-search="química química geral orgânica inorgânica">
-<div class="subject-top">
-<div class="subject-icon">⚗</div>
-<span class="subject-status">EM BREVE</span>
-</div>
+<div class="subject-top"><div class="subject-icon">⚗</div><span class="subject-status">EM BREVE</span></div>
 <h3>Química</h3>
 <p>Química geral, conteúdos específicos e preparação para desafios científicos.</p>
 </article>
 
 <article class="subject-card searchable" data-search="biologia ciências natureza">
-<div class="subject-top">
-<div class="subject-icon">⌬</div>
-<span class="subject-status">EM BREVE</span>
-</div>
+<div class="subject-top"><div class="subject-icon">⌬</div><span class="subject-status">EM BREVE</span></div>
 <h3>Biologia</h3>
 <p>Conteúdos de ciências da vida, aprofundamento teórico e aplicações.</p>
 </article>
 
 <article class="subject-card searchable" data-search="astronomia astrofísica olimpíada">
-<div class="subject-top">
-<div class="subject-icon">☼</div>
-<span class="subject-status">EM BREVE</span>
-</div>
+<div class="subject-top"><div class="subject-icon">☼</div><span class="subject-status">EM BREVE</span></div>
 <h3>Astronomia</h3>
 <p>Temas de astronomia, exploração espacial e fundamentos de astrofísica.</p>
 </article>
 
 <article class="subject-card searchable" data-search="outras disciplinas conteúdos novos">
-<div class="subject-top">
-<div class="subject-icon">＋</div>
-<span class="subject-status">EM BREVE</span>
-</div>
+<div class="subject-top"><div class="subject-icon">＋</div><span class="subject-status">EM BREVE</span></div>
 <h3>Novas disciplinas</h3>
 <p>Outras áreas poderão ser incorporadas ao acervo ao longo da expansão da plataforma.</p>
 </article>
@@ -767,13 +571,11 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 <strong>Aulas temáticas</strong>
 <p>Conteúdos organizados por disciplina e assunto, para facilitar a construção do conhecimento.</p>
 </div>
-
 <div class="format-item">
 <div class="format-icon">✎</div>
 <strong>Resolução de questões</strong>
 <p>Discussões e explicações de problemas, exercícios e questões de provas anteriores.</p>
 </div>
-
 <div class="format-item">
 <div class="format-icon">▤</div>
 <strong>Revisões e aprofundamento</strong>
@@ -792,13 +594,11 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 <h3>Organização dos conteúdos</h3>
 <p>Planejamento das disciplinas, temas e trilhas de aprendizagem.</p>
 </div>
-
 <div class="step">
 <span class="step-number">ETAPA 02</span>
 <h3>Preparação das aulas</h3>
 <p>Produção e organização dos materiais audiovisuais e complementares.</p>
 </div>
-
 <div class="step">
 <span class="step-number">ETAPA 03</span>
 <h3>Liberação gradual</h3>
@@ -815,10 +615,7 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 <a href="banco-de-provas.html">Explorar o acervo →</a>
 </section>
 
-<!-- FOOTER INSTITUCIONAL -->
-
 <footer class="footer">
-
 <div class="footer-main">
 
 <div>
@@ -826,9 +623,7 @@ svg{display:block;width:21px;height:21px;flex-shrink:0}
 <img class="footer-logo brand-logo" alt="Logo Instituto Fibonacci">
 <strong>Instituto de Matemática<br>Fibonacci</strong>
 </div>
-<p class="footer-description">
-Educação matemática como instrumento de transformação social. Conhecimento, oportunidades e desenvolvimento acadêmico para estudantes de todo o Brasil.
-</p>
+<p class="footer-description">Educação matemática como instrumento de transformação social. Conhecimento, oportunidades e desenvolvimento acadêmico para estudantes de todo o Brasil.</p>
 <div class="footer-social">
 <a href="https://www.instagram.com/institutofibonacci_/" target="_blank" rel="noopener" aria-label="Instagram">ig</a>
 <a href="https://instfibonacci.com.br/" target="_blank" rel="noopener" aria-label="Site institucional">↗</a>
@@ -869,21 +664,18 @@ Educação matemática como instrumento de transformação social. Conhecimento,
 <span>© <span id="year"></span> <strong>Instituto de Matemática Fibonacci.</strong> Todos os direitos reservados.</span>
 <span>Portal do Aluno · Educação que transforma.</span>
 </div>
-
 </footer>
 
 </main>
 </div>
 
 <script>
-
-/* APLICAÇÃO DA LOGO */
+/* LOGO INSTITUCIONAL */
 document.querySelectorAll(".brand-logo").forEach(img=>{
- img.src=LOGO_SRC;
+ img.src=FIBONACCI_LOGO_SRC;
 });
 
 /* MENU LATERAL */
-
 const sidebar=document.getElementById("sidebar");
 const mobileToggle=document.getElementById("mobileToggle");
 const collapseBtn=document.getElementById("collapseBtn");
@@ -916,14 +708,13 @@ window.addEventListener("resize",()=>{
 });
 
 /* SELETOR DE PERFIL */
-
 const profileSelector=document.getElementById("profileSelector");
 const accountDropdown=document.getElementById("accountDropdown");
 
 profileSelector.addEventListener("click",()=>{
  const opened=accountDropdown.classList.toggle("show");
  profileSelector.classList.toggle("open",opened);
- profileSelector.setAttribute("aria-expanded",opened);
+ profileSelector.setAttribute("aria-expanded",String(opened));
 });
 
 document.addEventListener("click",e=>{
@@ -934,12 +725,10 @@ document.addEventListener("click",e=>{
  }
 });
 
-/* DATA E RODAPÉ */
-
+/* ANO DO FOOTER */
 document.getElementById("year").textContent=new Date().getFullYear();
 
-/* PESQUISA FUNCIONAL */
-
+/* PESQUISA GLOBAL DA PÁGINA */
 const input=document.getElementById("searchInput");
 const results=document.getElementById("searchResults");
 const feedback=document.getElementById("searchFeedback");
@@ -956,7 +745,7 @@ function getSearchItems(){
  return [...main.querySelectorAll(".searchable")].map((el,index)=>({
   el,
   index,
-  title:(el.querySelector("h2,h1,strong")?.innerText||
+  title:(el.querySelector("h2,h1,h3,strong")?.innerText||
          el.innerText.trim().split("\n")[0]).trim(),
   content:el.innerText+" "+(el.dataset.search||"")
  }));
@@ -975,8 +764,10 @@ function performSearch(value){
 
  feedback.classList.toggle("show",!!term);
  noResults.classList.toggle("show",!!term&&matches===0);
- feedback.textContent=term?
-  `${matches} seção(ões) encontrada(s) para "${value}".`:"";
+
+ feedback.textContent=term
+  ?`${matches} seção(ões) encontrada(s) para "${value}".`
+  :"";
 
  return items.filter(item=>term&&normalize(item.content).includes(term));
 }
@@ -1002,12 +793,15 @@ function showSuggestions(value){
    element.className="search-result";
    element.innerHTML=`
     <div class="search-result-icon">⌕</div>
-    <div><strong></strong><small>Conteúdo nesta página</small></div>
+    <div>
+     <strong>${item.title}</strong>
+     <small>Acessar conteúdo</small>
+    </div>
    `;
-   element.querySelector("strong").textContent=item.title;
    element.addEventListener("click",()=>{
     item.el.scrollIntoView({behavior:"smooth",block:"center"});
     results.classList.remove("show");
+    input.blur();
    });
    results.appendChild(element);
   });
@@ -1016,13 +810,17 @@ function showSuggestions(value){
  results.classList.add("show");
 }
 
-input.addEventListener("input",()=>showSuggestions(input.value));
+input.addEventListener("input",e=>showSuggestions(e.target.value));
 
 input.addEventListener("keydown",e=>{
  if(e.key==="Escape"){
   input.value="";
   showSuggestions("");
   results.classList.remove("show");
+ }
+ if(e.key==="Enter"){
+  results.classList.remove("show");
+  input.blur();
  }
 });
 
@@ -1031,7 +829,6 @@ document.addEventListener("click",e=>{
   results.classList.remove("show");
  }
 });
-
 </script>
 
 </body>
