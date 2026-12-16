@@ -6,415 +6,317 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Banco de Provas | Instituto Fibonacci</title>
 
+<script>
+const LOGO_SRC = "logo.jpg";
+</script>
+
 <style>
 :root{
-  --purple:#a241cc;
-  --purple-dark:#76239d;
-  --purple-light:#f5eafa;
-  --navy:#142544;
-  --navy2:#1c3155;
-  --ink:#151b43;
-  --muted:#71809e;
-  --bg:#f6f6fa;
-  --line:#e9eaf1;
-  --white:#fff;
-  --onmat:#2875d7;
-  --onqui:#e5aa22;
-  --onfis:#e34c55;
-  --green:#159b70;
-  --shadow:0 8px 28px rgba(25,35,70,.07);
+ --purple:#a241cc;--purple-dark:#76239d;--purple-light:#f5eafa;
+ --navy:#142544;--navy2:#1c3155;--ink:#151b43;--muted:#71809e;
+ --bg:#f6f6fa;--line:#e9eaf1;--white:#fff;
+ --onmat:#2875d7;--onqui:#e5aa22;--onfis:#e34c55;
+ --green:#159b70;--shadow:0 8px 28px rgba(25,35,70,.07);
 }
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Inter,"Segoe UI",Arial,sans-serif;
-  background:var(--bg);
-  color:var(--ink);
-}
-a{text-decoration:none;color:inherit}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
 button,input,select{font:inherit}
-button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+svg{display:block;width:21px;height:21px;flex-shrink:0}
+
+/* HEADER */
 .topbar{
-  min-height:82px;
-  background:linear-gradient(110deg,#7620a9,#a241cc 55%,#8525bd);
-  color:#fff;
-  display:flex;
-  align-items:center;
-  gap:24px;
-  padding:12px 28px;
-  position:sticky;
-  top:0;
-  z-index:50;
-  box-shadow:0 4px 18px #30104425;
+ min-height:82px;background:linear-gradient(110deg,#7620a9,#a241cc 55%,#8525bd);
+ display:flex;align-items:center;padding:0 30px;gap:30px;
+ position:sticky;top:0;z-index:100;color:white;
+ box-shadow:0 4px 20px #35144b20;
 }
-.brand{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  min-width:220px;
+.brand{display:flex;align-items:center;gap:12px;min-width:235px}
+.brand img{width:53px;height:53px;object-fit:contain;border-radius:50%;background:#fff}
+.brand-name{font-size:17px;font-weight:750;line-height:1.12;letter-spacing:-.4px}
+.search-area{flex:1;max-width:570px;position:relative}
+.search-box{
+ display:flex;align-items:center;gap:12px;height:46px;padding:0 16px;
+ background:#ffffff20;border:1px solid #ffffff38;border-radius:12px;
 }
-.brand-logo{
-  width:46px;height:46px;
-  object-fit:contain;
-  border-radius:50%;
-  background:#fff;
-  padding:4px;
+.search-box:focus-within{background:white;color:var(--ink)}
+.search-box input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:inherit;font-size:13px}
+.search-box input::placeholder{color:#ffffffd9}
+.search-box:focus-within input::placeholder{color:#8790a5}
+.search-results{
+ display:none;position:absolute;top:54px;left:0;width:100%;background:white;
+ color:var(--ink);border:1px solid var(--line);border-radius:12px;
+ box-shadow:0 15px 40px #101b3b20;overflow:hidden;z-index:150;
 }
-.brand-name{font-size:16px;font-weight:800;line-height:1.2}
-.brand-sub{font-size:11px;opacity:.8;margin-top:3px}
-.menu-toggle{
-  border:0;background:#ffffff20;color:#fff;
-  border-radius:10px;width:40px;height:40px;
-  font-size:20px;
+.search-results.show{display:block}
+.search-result{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid #f0f1f5}
+.search-result:hover{background:#f8f2fb}
+.search-result-icon{width:33px;height:33px;display:grid;place-items:center;border-radius:9px;background:var(--purple-light);color:var(--purple-dark)}
+.search-result strong{display:block;font-size:13px}
+.search-result small{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.search-empty{padding:18px;font-size:13px;color:var(--muted)}
+.top-links{display:flex;align-items:center;gap:17px;white-space:nowrap}
+.top-links a{font-size:11px;font-weight:700;color:#ffffffeb}
+.top-links a:hover{color:white;text-decoration:underline;text-underline-offset:5px}
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:13px}
+.header-icon{width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:white;cursor:pointer}
+.header-icon:hover{background:#ffffff20}
+
+/* PERFIL */
+.account-menu{position:relative}
+.profile-selector{
+ display:flex;align-items:center;gap:11px;padding:11px 15px;
+ border:1px solid #ffffff30;border-radius:10px;color:white;
+ background:#ffffff1c;font-size:13px;font-weight:700;cursor:pointer;
 }
-.global-search{
-  position:relative;
-  flex:1;
-  max-width:410px;
+.profile-selector:hover,.profile-selector.open{background:#ffffff32}
+.profile-selector .chevron{transition:.2s}
+.profile-selector.open .chevron{transform:rotate(180deg)}
+.account-dropdown{
+ display:none;position:absolute;top:53px;right:0;width:245px;padding:9px;
+ background:white;color:var(--ink);border:1px solid var(--line);
+ border-radius:13px;box-shadow:0 15px 40px #101b3b22;z-index:200;
 }
-.global-search input{
-  width:100%;height:42px;
-  border:1px solid #ffffff40;
-  background:#ffffff20;
-  border-radius:12px;
-  color:#fff;padding:0 15px;
-  outline:none;
+.account-dropdown.show{display:block}
+.account-heading{padding:10px 11px;border-bottom:1px solid var(--line);margin-bottom:7px}
+.account-heading strong{font-size:12px;display:block}
+.account-heading small{font-size:10px;color:var(--muted)}
+.account-option{
+ display:flex;align-items:center;gap:11px;width:100%;padding:12px 11px;
+ border-radius:9px;font-size:12px;text-align:left;border:0;background:white;
 }
-.global-search input::placeholder{color:#ffffffbd}
-.global-results{
-  display:none;
-  position:absolute;top:49px;left:0;right:0;
-  background:#fff;color:var(--ink);
-  border-radius:12px;box-shadow:var(--shadow);
-  overflow:hidden;z-index:80;
-}
-.global-results.show{display:block}
-.global-results a{
-  display:block;padding:12px 15px;
-  border-bottom:1px solid var(--line);
-  font-size:13px;
-}
-.global-results a:hover{background:var(--purple-light)}
-.hotbar{
-  display:flex;align-items:center;gap:17px;
-  margin-left:auto;font-size:12px;font-weight:650;
-}
-.hotbar a{opacity:.94;white-space:nowrap}
-.hotbar a:hover{text-decoration:underline}
-.profile-button{
-  border:1px solid #ffffff50;background:#ffffff20;
-  color:#fff;border-radius:12px;padding:9px 12px;
-  font-weight:650;font-size:12px;white-space:nowrap;
-}
+.account-option:hover{background:#f7f0fb}
+.account-option .option-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:#f2e7f8;color:var(--purple-dark)}
+.account-option strong{display:block;font-size:12px}
+.account-option small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.account-option .check{margin-left:auto;color:var(--purple);font-weight:bold}
+.profile-avatar{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:white;color:var(--purple)}
+.mobile-toggle{display:none;width:37px;height:37px;border:0;border-radius:8px;background:#ffffff20;color:white}
+
+/* SIDEBAR */
 .layout{display:flex;min-height:calc(100vh - 82px)}
 .sidebar{
-  width:248px;flex-shrink:0;
-  background:linear-gradient(180deg,var(--navy),#10203c);
-  color:#fff;padding:22px 14px;
-  position:sticky;top:82px;height:calc(100vh - 82px);
-  overflow-y:auto;transition:.25s;
+ width:248px;flex-shrink:0;background:linear-gradient(180deg,#142544,#10203c);
+ color:white;padding:20px 12px;position:sticky;top:82px;
+ height:calc(100vh - 82px);overflow-y:auto;
+ transition:width .3s,transform .3s;z-index:90;
 }
-.sidebar.closed{margin-left:-248px}
-.side-label{
-  color:#aab8d0;font-size:10px;
-  text-transform:uppercase;letter-spacing:1.3px;
-  font-weight:800;padding:14px 13px 8px;
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:#ffffff30;border-radius:10px}
+.nav-heading{padding:17px 14px 8px;color:#8998b7;font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+.nav-link{
+ display:flex;align-items:center;gap:13px;min-height:47px;
+ padding:11px 14px;margin:2px 0;border-radius:7px;
+ position:relative;color:#e4e9f4;font-size:13px;transition:.2s;
 }
-.side-link{
-  display:flex;align-items:center;gap:12px;
-  padding:11px 13px;margin:3px 0;
-  color:#dce4f1;border-radius:9px;
-  font-size:13px;font-weight:550;
-  transition:.2s;
+.nav-link:hover{background:#ffffff13}
+.nav-link.active{background:#ffffff17;color:white}
+.nav-link.active:before{content:"";position:absolute;left:-12px;top:0;bottom:0;width:4px;background:var(--purple)}
+.nav-label{flex:1}
+.work-tag{font-size:8px;font-weight:800;white-space:nowrap;color:#f1d9ff;background:#ffffff1c;padding:4px 6px;border-radius:4px}
+.collapse-btn{
+ position:absolute;right:11px;top:9px;border:0;width:26px;height:26px;
+ border-radius:6px;color:white;background:#ffffff16;cursor:pointer;
 }
-.side-link:hover{background:#ffffff12;color:#fff}
-.side-link.active{
-  background:#a241cc;color:#fff;
-  box-shadow:0 5px 15px #0002;
-}
-.side-icon{width:19px;text-align:center;font-size:15px}
-.main{
-  flex:1;min-width:0;
-  padding:30px clamp(18px,3vw,42px) 45px;
-}
-.breadcrumb{
-  color:var(--muted);font-size:12px;margin-bottom:17px;
-}
+.sidebar.collapsed{width:76px}
+.sidebar.collapsed .nav-heading,.sidebar.collapsed .nav-label,.sidebar.collapsed .work-tag{display:none}
+.sidebar.collapsed .nav-link{justify-content:center;padding:13px 5px}
+
+/* CONTEÚDO */
+.main{flex:1;min-width:0;max-width:1800px;margin:auto;padding:34px clamp(20px,3vw,45px) 50px}
+.breadcrumb{color:var(--muted);font-size:12px;margin-bottom:17px}
 .breadcrumb span{margin:0 7px;color:#b6bdcc}
-.page-heading{
-  display:flex;justify-content:space-between;
-  align-items:flex-start;gap:18px;margin-bottom:25px;
-}
-.eyebrow{
-  color:var(--purple);font-weight:800;
-  font-size:10px;letter-spacing:1.5px;
-  margin-bottom:8px;
-}
-h1{font-size:29px;letter-spacing:-.7px;margin:0 0 8px}
-.subtitle{
-  color:var(--muted);font-size:14px;
-  line-height:1.6;max-width:720px;margin:0;
-}
-.page-tag{
-  background:var(--purple-light);color:var(--purple-dark);
-  border-radius:30px;padding:9px 13px;
-  font-size:10px;font-weight:800;letter-spacing:.7px;
-  white-space:nowrap;
-}
-.stats{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:15px;margin-bottom:23px;
-}
-.stat-card{
-  background:#fff;border:1px solid var(--line);
-  border-radius:15px;padding:18px;
-  box-shadow:0 3px 12px #15234408;
-}
+.page-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:25px}
+.eyebrow{color:var(--purple);font-weight:800;font-size:10px;letter-spacing:1.5px;margin-bottom:8px}
+.page-heading h1{font-size:29px;letter-spacing:-.7px;margin-bottom:8px;color:#10173e}
+.subtitle{color:var(--muted);font-size:14px;line-height:1.6;max-width:720px}
+.page-tag{background:var(--purple-light);color:var(--purple-dark);border-radius:30px;padding:9px 13px;font-size:10px;font-weight:800;letter-spacing:.7px;white-space:nowrap}
+
+/* INDICADORES */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:27px 0 23px}
+.stat-card{background:#fff;border:1px solid var(--line);border-radius:12px;min-height:115px;padding:18px;box-shadow:0 3px 12px #15234408}
 .stat-top{display:flex;justify-content:space-between;align-items:center}
-.stat-icon{
-  width:36px;height:36px;border-radius:11px;
-  display:grid;place-items:center;
-  background:var(--purple-light);color:var(--purple);
-  font-size:17px;
-}
-.stat-number{font-size:25px;font-weight:850;margin-top:12px}
-.stat-label{font-size:11px;color:var(--muted);margin-top:3px}
+.stat-icon{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:var(--purple-light);color:var(--purple);font-size:19px}
+.stat-number{font-size:30px;font-weight:800;letter-spacing:-1px;margin-top:10px}
+.stat-label{font-size:11px;color:var(--muted);font-weight:650;margin-top:4px}
+
+/* DESTAQUE */
 .featured{
-  background:linear-gradient(110deg,#17294b,#263e69);
-  color:#fff;border-radius:18px;padding:25px 28px;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:20px;margin-bottom:25px;overflow:hidden;
+ background:linear-gradient(110deg,#17294b,#263e69);color:#fff;
+ border-radius:13px;padding:25px 28px;display:flex;
+ align-items:center;justify-content:space-between;gap:20px;margin-bottom:25px;
 }
-.featured h2{font-size:20px;margin:0 0 7px}
-.featured p{font-size:12px;color:#d0d9e8;margin:0;line-height:1.5}
-.primary-button{
-  background:var(--purple);color:#fff;
-  border:0;border-radius:10px;padding:12px 17px;
-  font-weight:750;font-size:12px;white-space:nowrap;
-}
+.featured h2{font-size:20px;margin-bottom:7px}
+.featured p{font-size:12px;color:#d0d9e8;line-height:1.5}
+.primary-button{background:var(--purple);color:#fff;border:0;border-radius:9px;padding:12px 17px;font-weight:750;font-size:12px;white-space:nowrap;display:inline-block;cursor:pointer}
 .primary-button:hover{background:#8c30b8}
-.section-title{
-  font-size:17px;font-weight:800;margin:27px 0 14px;
+.section-title{font-size:19px;font-weight:800;margin:30px 0 15px;letter-spacing:-.4px}
+
+/* SELETOR PRINCIPAL */
+.category-switch{
+ display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:20px 0 22px;
 }
-.collections{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:13px;margin-bottom:25px;
+.category-option{
+ display:flex;align-items:center;gap:16px;text-align:left;
+ padding:21px;border:2px solid var(--line);background:white;
+ border-radius:13px;cursor:pointer;transition:.2s;color:var(--ink);
 }
-.collection{
-  background:#fff;border:1px solid var(--line);
-  border-radius:14px;padding:17px;
-  text-align:left;transition:.2s;color:var(--ink);
+.category-option:hover{border-color:#d7b0e7;transform:translateY(-2px)}
+.category-option.active{border-color:var(--purple);background:#fbf6fd;box-shadow:0 5px 20px #a241cc13}
+.category-option .category-icon{
+ width:51px;height:51px;flex-shrink:0;display:grid;place-items:center;
+ border-radius:12px;background:var(--purple-light);font-size:23px;
 }
-.collection:hover,.collection.selected{
-  border-color:var(--purple);
-  box-shadow:0 5px 18px #a241cc18;
-  transform:translateY(-2px);
-}
-.collection-icon{
-  width:37px;height:37px;border-radius:11px;
-  background:var(--purple-light);color:var(--purple);
-  display:grid;place-items:center;font-size:17px;
-  margin-bottom:11px;
-}
-.collection strong{display:block;font-size:13px}
-.collection small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
-.panel{
-  background:#fff;border:1px solid var(--line);
-  border-radius:16px;padding:21px;
-  box-shadow:0 3px 14px #15234405;
-  margin-bottom:22px;
-}
-.panel-heading{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:12px;margin-bottom:17px;
-}
-.panel-heading h2{font-size:16px;margin:0}
-.filter-grid{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:13px;
-}
-.field label{
-  display:block;font-size:11px;font-weight:750;
-  color:#596680;margin-bottom:7px;
-}
-.field input,.field select{
-  width:100%;height:41px;border:1px solid var(--line);
-  background:#fff;border-radius:9px;padding:0 11px;
-  outline:none;color:var(--ink);font-size:12px;
-}
-.field input:focus,.field select:focus{
-  border-color:var(--purple);
-  box-shadow:0 0 0 3px #a241cc15;
-}
-.filter-actions{
-  display:flex;gap:9px;justify-content:flex-end;
-  margin-top:16px;
-}
-.secondary-button{
-  border:1px solid var(--line);background:#fff;
-  color:var(--ink);border-radius:9px;
-  padding:10px 14px;font-size:12px;font-weight:700;
-}
+.category-option strong{display:block;font-size:15px;margin-bottom:5px}
+.category-option small{display:block;font-size:11px;color:var(--muted);line-height:1.5}
+.category-option .arrow{margin-left:auto;color:var(--purple);font-size:20px}
+.category-option[data-category="Universidade"] .category-icon{background:#eaf0fb}
+.category-option[data-category="Universidade"].active{border-color:#315d9b;background:#f6f9ff}
+.category-option[data-category="Universidade"] .arrow{color:#315d9b}
+
+/* FILTROS */
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:21px;box-shadow:0 3px 14px #15234405;margin-bottom:22px}
+.panel-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
+.panel-heading h2{font-size:16px}
+.proof-year{font-size:10px;color:var(--muted);font-weight:750;letter-spacing:.5px}
+.filter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.field label{display:block;font-size:11px;font-weight:750;color:#596680;margin-bottom:7px}
+.field input,.field select{width:100%;height:41px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:0 11px;outline:none;color:var(--ink);font-size:12px}
+.field input:focus,.field select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #a241cc15}
+.filter-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:16px}
+.secondary-button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:10px 14px;font-size:12px;font-weight:700;cursor:pointer}
 .secondary-button:hover{background:#f7f3fa}
-.quick-filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
-.chip{
-  border:1px solid var(--line);background:#fff;
-  border-radius:30px;padding:8px 13px;
-  color:#68748d;font-size:11px;font-weight:700;
-}
-.chip.active,.chip:hover{
-  background:var(--purple-light);border-color:#e4c6f0;
-  color:var(--purple-dark);
-}
-.results-head{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:12px;margin:20px 0 13px;
-}
-.results-head h2{font-size:17px;margin:0}
+
+/* RESULTADOS */
+.results-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0 13px}
+.results-head h2{font-size:19px}
 .results-head span{font-size:11px;color:var(--muted)}
-.proof-list{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:14px;
+#activeFilterLabel{margin-bottom:16px}
+.group-section{margin-bottom:28px}
+.group-heading{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:13px 16px;background:#edf0f7;border-radius:9px;margin-bottom:12px;
 }
-.proof-card{
-  background:#fff;border:1px solid var(--line);
-  border-radius:14px;padding:18px;
-  display:flex;flex-direction:column;gap:12px;
-  min-width:0;transition:.2s;
+.group-heading h3{font-size:14px;color:#253858}
+.group-heading span{font-size:10px;color:var(--muted);font-weight:700}
+.subgroup-heading{
+ font-size:12px;font-weight:800;color:var(--purple-dark);
+ padding:9px 12px;border-left:3px solid var(--purple);
+ background:#f7f0fb;margin:14px 0 10px;border-radius:0 7px 7px 0;
 }
+.proof-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.proof-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0;transition:.2s}
 .proof-card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
 .proof-top{display:flex;justify-content:space-between;gap:10px}
-.proof-type{
-  display:inline-flex;padding:6px 9px;
-  border-radius:30px;background:var(--purple-light);
-  color:var(--purple-dark);font-size:9px;font-weight:800;
-}
-.proof-year{font-size:11px;color:var(--muted);font-weight:700}
-.proof-card h3{font-size:15px;margin:0;line-height:1.4}
+.proof-type{display:inline-flex;padding:6px 9px;border-radius:30px;background:var(--purple-light);color:var(--purple-dark);font-size:9px;font-weight:800}
+.proof-card h3{font-size:15px;margin-bottom:5px;line-height:1.4}
 .proof-institution{font-size:11px;color:var(--purple-dark);font-weight:750}
-.proof-description{
-  color:var(--muted);font-size:11px;line-height:1.55;
-}
+.proof-description{color:var(--muted);font-size:11px;line-height:1.55}
 .proof-tags{display:flex;gap:6px;flex-wrap:wrap}
-.proof-tags span{
-  background:#f3f4f8;color:#66718a;
-  padding:5px 8px;border-radius:6px;font-size:9px;
-}
+.proof-tags span{background:#f3f4f8;color:#66718a;padding:5px 8px;border-radius:6px;font-size:9px}
 .proof-status{font-size:10px;color:#a36a17;font-weight:750}
 .proof-status.available{color:var(--green)}
 .proof-actions{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
-.proof-actions button,.proof-actions a{
-  border:0;border-radius:8px;padding:9px 11px;
-  font-size:10px;font-weight:750;text-align:center;
-}
+.proof-actions button,.proof-actions a{border:0;border-radius:8px;padding:9px 11px;font-size:10px;font-weight:750;text-align:center;cursor:pointer}
 .action-primary{background:var(--purple);color:#fff}
+.action-primary:hover{background:var(--purple-dark)}
 .action-light{background:#f1e7f7;color:var(--purple-dark)}
 .action-outline{background:#fff;border:1px solid var(--line)!important;color:#53617b}
-.empty-state{
-  grid-column:1/-1;background:#fff;
-  border:1px dashed #d7d9e4;border-radius:14px;
-  text-align:center;padding:35px;color:var(--muted);
-  font-size:13px;
-}
-.footer{
-  background:linear-gradient(110deg,#142544,#1c3155);
-  color:#fff;border-radius:18px;
-  padding:28px;margin-top:35px;
-}
-.footer-grid{
-  display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;
-  gap:25px;
-}
-.footer-brand{font-weight:850;font-size:16px;margin-bottom:9px}
-.footer p{font-size:11px;line-height:1.7;color:#c2cde0;margin:0}
-.footer h4{font-size:11px;margin:0 0 12px;color:#fff}
-.footer a{
-  display:block;color:#c2cde0;font-size:11px;
-  margin:8px 0;
-}
-.footer a:hover{color:#fff}
-.footer-bottom{
-  border-top:1px solid #ffffff20;
-  margin-top:23px;padding-top:16px;
-  color:#aab8d0;font-size:10px;
-  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
-}
-.modal{
-  display:none;position:fixed;inset:0;
-  background:#10182bb8;z-index:100;
-  align-items:center;justify-content:center;padding:18px;
-}
+.empty-state{background:#fff;border:1px dashed #d7d9e4;border-radius:12px;text-align:center;padding:35px;color:var(--muted);font-size:13px}
+
+/* FOOTER */
+.footer{margin-top:43px;background:#142544;color:#e8eaf3;border-radius:13px;overflow:hidden}
+.footer-main{padding:32px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:28px}
+.footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.footer-logo{width:49px;height:49px;object-fit:contain;border-radius:50%;background:white}
+.footer-brand strong{font-size:14px;line-height:1.2}
+.footer-description{max-width:280px;color:#b4bfd3;font-size:11px;line-height:1.8}
+.footer-column h3{color:white;font-size:12px;margin-bottom:15px}
+.footer-column a{display:block;color:#b9c4d9;font-size:11px;margin:11px 0}
+.footer-column a:hover{color:#fff;padding-left:3px}
+.footer-contact{display:flex;flex-direction:column;gap:11px;color:#b9c4d9;font-size:11px}
+.footer-contact a{margin:0}
+.footer-contact a:hover{color:white}
+.footer-social{display:flex;gap:8px;margin-top:17px}
+.footer-social a{width:32px;height:32px;display:grid;place-items:center;border:1px solid #ffffff28;border-radius:8px;color:white;font-size:12px}
+.footer-social a:hover{background:var(--purple);border-color:var(--purple)}
+.footer-bottom{border-top:1px solid #ffffff1c;padding:16px 30px;display:flex;justify-content:space-between;align-items:center;gap:15px;color:#aab6cc;font-size:10px}
+.footer-bottom strong{color:white}
+
+/* MODAIS */
+.modal{display:none;position:fixed;inset:0;background:#10182bb8;z-index:200;align-items:center;justify-content:center;padding:18px}
 .modal.show{display:flex}
-.modal-box{
-  background:#fff;border-radius:17px;
-  width:min(570px,100%);max-height:85vh;
-  overflow:auto;padding:24px;
-  box-shadow:0 20px 70px #0003;
-}
-.modal-head{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:12px;margin-bottom:18px;
-}
-.modal-head h2{font-size:18px;margin:0}
-.close-modal{
-  width:32px;height:32px;border:0;
-  border-radius:9px;background:#f1f2f6;font-size:18px;
-}
+.modal-box{background:#fff;border-radius:13px;width:min(570px,100%);max-height:85vh;overflow:auto;padding:24px;box-shadow:0 20px 70px #0003}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.modal-head h2{font-size:18px}
+.close-modal{width:32px;height:32px;border:0;border-radius:9px;background:#f1f2f6;font-size:18px;cursor:pointer}
 .modal-content{font-size:13px;color:#596680;line-height:1.7}
-.year-item{
-  display:flex;justify-content:space-between;
-  padding:12px;border-bottom:1px solid var(--line);
-  font-size:12px;
-}
+.modal-content p{margin-bottom:9px}
+.modal-content .proof-actions{margin-top:17px}
+
+/* MOBILE */
 .mobile-overlay{display:none}
-@media(max-width:1150px){
-  .hotbar{gap:10px}
-  .hotbar a:nth-child(3),.hotbar a:nth-child(4){display:none}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .collections{grid-template-columns:repeat(2,1fr)}
+@media(max-width:1100px){
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .footer-main{grid-template-columns:1fr 1fr}
+ .top-links{display:none}
 }
-@media(max-width:850px){
-  .topbar{padding:11px 15px;gap:12px}
-  .brand{min-width:0}
-  .brand-name{font-size:14px}
-  .brand-sub,.hotbar{display:none}
-  .global-search{max-width:none}
-  .profile-button{display:none}
-  .sidebar{
-    position:fixed;z-index:70;top:0;left:0;
-    height:100vh;transform:translateX(-100%);
-    margin:0!important;
-  }
-  .sidebar.open{transform:translateX(0)}
-  .mobile-overlay.show{
-    display:block;position:fixed;inset:0;
-    background:#10182b80;z-index:60;
-  }
-  .main{padding:24px 17px 35px}
-  .filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .footer-grid{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){
+ .topbar{min-height:68px;padding:0 12px;gap:10px}
+ .mobile-toggle{display:grid;place-items:center}
+ .brand{min-width:auto;gap:7px}
+ .brand img{width:39px;height:39px}
+ .brand-name{font-size:12px}
+ .search-box{height:39px;padding:0 10px;gap:7px}
+ .search-box input{font-size:11px}
+ .header-actions{display:none}
+ .layout{min-height:calc(100vh - 68px)}
+ .sidebar{position:fixed;top:68px;left:0;bottom:0;width:min(83vw,310px);height:auto;transform:translateX(-105%);transition:transform .3s;box-shadow:10px 0 30px #101a3d30}
+ .sidebar.open{transform:translateX(0)}
+ .sidebar.collapsed{width:min(83vw,310px)}
+ .sidebar.collapsed .nav-heading,.sidebar.collapsed .nav-label,.sidebar.collapsed .work-tag{display:block}
+ .sidebar.collapsed .nav-link{justify-content:flex-start;padding:11px 14px}
+ .collapse-btn{display:none}
+ .mobile-overlay.show{display:block;position:fixed;inset:68px 0 0;background:#101a3d75;z-index:80}
+ .main{padding:22px 14px 32px}
+ .page-heading{display:block}
+ .page-heading h1{font-size:30px}
+ .subtitle{font-size:13px}
+ .page-tag{display:inline-block;margin-top:13px}
+ .featured{display:block;padding:21px}
+ .featured .primary-button{margin-top:15px}
+ .category-switch{gap:9px}
+ .category-option{padding:13px;gap:10px}
+ .category-option .category-icon{width:38px;height:38px;font-size:18px}
+ .category-option strong{font-size:12px}
+ .category-option small{font-size:9px}
+ .category-option .arrow{display:none}
+ .stats{gap:10px}
+ .stat-card{padding:12px;min-height:98px}
+ .stat-number{font-size:25px}
+ .stat-label{font-size:9px}
+ .filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .proof-list{grid-template-columns:1fr}
+ .panel{padding:15px}
+ .footer-main{padding:24px 19px;gap:23px}
+ .footer-bottom{padding:15px 19px;flex-direction:column;align-items:flex-start}
 }
-@media(max-width:560px){
-  .topbar{min-height:70px}
-  .brand-logo{width:39px;height:39px}
-  .brand-name{font-size:12px}
-  .global-search input{height:38px;font-size:11px}
-  .page-heading{display:block}
-  .page-tag{display:inline-block;margin-top:13px}
-  h1{font-size:25px}
-  .stats{gap:9px}
-  .stat-card{padding:13px}
-  .stat-number{font-size:21px}
-  .featured{display:block;padding:21px}
-  .featured .primary-button{margin-top:15px}
-  .collections{gap:9px}
-  .collection{padding:13px}
-  .filter-grid{grid-template-columns:1fr}
-  .proof-list{grid-template-columns:1fr}
-  .footer-grid{grid-template-columns:1fr 1fr;gap:20px}
-  .panel{padding:15px}
-  .filter-actions{justify-content:stretch}
-  .filter-actions button{flex:1}
+@media(max-width:480px){
+ .brand-name{display:none}
+ .main{padding:20px 12px 30px}
+ .page-heading h1{font-size:26px}
+ .stats{gap:8px}
+ .stat-card{padding:11px}
+ .stat-number{font-size:22px}
+ .stat-icon{width:34px;height:34px}
+ .category-option{padding:10px 8px;gap:7px}
+ .category-option .category-icon{width:32px;height:32px}
+ .filter-grid{grid-template-columns:1fr}
+ .filter-actions button{flex:1}
+ .results-head h2{font-size:16px}
+ .proof-card{padding:15px}
+ .footer-main{grid-template-columns:1fr 1fr;padding:22px 16px;gap:22px 15px}
+ .footer-bottom{padding:15px 16px}
 }
 </style>
 </head>
@@ -422,580 +324,985 @@ h1{font-size:29px;letter-spacing:-.7px;margin:0 0 8px}
 <body>
 
 <header class="topbar">
-  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+<button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+</button>
 
-  <a class="brand" href="index.html">
-    <img class="brand-logo" src="logo.jpg" alt="Instituto Fibonacci">
-    <div>
-      <div class="brand-name">Instituto Fibonacci</div>
-      <div class="brand-sub">Portal do Aluno</div>
-    </div>
-  </a>
+<a href="index.html" class="brand">
+<img class="brand-logo" alt="Instituto Fibonacci">
+<div class="brand-name">Instituto<br>Fibonacci</div>
+</a>
 
-  <div class="global-search">
-    <input id="globalSearch" type="search" placeholder="Pesquisar no portal...">
-    <div class="global-results" id="globalResults"></div>
-  </div>
+<div class="search-area">
+<div class="search-box">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+<input id="globalSearch" type="search" placeholder="Buscar no portal..." autocomplete="off">
+</div>
+<div class="search-results" id="globalResults"></div>
+</div>
 
-  <nav class="hotbar">
-    <a href="biblioteca-digital.html">Biblioteca Digital</a>
-    <a href="guia-olimpico.html">Guia Olímpico</a>
-    <a href="trilha-universitaria.html">Trilha Universitária</a>
-    <a href="calendario.html">Calendário</a>
-  </nav>
+<nav class="top-links">
+<a href="biblioteca-digital.html">Biblioteca Digital</a>
+<a href="guia-olimpico.html">Guia Olímpico</a>
+<a href="trilha-universitaria.html">Trilha Universitária</a>
+<a href="calendario.html">Calendário</a>
+</nav>
 
-  <button class="profile-button" onclick="location.href='perfil.html'">Estudante　⌄</button>
+<div class="header-actions">
+<button class="header-icon" aria-label="Notificações">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+</button>
+
+<div class="account-menu">
+<button class="profile-selector" id="profileSelector" aria-expanded="false">
+<span id="currentProfile">Estudante</span><span class="chevron">⌄</span>
+</button>
+<div class="account-dropdown" id="accountDropdown">
+<div class="account-heading"><strong>Alternar ambiente</strong><small>Selecione o perfil que deseja acessar.</small></div>
+<div class="account-option">
+<div class="option-icon">♙</div><div><strong>Estudante</strong><small>Portal do estudante</small></div><span class="check">✓</span>
+</div>
+<a href="portal-educador.html" class="account-option">
+<div class="option-icon">♧</div><div><strong>Educador</strong><small>Acessar ambiente do educador</small></div>
+</a>
+</div>
+</div>
+
+<a href="perfil.html" class="profile-avatar" aria-label="Meu perfil">
+<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="5"/><path d="M3 22a9 9 0 0 1 18 0z"/></svg>
+</a>
+</div>
 </header>
+
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+<button class="collapse-btn" id="collapseBtn">‹</button>
+
+<div class="nav-heading">Portal</div>
+<a href="index.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg>
+<span class="nav-label">Dashboard</span>
+</a>
+
+<div class="nav-heading">Minha jornada</div>
+<a href="minhas-olimpiadas.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 4h8v4a4 4 0 0 1-8 0z"/><path d="M8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 0v5m-4 4h8m-6-4h4"/></svg>
+<span class="nav-label">Minhas Olimpíadas</span>
+</a>
+<a href="meus-cursos.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H12v17H5.5A2.5 2.5 0 0 0 3 22z"/><path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H12v17h6.5a2.5 2.5 0 0 1 2.5 2z"/></svg>
+<span class="nav-label">Meus Cursos</span>
+</a>
+<a href="certificados.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5"/><circle cx="16" cy="16" r="2"/></svg>
+<span class="nav-label">Certificados</span>
+</a>
+<a href="resultados.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V12h4v8zM10 20V5h4v15zM16 20V9h4v11z"/></svg>
+<span class="nav-label">Resultados</span>
+</a>
+<a href="minhas-provas.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5M8 12h8M8 16h8"/></svg>
+<span class="nav-label">Minhas Provas</span>
+</a>
+
+<div class="nav-heading">Acervo acadêmico</div>
+<a href="biblioteca-digital.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 0 4 23z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5a2.5 2.5 0 0 1 2.5 2z"/></svg>
+<span class="nav-label">Biblioteca Digital</span>
+</a>
+<a href="guia-olimpico.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m8 15 2-5 6-2-2 6-6 1z"/></svg>
+<span class="nav-label">Guia Olímpico</span>
+</a>
+<a href="simulados.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h2m3 0h3M8 16h8"/></svg>
+<span class="nav-label">Simulados</span><span class="work-tag">EM OBRAS</span>
+</a>
+<a href="banco-de-provas.html" class="nav-link active">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 3h16v18H4zM8 8h8M8 12h8M8 16h5"/></svg>
+<span class="nav-label">Banco de Provas</span>
+</a>
+<a href="banco-de-questoes.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16M4 10h16M4 15h10M4 20h10"/></svg>
+<span class="nav-label">Banco de Questões</span>
+</a>
+<a href="trilha-universitaria.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m2 9 10-6 10 6-10 6zM5 11v6l7 4 7-4v-6"/></svg>
+<span class="nav-label">Trilha Universitária</span><span class="work-tag">EM OBRAS</span>
+</a>
+<a href="calendario.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2"/></svg>
+<span class="nav-label">Calendário</span><span class="work-tag">EM OBRAS</span>
+</a>
+<a href="videoaulas.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 8 6 4-6 4z"/></svg>
+<span class="nav-label">Videoaulas</span><span class="work-tag">EM OBRAS</span>
+</a>
+
+<div class="nav-heading">Conta</div>
+<a href="perfil.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+<span class="nav-label">Meu Perfil</span>
+</a>
+<a href="configuracoes.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19 13l2 1-2 4-2-1-2 2v2h-5v-2l-2-2-2 1-2-4 2-1v-2l-2-1 2-4 2 1 2-2V5h5v2l2 2 2-1 2 4-2 1z"/></svg>
+<span class="nav-label">Configurações</span>
+</a>
+<a href="suporte.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01"/></svg>
+<span class="nav-label">Suporte</span>
+</a>
+</aside>
 
 <div class="mobile-overlay" id="mobileOverlay"></div>
 
-<div class="layout">
-  <aside class="sidebar" id="sidebar">
-    <div class="side-label">Principal</div>
-    <a class="side-link" href="index.html"><span class="side-icon">⌂</span>Dashboard</a>
-    <a class="side-link" href="minhas-olimpiadas.html"><span class="side-icon">🏅</span>Minhas Olimpíadas</a>
-    <a class="side-link" href="meus-cursos.html"><span class="side-icon">▤</span>Meus Cursos</a>
-    <a class="side-link" href="certificados.html"><span class="side-icon">▧</span>Certificados</a>
-    <a class="side-link" href="resultados.html"><span class="side-icon">◈</span>Resultados</a>
-    <a class="side-link" href="minhas-provas.html"><span class="side-icon">▣</span>Minhas Provas</a>
+<main class="main">
 
-    <div class="side-label">Acervo acadêmico</div>
-    <a class="side-link" href="biblioteca-digital.html"><span class="side-icon">▤</span>Biblioteca Digital</a>
-    <a class="side-link" href="guia-olimpico.html"><span class="side-icon">🏆</span>Guia Olímpico</a>
-    <a class="side-link" href="simulados.html"><span class="side-icon">▦</span>Simulados</a>
-    <a class="side-link active" href="banco-de-provas.html"><span class="side-icon">▧</span>Banco de Provas</a>
-    <a class="side-link" href="banco-de-questoes.html"><span class="side-icon">☷</span>Banco de Questões</a>
-    <a class="side-link" href="trilha-universitaria.html"><span class="side-icon">🎓</span>Trilha Universitária</a>
-    <a class="side-link" href="calendario.html"><span class="side-icon">▦</span>Calendário</a>
-    <a class="side-link" href="videoaulas.html"><span class="side-icon">▷</span>Videoaulas</a>
+<div class="breadcrumb">Portal <span>›</span> Acervo acadêmico <span>›</span> Banco de Provas</div>
 
-    <div class="side-label">Conta</div>
-    <a class="side-link" href="perfil.html"><span class="side-icon">◉</span>Meu Perfil</a>
-    <a class="side-link" href="configuracoes.html"><span class="side-icon">⚙</span>Configurações</a>
-    <a class="side-link" href="suporte.html"><span class="side-icon">ⓘ</span>Suporte</a>
-  </aside>
+<section class="page-heading">
+<div>
+<div class="eyebrow">ACERVO ACADÊMICO</div>
+<h1>Banco de provas</h1>
+<p class="subtitle">Consulte e baixe provas anteriores, cadernos completos e gabaritos de olimpíadas científicas e vestibulares. Todo o acervo organizado por instituição e edição.</p>
+</div>
+<div class="page-tag">ACERVO DE PROVAS</div>
+</section>
 
-  <main class="main">
-    <div class="breadcrumb">Portal <span>›</span> Acervo acadêmico <span>›</span> Banco de Provas</div>
+<section class="stats">
+<div class="stat-card">
+<div class="stat-top"><span class="stat-label">Materiais cadastrados</span><span class="stat-icon">▤</span></div>
+<div class="stat-number" id="totalMaterials">0</div>
+<div class="stat-label">Itens no acervo</div>
+</div>
+<div class="stat-card">
+<div class="stat-top"><span class="stat-label">Arquivos PDF</span><span class="stat-icon">▧</span></div>
+<div class="stat-number" id="totalPDF">0</div>
+<div class="stat-label">Downloads disponíveis</div>
+</div>
+<div class="stat-card">
+<div class="stat-top"><span class="stat-label">Instituições</span><span class="stat-icon">⌂</span></div>
+<div class="stat-number" id="totalInstitutions">0</div>
+<div class="stat-label">Organizadoras e universidades</div>
+</div>
+<div class="stat-card">
+<div class="stat-top"><span class="stat-label">Edições</span><span class="stat-icon">▦</span></div>
+<div class="stat-number" id="totalYears">0</div>
+<div class="stat-label">Anos representados</div>
+</div>
+</section>
 
-    <section class="page-heading">
-      <div>
-        <div class="eyebrow">ACERVO ACADÊMICO</div>
-        <h1>Banco de provas</h1>
-        <p class="subtitle">Encontre provas anteriores, cadernos completos, simulados e materiais de preparação de olimpíadas e universidades.</p>
-      </div>
-      <div class="page-tag">ACERVO DE PROVAS</div>
-    </section>
+<section class="featured">
+<div>
+<h2>Seu próximo desafio começa aqui.</h2>
+<p>Explore provas anteriores, conheça o formato das avaliações e desenvolva sua preparação.</p>
+</div>
+<a class="primary-button" href="biblioteca-digital.html">Biblioteca Digital →</a>
+</section>
 
-    <section class="stats">
-      <div class="stat-card">
-        <div class="stat-top"><span class="stat-label">Materiais cadastrados</span><span class="stat-icon">▤</span></div>
-        <div class="stat-number" id="totalMaterials">0</div>
-        <div class="stat-label">Itens no acervo</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-top"><span class="stat-label">Provas e documentos</span><span class="stat-icon">▧</span></div>
-        <div class="stat-number" id="totalPDF">0</div>
-        <div class="stat-label">PDFs cadastrados</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-top"><span class="stat-label">Simulados</span><span class="stat-icon">✎</span></div>
-        <div class="stat-number" id="totalSimulados">0</div>
-        <div class="stat-label">Materiais de treino</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-top"><span class="stat-label">Instituições</span><span class="stat-icon">⌂</span></div>
-        <div class="stat-number" id="totalInstitutions">0</div>
-        <div class="stat-label">Organizadoras e universidades</div>
-      </div>
-    </section>
+<h2 class="section-title">Escolha o tipo de prova</h2>
 
-    <section class="featured">
-      <div>
-        <h2>Treine com provas e simulados</h2>
-        <p>Prepare-se com materiais de olimpíadas científicas e processos seletivos universitários.</p>
-      </div>
-      <a class="primary-button" href="simulados.html">Acessar simulados →</a>
-    </section>
+<section class="category-switch">
+<button class="category-option active" data-category="Olimpíada">
+<span class="category-icon">🏆</span>
+<span>
+<strong>Olimpíadas científicas</strong>
+<small>Provas organizadas por instituição, ano e nível de participação.</small>
+</span>
+<span class="arrow">→</span>
+</button>
 
-    <h2 class="section-title">Explore o acervo</h2>
-    <section class="collections">
-      <button class="collection" data-collection="Olimpíada">
-        <span class="collection-icon">🏆</span>
-        <strong>Olimpíadas</strong>
-        <small>Provas de competições científicas</small>
-      </button>
-      <button class="collection" data-collection="Universidade">
-        <span class="collection-icon">🎓</span>
-        <strong>Vestibulares</strong>
-        <small>Provas de universidades e instituições</small>
-      </button>
-      <button class="collection" data-quick="PDF">
-        <span class="collection-icon">▤</span>
-        <strong>Provas em PDF</strong>
-        <small>Cadernos e documentos</small>
-      </button>
-      <button class="collection" data-quick="Simulado">
-        <span class="collection-icon">✎</span>
-        <strong>Simulados</strong>
-        <small>Materiais para praticar</small>
-      </button>
-    </section>
+<button class="category-option" data-category="Universidade">
+<span class="category-icon">🎓</span>
+<span>
+<strong>Vestibulares</strong>
+<small>Provas de universidades, processos seletivos e exames nacionais.</small>
+</span>
+<span class="arrow">→</span>
+</button>
+</section>
 
-    <section class="panel">
-      <div class="panel-heading">
-        <h2>Filtros de pesquisa</h2>
-        <span class="proof-year">PESQUISA AVANÇADA</span>
-      </div>
+<section class="panel">
+<div class="panel-heading">
+<h2>Refinar pesquisa</h2>
+<span class="proof-year">FILTROS DO ACERVO</span>
+</div>
 
-      <div class="filter-grid">
-        <div class="field">
-          <label for="searchInput">Buscar material</label>
-          <input id="searchInput" type="search" placeholder="Nome, instituição ou assunto...">
-        </div>
-        <div class="field">
-          <label for="categoryFilter">Categoria</label>
-          <select id="categoryFilter">
-            <option value="">Todas as categorias</option>
-            <option>Olimpíada</option>
-            <option>Universidade</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="institutionFilter">Instituição</label>
-          <select id="institutionFilter"><option value="">Todas as instituições</option></select>
-        </div>
-        <div class="field">
-          <label for="typeFilter">Tipo de material</label>
-          <select id="typeFilter">
-            <option value="">Todos os tipos</option>
-            <option>PDF</option>
-            <option>Simulado</option>
-            <option>Gabarito</option>
-            <option>Resolução</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="areaFilter">Área do conhecimento</label>
-          <select id="areaFilter">
-            <option value="">Todas as áreas</option>
-            <option>Matemática</option>
-            <option>Física</option>
-            <option>Química</option>
-            <option>Astronomia</option>
-            <option>Tecnologia</option>
-            <option>Humanas</option>
-            <option>Geral</option>
-            <option>Exatas</option>
-            <option>Linguagens</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="yearFilter">Ano</label>
-          <select id="yearFilter"><option value="">Todos os anos</option></select>
-        </div>
-        <div class="field">
-          <label for="levelFilter">Nível</label>
-          <select id="levelFilter">
-            <option value="">Todos os níveis</option>
-            <option>Fundamental</option>
-            <option>Médio</option>
-            <option>Superior</option>
-            <option>Avançado</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="sortFilter">Ordenar por</label>
-          <select id="sortFilter">
-            <option value="recent">Mais recentes</option>
-            <option value="old">Mais antigos</option>
-            <option value="name">Nome A–Z</option>
-          </select>
-        </div>
-      </div>
+<div class="filter-grid">
+<div class="field">
+<label for="searchInput">Buscar prova</label>
+<input id="searchInput" type="search" placeholder="Nome ou instituição...">
+</div>
 
-      <div class="filter-actions">
-        <button class="secondary-button" id="clearFilters">Limpar filtros</button>
-        <button class="primary-button" id="applyFilters">Aplicar filtros</button>
-      </div>
-    </section>
+<div class="field">
+<label for="institutionFilter">Instituição</label>
+<select id="institutionFilter"><option value="">Todas as instituições</option></select>
+</div>
 
-    <div class="quick-filters">
-      <button class="chip active" data-quick="all">Todos</button>
-      <button class="chip" data-quick="PDF">PDFs</button>
-      <button class="chip" data-quick="Simulado">Simulados</button>
-      <button class="chip" data-quick="Gabarito">Gabaritos</button>
-      <button class="chip" data-quick="Resolução">Resoluções</button>
-    </div>
+<div class="field">
+<label for="yearFilter">Ano da edição</label>
+<select id="yearFilter"><option value="">Todos os anos</option></select>
+</div>
 
-    <div class="results-head">
-      <h2>Materiais disponíveis</h2>
-      <span id="resultCount">0 resultados</span>
-    </div>
-    <div class="proof-year" id="activeFilterLabel">EXIBINDO TODO O ACERVO</div>
-    <section class="proof-list" id="proofList"></section>
+<div class="field" id="levelField">
+<label for="levelFilter">Nível da olimpíada</label>
+<select id="levelFilter">
+<option value="">Todos os níveis</option>
+<option>Fundamental</option>
+<option>Médio</option>
+<option>Superior</option>
+<option>Avançado</option>
+<option>Nível 1</option>
+<option>Nível 2</option>
+<option>Nível 3</option>
+<option>Nível 4</option>
+<option>Nível A</option>
+<option>Nível B</option>
+<option>Nível C</option>
+</select>
+</div>
 
-    <footer class="footer">
-      <div class="footer-grid">
-        <div>
-          <div class="footer-brand">Instituto de Matemática Fibonacci</div>
-          <p>Educação matemática como instrumento de transformação social. Conhecimento, oportunidades e desenvolvimento acadêmico.</p>
-        </div>
-        <div>
-          <h4>PORTAL DO ALUNO</h4>
-          <a href="minhas-olimpiadas.html">Minhas Olimpíadas</a>
-          <a href="certificados.html">Certificados</a>
-          <a href="resultados.html">Resultados</a>
-          <a href="minhas-provas.html">Minhas Provas</a>
-        </div>
-        <div>
-          <h4>ACERVO ACADÊMICO</h4>
-          <a href="biblioteca-digital.html">Biblioteca Digital</a>
-          <a href="guia-olimpico.html">Guia Olímpico</a>
-          <a href="simulados.html">Simulados</a>
-          <a href="banco-de-provas.html">Banco de Provas</a>
-          <a href="trilha-universitaria.html">Trilha Universitária</a>
-        </div>
-        <div>
-          <h4>INSTITUCIONAL</h4>
-          <a href="https://instfibonacci.com.br/" target="_blank" rel="noopener">Site oficial</a>
-          <a href="https://www.instagram.com/institutofibonacci_/" target="_blank" rel="noopener">Instagram</a>
-          <a href="https://wa.me/5512996745177" target="_blank" rel="noopener">Contato</a>
-          <a href="suporte.html">Suporte ao aluno</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 Instituto de Matemática Fibonacci. Todos os direitos reservados.</span>
-        <span>Portal do Aluno · Banco de Provas</span>
-      </div>
-    </footer>
-  </main>
+<div class="field">
+<label for="phaseFilter">Fase / etapa</label>
+<select id="phaseFilter">
+<option value="">Todas as fases</option>
+<option>1ª fase</option>
+<option>2ª fase</option>
+<option>3ª fase</option>
+<option>Fase única</option>
+<option>1ª etapa</option>
+<option>2ª etapa</option>
+</select>
+</div>
+
+<div class="field">
+<label for="typeFilter">Documento</label>
+<select id="typeFilter">
+<option value="">Todos os documentos</option>
+<option>Prova</option>
+<option>Gabarito</option>
+<option>Resolução</option>
+</select>
+</div>
+
+<div class="field">
+<label for="sortFilter">Ordenação</label>
+<select id="sortFilter">
+<option value="recent">Mais recentes</option>
+<option value="old">Mais antigos</option>
+<option value="name">Nome A–Z</option>
+</select>
+</div>
+</div>
+
+<div class="filter-actions">
+<button class="secondary-button" id="clearFilters">Limpar filtros</button>
+<button class="primary-button" id="applyFilters">Aplicar filtros</button>
+</div>
+</section>
+
+<div class="results-head">
+<h2 id="resultsTitle">Provas de olimpíadas</h2>
+<span id="resultCount">0 resultados</span>
+</div>
+<div class="proof-year" id="activeFilterLabel">EXIBINDO TODO O ACERVO</div>
+
+<section id="proofList"></section>
+
+<footer class="footer">
+<div class="footer-main">
+<div>
+<div class="footer-brand">
+<img class="footer-logo brand-logo" alt="Logo Instituto Fibonacci">
+<strong>Instituto de Matemática<br>Fibonacci</strong>
+</div>
+<p class="footer-description">Educação matemática como instrumento de transformação social. Conhecimento, oportunidades e desenvolvimento acadêmico para estudantes de todo o Brasil.</p>
+<div class="footer-social">
+<a href="https://www.instagram.com/institutofibonacci_/" target="_blank" rel="noopener">ig</a>
+<a href="https://instfibonacci.com.br/" target="_blank" rel="noopener">↗</a>
+</div>
+</div>
+
+<div class="footer-column">
+<h3>Portal do Aluno</h3>
+<a href="minhas-olimpiadas.html">Minhas Olimpíadas</a>
+<a href="certificados.html">Certificados</a>
+<a href="resultados.html">Resultados</a>
+<a href="minhas-provas.html">Minhas Provas</a>
+</div>
+
+<div class="footer-column">
+<h3>Acervo Acadêmico</h3>
+<a href="biblioteca-digital.html">Biblioteca Digital</a>
+<a href="guia-olimpico.html">Guia Olímpico</a>
+<a href="simulados.html">Simulados</a>
+<a href="banco-de-provas.html">Banco de Provas</a>
+<a href="trilha-universitaria.html">Trilha Universitária</a>
+</div>
+
+<div class="footer-column">
+<h3>Institucional</h3>
+<div class="footer-contact">
+<a href="https://instfibonacci.com.br/" target="_blank" rel="noopener">Site institucional</a>
+<a href="https://www.instagram.com/institutofibonacci_/" target="_blank" rel="noopener">@institutofibonacci_</a>
+<a href="tel:+5512996745177">(12) 99674-5177</a>
+<a href="https://wa.me/5512996745177" target="_blank" rel="noopener">Atendimento pelo WhatsApp</a>
+<a href="suporte.html">Central de suporte</a>
+</div>
+</div>
+</div>
+
+<div class="footer-bottom">
+<span>© <span id="year"></span> <strong>Instituto de Matemática Fibonacci.</strong> Todos os direitos reservados.</span>
+<span>Portal do Aluno · Educação que transforma.</span>
+</div>
+</footer>
+
+</main>
 </div>
 
 <div class="modal" id="detailModal">
-  <div class="modal-box">
-    <div class="modal-head">
-      <h2 id="detailTitle">Detalhes do material</h2>
-      <button class="close-modal" data-close="detailModal">×</button>
-    </div>
-    <div class="modal-content" id="detailContent"></div>
-  </div>
+<div class="modal-box">
+<div class="modal-head">
+<h2 id="detailTitle">Detalhes da prova</h2>
+<button class="close-modal" data-close="detailModal">×</button>
 </div>
-
-<div class="modal" id="yearModal">
-  <div class="modal-box">
-    <div class="modal-head">
-      <h2 id="yearTitle">Edições disponíveis</h2>
-      <button class="close-modal" data-close="yearModal">×</button>
-    </div>
-    <div class="modal-content" id="yearMessage"></div>
-    <div id="yearList"></div>
-  </div>
+<div class="modal-content" id="detailContent"></div>
+</div>
 </div>
 
 <script>
-const materials = [
-  {title:"OBMEP 2025 — 1ª fase",institution:"OBMEP",category:"Olimpíada",type:"PDF",area:"Matemática",year:2025,level:"Fundamental",description:"Prova da primeira fase da Olimpíada Brasileira de Matemática das Escolas Públicas.",pdfUrl:"",officialUrl:"https://www.obmep.org.br/"},
-  {title:"OBMEP 2024 — 2ª fase",institution:"OBMEP",category:"Olimpíada",type:"PDF",area:"Matemática",year:2024,level:"Fundamental",description:"Caderno de questões da segunda fase da OBMEP.",pdfUrl:"",officialUrl:"https://www.obmep.org.br/"},
-  {title:"OBM 2024 — Prova",institution:"OBM",category:"Olimpíada",type:"PDF",area:"Matemática",year:2024,level:"Avançado",description:"Prova da Olimpíada Brasileira de Matemática.",pdfUrl:"",officialUrl:"https://www.obm.org.br/"},
-  {title:"OBF 2024 — Prova",institution:"OBF",category:"Olimpíada",type:"PDF",area:"Física",year:2024,level:"Médio",description:"Prova da Olimpíada Brasileira de Física.",pdfUrl:"",officialUrl:"https://www.sbfisica.org.br/"},
-  {title:"OBQ 2024 — Prova",institution:"OBQ",category:"Olimpíada",type:"PDF",area:"Química",year:2024,level:"Médio",description:"Prova da Olimpíada Brasileira de Química.",pdfUrl:"",officialUrl:"https://www.obquimica.org/"},
-  {title:"OBA 2024 — Prova",institution:"OBA",category:"Olimpíada",type:"PDF",area:"Astronomia",year:2024,level:"Médio",description:"Prova da Olimpíada Brasileira de Astronomia e Astronáutica.",pdfUrl:"",officialUrl:"https://www.oba.org.br/"},
-  {title:"OBI 2024 — Prova",institution:"OBI",category:"Olimpíada",type:"PDF",area:"Tecnologia",year:2024,level:"Médio",description:"Prova da Olimpíada Brasileira de Informática.",pdfUrl:"",officialUrl:"https://olimpiada.ic.unicamp.br/"},
-  {title:"ONHB 2024 — Fases",institution:"ONHB",category:"Olimpíada",type:"PDF",area:"Humanas",year:2024,level:"Médio",description:"Materiais e questões da Olimpíada Nacional em História do Brasil.",pdfUrl:"",officialUrl:"https://www.olimpiadadehistoria.com.br/"},
-  {title:"FUVEST 2025 — 1ª fase",institution:"FUVEST",category:"Universidade",type:"PDF",area:"Geral",year:2025,level:"Superior",description:"Prova da primeira fase do vestibular da Universidade de São Paulo.",pdfUrl:"",officialUrl:"https://www.fuvest.br/"},
-  {title:"FUVEST 2024 — 2ª fase",institution:"FUVEST",category:"Universidade",type:"PDF",area:"Geral",year:2024,level:"Superior",description:"Prova da segunda fase do vestibular da Universidade de São Paulo.",pdfUrl:"",officialUrl:"https://www.fuvest.br/"},
-  {title:"UNICAMP 2025 — 1ª fase",institution:"UNICAMP",category:"Universidade",type:"PDF",area:"Geral",year:2025,level:"Superior",description:"Prova da primeira fase do vestibular da UNICAMP.",pdfUrl:"",officialUrl:"https://www.comvest.unicamp.br/"},
-  {title:"UNESP 2025 — 1ª fase",institution:"UNESP",category:"Universidade",type:"PDF",area:"Geral",year:2025,level:"Superior",description:"Prova da primeira fase do vestibular da UNESP.",pdfUrl:"",officialUrl:"https://vestibular.unesp.br/"},
-  {title:"ENEM 2024 — Prova",institution:"INEP / ENEM",category:"Universidade",type:"PDF",area:"Geral",year:2024,level:"Superior",description:"Caderno de questões do Exame Nacional do Ensino Médio.",pdfUrl:"",officialUrl:"https://www.gov.br/inep/"},
-  {title:"ITA 2024 — Prova",institution:"ITA",category:"Universidade",type:"PDF",area:"Exatas",year:2024,level:"Avançado",description:"Prova do vestibular do Instituto Tecnológico de Aeronáutica.",pdfUrl:"",officialUrl:"https://vestibular.ita.br/"},
-  {title:"IME 2024 — Prova",institution:"IME",category:"Universidade",type:"PDF",area:"Exatas",year:2024,level:"Avançado",description:"Prova do vestibular do Instituto Militar de Engenharia.",pdfUrl:"",officialUrl:"https://www.ime.eb.br/"},
+/* LOGOTIPO */
+document.querySelectorAll(".brand-logo").forEach(img=>{
+ img.src=LOGO_SRC;
+});
 
-  {title:"Matemática Olímpica — 2026",institution:"Instituto Fibonacci",category:"Olimpíada",type:"Simulado",area:"Matemática",year:2026,level:"Avançado",description:"Simulado de preparação em matemática olímpica.",simulatorUrl:"simulados.html"},
-  {title:"Física Olímpica — 2026",institution:"Instituto Fibonacci",category:"Olimpíada",type:"Simulado",area:"Física",year:2026,level:"Avançado",description:"Simulado de preparação em física olímpica.",simulatorUrl:"simulados.html"},
-  {title:"Química Olímpica — 2026",institution:"Instituto Fibonacci",category:"Olimpíada",type:"Simulado",area:"Química",year:2026,level:"Avançado",description:"Simulado de preparação em química olímpica.",simulatorUrl:"simulados.html"},
-  {title:"Matemática para Vestibulares — 2026",institution:"Instituto Fibonacci",category:"Universidade",type:"Simulado",area:"Matemática",year:2026,level:"Médio",description:"Simulado de matemática voltado aos processos seletivos universitários.",simulatorUrl:"simulados.html"},
-  {title:"Linguagens e Português — 2026",institution:"Instituto Fibonacci",category:"Universidade",type:"Simulado",area:"Linguagens",year:2026,level:"Médio",description:"Simulado de linguagens e interpretação de textos.",simulatorUrl:"simulados.html"},
-  {title:"Ciências Humanas — 2026",institution:"Instituto Fibonacci",category:"Universidade",type:"Simulado",area:"Humanas",year:2026,level:"Médio",description:"Simulado de ciências humanas.",simulatorUrl:"simulados.html"},
-  {title:"Gabarito OBMEP 2024",institution:"OBMEP",category:"Olimpíada",type:"Gabarito",area:"Matemática",year:2024,level:"Fundamental",description:"Gabarito oficial da edição de 2024 da OBMEP.",pdfUrl:"",officialUrl:"https://www.obmep.org.br/"},
-  {title:"Resolução FUVEST 2024",institution:"FUVEST",category:"Universidade",type:"Resolução",area:"Geral",year:2024,level:"Superior",description:"Material de resolução referente às provas da FUVEST 2024.",pdfUrl:"",officialUrl:"https://www.fuvest.br/"}
-];
+const $=id=>document.getElementById(id);
 
-const $ = id => document.getElementById(id);
-const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
 
-let quickType = "all";
-let selectedCollection = "";
+function normalizeText(value){
+ return String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+}
 
+/* MENU LATERAL */
+const sidebar=$("sidebar");
+const mobileToggle=$("mobileToggle");
+const collapseBtn=$("collapseBtn");
+const mobileOverlay=$("mobileOverlay");
+
+function isMobile(){return window.innerWidth<=760}
+
+mobileToggle.addEventListener("click",()=>{
+ sidebar.classList.toggle("open");
+ mobileOverlay.classList.toggle("show");
+});
+
+mobileOverlay.addEventListener("click",()=>{
+ sidebar.classList.remove("open");
+ mobileOverlay.classList.remove("show");
+});
+
+collapseBtn.addEventListener("click",()=>{
+ if(!isMobile()){
+  sidebar.classList.toggle("collapsed");
+  collapseBtn.textContent=sidebar.classList.contains("collapsed")?"›":"‹";
+ }
+});
+
+window.addEventListener("resize",()=>{
+ if(!isMobile()){
+  sidebar.classList.remove("open");
+  mobileOverlay.classList.remove("show");
+ }
+});
+
+/* PERFIL */
+const profileSelector=$("profileSelector");
+const accountDropdown=$("accountDropdown");
+
+profileSelector.addEventListener("click",()=>{
+ const opened=accountDropdown.classList.toggle("show");
+ profileSelector.classList.toggle("open",opened);
+ profileSelector.setAttribute("aria-expanded",opened);
+});
+
+document.addEventListener("click",e=>{
+ if(!e.target.closest(".account-menu")){
+  accountDropdown.classList.remove("show");
+  profileSelector.classList.remove("open");
+  profileSelector.setAttribute("aria-expanded","false");
+ }
+});
+
+$("year").textContent=new Date().getFullYear();
+
+/* ACERVO DE PROVAS
+   Os links são campos próprios para cada arquivo.
+   Não preencher com endereço genérico da instituição.
+*/
+const materials=[
+
+/* OLIMPÍADAS */
+
+{title:"OBMEP 2025 — 1ª fase",institution:"OBMEP",category:"Olimpíada",type:"Prova",area:"Matemática",year:2025,level:"Nível 1",phase:"1ª fase",description:"Prova da primeira fase da Olimpíada Brasileira de Matemática das Escolas Públicas.",pdfUrl:"",officialUrl:"https://www.obmep.org.br/"},
+
+{title:"OBMEP 2025 — 2ª fase",institution:"OBMEP",category:"Olimpíada",type:"Prova",area:"Matemática",year:2025,level:"Nível 1",phase:"2ª fase",description:"Caderno de questões da segunda fase da OBMEP.",pdfUrl:"",officialUrl:"https://www.obmep.org.br/"},
+
+{title:"OBMEP 2024 — 1ª fase",institution:"OBMEP",category:"Olimpíada",type:"Prova",area:"Matemática",year:2024,level:"Nível 2",phase:"1ª fase",description:"Prova da primeira fase da OBMEP.",pdfUrl:"",officialUrl:"https://www.obmep.org.br/"},
+
+{title:"OBMEP 2024 — 2ª fase",institution:"OBMEP",category:"Olimpíada",type:"Prova",area:"Matemática",year:2024,level:"Nível 2",phase:"2ª fase",description:"Prova da segunda fase da OBMEP.",pdfUrl:"",officialUrl:"https://www.obmep.org.br/"},
+
+{title:"OBMEP 2024 — Gabarito",institution:"OBMEP",category:"Olimpíada",type:"Gabarito",area:"Matemática",year:2024,level:"Nível 2",phase:"1ª fase",description:"Gabarito da edição de 2024.",pdfUrl:"",officialUrl:"https://www.obmep.org.br/"},
+
+{title:"OBM 2024 — Prova",institution:"OBM",category:"Olimpíada",type:"Prova",area:"Matemática",year:2024,level:"Avançado",phase:"Fase única",description:"Prova da Olimpíada Brasileira de Matemática.",pdfUrl:"",officialUrl:"https://www.obm.org.br/"},
+
+{title:"OBF 2024 — Prova",institution:"OBF",category:"Olimpíada",type:"Prova",area:"Física",year:2024,level:"Médio",phase:"1ª fase",description:"Prova da Olimpíada Brasileira de Física.",pdfUrl:"",officialUrl:"https://www.sbfisica.org.br/"},
+
+{title:"OBQ 2024 — Prova",institution:"OBQ",category:"Olimpíada",type:"Prova",area:"Química",year:2024,level:"Médio",phase:"1ª fase",description:"Prova da Olimpíada Brasileira de Química.",pdfUrl:"",officialUrl:"https://www.obquimica.org/"},
+
+{title:"OBA 2024 — Prova",institution:"OBA",category:"Olimpíada",type:"Prova",area:"Astronomia",year:2024,level:"Nível 4",phase:"Fase única",description:"Prova da Olimpíada Brasileira de Astronomia e Astronáutica.",pdfUrl:"",officialUrl:"https://www.oba.org.br/"},
+
+{title:"OBI 2024 — Prova",institution:"OBI",category:"Olimpíada",type:"Prova",area:"Tecnologia",year:2024,level:"Nível 2",phase:"1ª fase",description:"Prova da Olimpíada Brasileira de Informática.",pdfUrl:"",officialUrl:"https://olimpiada.ic.unicamp.br/"},
+
+{title:"ONHB 2024 — Fases",institution:"ONHB",category:"Olimpíada",type:"Prova",area:"Humanas",year:2024,level:"Médio",phase:"1ª fase",description:"Questões e materiais da Olimpíada Nacional em História do Brasil.",pdfUrl:"",officialUrl:"https://www.olimpiadadehistoria.com.br/"},
+
+/* VESTIBULARES */
+
+{title:"FUVEST 2025 — 1ª fase",institution:"FUVEST",category:"Universidade",type:"Prova",area:"Geral",year:2025,level:"Superior",phase:"1ª fase",description:"Prova da primeira fase do vestibular da Universidade de São Paulo.",pdfUrl:"",officialUrl:"https://www.fuvest.br/"},
+
+{title:"FUVEST 2025 — 2ª fase",institution:"FUVEST",category:"Universidade",type:"Prova",area:"Geral",year:2025,level:"Superior",phase:"2ª fase",description:"Prova da segunda fase do vestibular da Universidade de São Paulo.",pdfUrl:"",officialUrl:"https://www.fuvest.br/"},
+
+{title:"FUVEST 2024 — 1ª fase",institution:"FUVEST",category:"Universidade",type:"Prova",area:"Geral",year:2024,level:"Superior",phase:"1ª fase",description:"Prova da primeira fase do vestibular da USP.",pdfUrl:"",officialUrl:"https://www.fuvest.br/"},
+
+{title:"FUVEST 2024 — 2ª fase",institution:"FUVEST",category:"Universidade",type:"Prova",area:"Geral",year:2024,level:"Superior",phase:"2ª fase",description:"Prova da segunda fase do vestibular da USP.",pdfUrl:"",officialUrl:"https://www.fuvest.br/"},
+
+{title:"UNICAMP 2025 — 1ª fase",institution:"UNICAMP",category:"Universidade",type:"Prova",area:"Geral",year:2025,level:"Superior",phase:"1ª fase",description:"Prova da primeira fase do vestibular da UNICAMP.",pdfUrl:"",officialUrl:"https://www.comvest.unicamp.br/"},
+
+{title:"UNICAMP 2024 — 2ª fase",institution:"UNICAMP",category:"Universidade",type:"Prova",area:"Geral",year:2024,level:"Superior",phase:"2ª fase",description:"Prova da segunda fase do vestibular da UNICAMP.",pdfUrl:"",officialUrl:"https://www.comvest.unicamp.br/"},
+
+{title:"UNESP 2025 — 1ª fase",institution:"UNESP",category:"Universidade",type:"Prova",area:"Geral",year:2025,level:"Superior",phase:"1ª fase",description:"Prova da primeira fase do vestibular da UNESP.",pdfUrl:"",officialUrl:"https://vestibular.unesp.br/"},
+
+{title:"ENEM 2024 — Prova",institution:"INEP / ENEM",category:"Universidade",type:"Prova",area:"Geral",year:2024,level:"Superior",phase:"Fase única",description:"Caderno de questões do Exame Nacional do Ensino Médio.",pdfUrl:"",officialUrl:"https://www.gov.br/inep/"},
+
+{title:"ITA 2024 — Prova",institution:"ITA",category:"Universidade",type:"Prova",area:"Exatas",year:2024,level:"Avançado",phase:"Fase única",description:"Prova do vestibular do Instituto Tecnológico de Aeronáutica.",pdfUrl:"",officialUrl:"https://vestibular.ita.br/"},
+
+{title:"IME 2024 — Prova",institution:"IME",category:"Universidade",type:"Prova",area:"Exatas",year:2024,level:"Avançado",phase:"Fase única",description:"Prova do vestibular do Instituto Militar de Engenharia.",pdfUrl:"",officialUrl:"https://www.ime.eb.br/"}
+
+];
+
+/* ESTADO */
+let activeCategory="Olimpíada";
+
+/* ELEMENTOS */
+const searchInput=$("searchInput");
+const institutionFilter=$("institutionFilter");
+const yearFilter=$("yearFilter");
+const levelFilter=$("levelFilter");
+const phaseFilter=$("phaseFilter");
+const typeFilter=$("typeFilter");
+const sortFilter=$("sortFilter");
+const proofList=$("proofList");
+
+/* FILTROS DINÂMICOS */
 function populateFilters(){
-  const institutions = [...new Set(materials.map(m=>m.institution))].sort();
-  const years = [...new Set(materials.map(m=>m.year))].sort((a,b)=>b-a);
 
-  $("institutionFilter").innerHTML =
-    '<option value="">Todas as instituições</option>' +
-    institutions.map(x=>`<option value="${escapeHTML(x)}">${escapeHTML(x)}</option>`).join("");
+ const institutions=[...new Set(
+  materials.filter(m=>m.category===activeCategory).map(m=>m.institution)
+ )].sort();
 
-  $("yearFilter").innerHTML =
-    '<option value="">Todos os anos</option>' +
-    years.map(x=>`<option value="${x}">${x}</option>`).join("");
+ const years=[...new Set(
+  materials.filter(m=>m.category===activeCategory).map(m=>m.year)
+ )].sort((a,b)=>b-a);
+
+ institutionFilter.innerHTML=
+  '<option value="">Todas as instituições</option>'+
+  institutions.map(x=>`<option value="${escapeHTML(x)}">${escapeHTML(x)}</option>`).join("");
+
+ yearFilter.innerHTML=
+  '<option value="">Todos os anos</option>'+
+  years.map(x=>`<option value="${x}">${x}</option>`).join("");
+
+ levelFilter.value="";
+ phaseFilter.value="";
+ institutionFilter.value="";
+ yearFilter.value="";
+ typeFilter.value="";
 }
 
+/* ESTATÍSTICAS */
 function updateStats(){
-  $("totalMaterials").textContent = materials.length;
-  $("totalPDF").textContent = materials.filter(m=>m.type!=="Simulado").length;
-  $("totalSimulados").textContent = materials.filter(m=>m.type==="Simulado").length;
-  $("totalInstitutions").textContent = new Set(materials.map(m=>m.institution)).size;
+ $("totalMaterials").textContent=materials.length;
+
+ $("totalPDF").textContent=materials.filter(m=>!!m.pdfUrl).length;
+
+ $("totalInstitutions").textContent=
+  new Set(materials.map(m=>m.institution)).size;
+
+ $("totalYears").textContent=
+  new Set(materials.map(m=>m.year)).size;
 }
 
+/* CATEGORIA */
+function setCategory(category){
+
+ activeCategory=category;
+
+ document.querySelectorAll(".category-option").forEach(btn=>{
+  btn.classList.toggle("active",btn.dataset.category===category);
+ });
+
+ $("resultsTitle").textContent=
+  category==="Olimpíada"?"Provas de olimpíadas":"Provas de vestibulares";
+
+ $("levelField").style.display=
+  category==="Olimpíada"?"block":"none";
+
+ populateFilters();
+ render();
+
+}
+
+/* PESQUISA */
 function getFiltered(){
-  const query = $("searchInput").value.trim().toLowerCase();
-  const category = $("categoryFilter").value;
-  const institution = $("institutionFilter").value;
-  const type = $("typeFilter").value;
-  const area = $("areaFilter").value;
-  const year = $("yearFilter").value;
-  const level = $("levelFilter").value;
 
-  let list = materials.filter(m=>{
-    const searchable = `${m.title} ${m.institution} ${m.description} ${m.area}`.toLowerCase();
-    return (!query || searchable.includes(query)) &&
-      (!category || m.category===category) &&
-      (!institution || m.institution===institution) &&
-      (!type || m.type===type) &&
-      (!area || m.area===area) &&
-      (!year || String(m.year)===year) &&
-      (!level || m.level===level) &&
-      (quickType==="all" || m.type===quickType) &&
-      (!selectedCollection || m.category===selectedCollection);
-  });
+ const query=normalizeText(searchInput.value.trim());
 
-  const sort = $("sortFilter").value;
-  if(sort==="recent") list.sort((a,b)=>b.year-a.year || a.title.localeCompare(b.title));
-  if(sort==="old") list.sort((a,b)=>a.year-b.year || a.title.localeCompare(b.title));
-  if(sort==="name") list.sort((a,b)=>a.title.localeCompare(b.title,"pt-BR"));
-  return list;
+ let list=materials.filter(m=>{
+
+  const searchable=normalizeText(
+   `${m.title} ${m.institution} ${m.description} ${m.area}`
+  );
+
+  return m.category===activeCategory&&
+   (!query||searchable.includes(query))&&
+   (!institutionFilter.value||m.institution===institutionFilter.value)&&
+   (!yearFilter.value||String(m.year)===yearFilter.value)&&
+   (!levelFilter.value||m.level===levelFilter.value)&&
+   (!phaseFilter.value||m.phase===phaseFilter.value)&&
+   (!typeFilter.value||m.type===typeFilter.value);
+
+ });
+
+ if(sortFilter.value==="recent"){
+  list.sort((a,b)=>b.year-a.year||a.institution.localeCompare(b.institution,"pt-BR"));
+ }
+
+ if(sortFilter.value==="old"){
+  list.sort((a,b)=>a.year-b.year||a.institution.localeCompare(b.institution,"pt-BR"));
+ }
+
+ if(sortFilter.value==="name"){
+  list.sort((a,b)=>a.institution.localeCompare(b.institution,"pt-BR"));
+ }
+
+ return list;
 }
 
+/* CARD */
+function createCard(m){
+
+ const index=materials.indexOf(m);
+ const available=!!m.pdfUrl;
+
+ return `
+ <article class="proof-card">
+
+  <div class="proof-top">
+   <span class="proof-type">${escapeHTML(m.type)}</span>
+   <span class="proof-year">${m.year}</span>
+  </div>
+
+  <div>
+   <h3>${escapeHTML(m.title)}</h3>
+   <div class="proof-institution">${escapeHTML(m.institution)}</div>
+  </div>
+
+  <div class="proof-description">
+   ${escapeHTML(m.description)}
+  </div>
+
+  <div class="proof-tags">
+   <span>${escapeHTML(m.phase)}</span>
+   ${activeCategory==="Olimpíada"?`<span>${escapeHTML(m.level)}</span>`:""}
+   <span>${escapeHTML(m.area)}</span>
+  </div>
+
+  <div class="proof-status ${available?"available":""}">
+   ${available?"PDF disponível para download":"PDF ainda não cadastrado"}
+  </div>
+
+  <div class="proof-actions">
+
+   <button class="action-primary" data-action="detail" data-index="${index}">
+    Ver detalhes
+   </button>
+
+   ${available?
+    `<a class="action-light" href="${escapeHTML(m.pdfUrl)}" target="_blank" rel="noopener" download>
+     Baixar PDF
+    </a>`:
+    `<button class="action-light" data-action="official" data-index="${index}">
+     Consultar instituição
+    </button>`
+   }
+
+  </div>
+
+ </article>`;
+}
+
+/* AGRUPAMENTO DO ACERVO */
 function render(){
-  const list = getFiltered();
-  $("resultCount").textContent = `${list.length} resultado${list.length===1?"":"s"}`;
 
-  const active = [];
-  if(quickType!=="all") active.push(quickType);
-  if(selectedCollection) active.push(selectedCollection);
-  $("activeFilterLabel").textContent = active.length
-    ? "FILTROS: "+active.join(" · ").toUpperCase()
-    : "EXIBINDO TODO O ACERVO";
+ const list=getFiltered();
 
-  if(!list.length){
-    $("proofList").innerHTML = '<div class="empty-state">Nenhum material encontrado. Tente alterar os filtros da pesquisa.</div>';
-    return;
-  }
+ $("resultCount").textContent=
+  `${list.length} resultado${list.length===1?"":"s"}`;
 
-  $("proofList").innerHTML = list.map(m=>{
-    const index = materials.indexOf(m);
-    const isSimulation = m.type==="Simulado";
-    const available = isSimulation ? !!m.simulatorUrl : !!m.pdfUrl;
-    const status = isSimulation
-      ? (available?"Disponível no portal":"Simulado não vinculado")
-      : (available?"Arquivo PDF disponível":"PDF ainda não cadastrado");
+ const active=[];
 
-    return `
-      <article class="proof-card">
-        <div class="proof-top">
-          <span class="proof-type">${escapeHTML(m.type)}</span>
-          <span class="proof-year">${m.year}</span>
+ if(searchInput.value.trim())active.push("Pesquisa");
+ if(institutionFilter.value)active.push(institutionFilter.value);
+ if(yearFilter.value)active.push(yearFilter.value);
+ if(levelFilter.value)active.push(levelFilter.value);
+ if(phaseFilter.value)active.push(phaseFilter.value);
+ if(typeFilter.value)active.push(typeFilter.value);
+
+ $("activeFilterLabel").textContent=
+  active.length?"FILTROS: "+active.join(" · ").toUpperCase():
+  "EXIBINDO TODO O ACERVO";
+
+ if(!list.length){
+  proofList.innerHTML=`
+   <div class="empty-state">
+    Nenhuma prova encontrada com os filtros selecionados.
+    <br><br>
+    Experimente selecionar outra instituição, edição ou nível.
+   </div>`;
+  return;
+ }
+
+ /*
+  ESTRUTURA:
+  OLIMPÍADAS:
+  INSTITUIÇÃO > ANO > NÍVEL > DOCUMENTOS
+
+  VESTIBULARES:
+  INSTITUIÇÃO > ANO > FASE > DOCUMENTOS
+ */
+
+ const institutions=[...new Set(list.map(m=>m.institution))];
+
+ proofList.innerHTML=institutions.map(institution=>{
+
+  const institutionMaterials=list.filter(m=>m.institution===institution);
+
+  const years=[...new Set(institutionMaterials.map(m=>m.year))]
+   .sort((a,b)=>b-a);
+
+  return `
+   <section class="group-section">
+
+    <div class="group-heading">
+     <h3>${escapeHTML(institution)}</h3>
+     <span>${institutionMaterials.length} DOCUMENTO(S)</span>
+    </div>
+
+    ${years.map(year=>{
+
+     const yearMaterials=institutionMaterials.filter(m=>m.year===year);
+
+     if(activeCategory==="Olimpíada"){
+
+      const levels=[...new Set(yearMaterials.map(m=>m.level))];
+
+      return `
+       <div class="subgroup-heading">Edição ${year}</div>
+
+       ${levels.map(level=>{
+
+        const levelMaterials=yearMaterials.filter(m=>m.level===level);
+
+        return `
+         <div class="subgroup-heading">${escapeHTML(level)}</div>
+         <div class="proof-list">
+          ${levelMaterials.map(createCard).join("")}
+         </div>
+        `;
+
+       }).join("")}
+      `;
+
+     }
+
+     const phases=[...new Set(yearMaterials.map(m=>m.phase))];
+
+     return `
+      <div class="subgroup-heading">Edição ${year}</div>
+
+      ${phases.map(phase=>{
+
+       const phaseMaterials=yearMaterials.filter(m=>m.phase===phase);
+
+       return `
+        <div class="subgroup-heading">${escapeHTML(phase)}</div>
+        <div class="proof-list">
+         ${phaseMaterials.map(createCard).join("")}
         </div>
-        <div>
-          <h3>${escapeHTML(m.title)}</h3>
-          <div class="proof-institution">${escapeHTML(m.institution)}</div>
-        </div>
-        <div class="proof-description">${escapeHTML(m.description)}</div>
-        <div class="proof-tags">
-          <span>${escapeHTML(m.category)}</span>
-          <span>${escapeHTML(m.area)}</span>
-          <span>${escapeHTML(m.level)}</span>
-        </div>
-        <div class="proof-status ${available?"available":""}">${status}</div>
-        <div class="proof-actions">
-          <button class="action-primary" data-action="detail" data-index="${index}">Ver detalhes</button>
-          ${available
-            ? `<button class="action-light" data-action="open" data-index="${index}">${isSimulation?"Acessar simulado":"Abrir PDF"}</button>`
-            : `<button class="action-light" data-action="official" data-index="${index}">Site oficial</button>`}
-          <button class="action-outline" data-action="years" data-index="${index}">Ver edições</button>
-        </div>
-      </article>`;
-  }).join("");
+       `;
+
+      }).join("")}
+     `;
+
+    }).join("")}
+
+   </section>
+  `;
+
+ }).join("");
+
 }
 
+/* DETALHES */
 function openDetail(index){
-  const m = materials[index];
-  if(!m) return;
-  $("detailTitle").textContent = m.title;
-  const hasFile = m.type==="Simulado" ? !!m.simulatorUrl : !!m.pdfUrl;
-  $("detailContent").innerHTML = `
-    <p><strong>Instituição:</strong> ${escapeHTML(m.institution)}</p>
-    <p><strong>Categoria:</strong> ${escapeHTML(m.category)}</p>
-    <p><strong>Tipo:</strong> ${escapeHTML(m.type)}</p>
-    <p><strong>Ano:</strong> ${m.year}</p>
-    <p><strong>Área:</strong> ${escapeHTML(m.area)}</p>
-    <p><strong>Nível:</strong> ${escapeHTML(m.level)}</p>
-    <p>${escapeHTML(m.description)}</p>
-    <p><strong>Disponibilidade:</strong> ${hasFile?"Arquivo vinculado ao portal.":"O arquivo ainda não foi cadastrado no portal."}</p>
-    <div class="proof-actions">
-      ${hasFile
-        ? `<a class="action-primary" href="${escapeHTML(m.type==="Simulado"?m.simulatorUrl:m.pdfUrl)}" target="_blank" rel="noopener">Acessar material</a>`
-        : ""}
-      ${m.officialUrl?`<a class="action-light" href="${escapeHTML(m.officialUrl)}" target="_blank" rel="noopener">Consultar site oficial</a>`:""}
-    </div>`;
-  $("detailModal").classList.add("show");
-}
 
-function openYears(index){
-  const material = materials[index];
-  if(!material) return;
-  const editions = materials.filter(m=>m.institution===material.institution)
-    .sort((a,b)=>b.year-a.year);
+ const m=materials[index];
+ if(!m)return;
 
-  $("yearTitle").textContent = `Edições — ${material.institution}`;
-  $("yearMessage").textContent = `${editions.length} material(is) cadastrado(s) para esta instituição.`;
-  $("yearList").innerHTML = editions.map(m=>`
-    <div class="year-item">
-      <span><strong>${m.year}</strong> — ${escapeHTML(m.title)}</span>
-      <span>${escapeHTML(m.type)}</span>
-    </div>`).join("");
-  $("yearModal").classList.add("show");
-}
+ $("detailTitle").textContent=m.title;
 
-function openMaterial(index){
-  const m = materials[index];
-  if(!m) return;
-  if(m.type==="Simulado"){
-    if(m.simulatorUrl) window.location.href=m.simulatorUrl;
-    else alert("Este simulado ainda não está vinculado.");
-    return;
+ $("detailContent").innerHTML=`
+
+  <p><strong>Instituição:</strong> ${escapeHTML(m.institution)}</p>
+  <p><strong>Categoria:</strong> ${escapeHTML(m.category==="Olimpíada"?"Olimpíada científica":"Vestibular")}</p>
+  <p><strong>Ano:</strong> ${m.year}</p>
+  <p><strong>Fase:</strong> ${escapeHTML(m.phase)}</p>
+
+  ${m.category==="Olimpíada"?
+   `<p><strong>Nível:</strong> ${escapeHTML(m.level)}</p>`:""
   }
-  if(m.pdfUrl) window.open(m.pdfUrl,"_blank","noopener");
-  else alert("O PDF deste material ainda não foi cadastrado. Consulte o site oficial da instituição.");
+
+  <p><strong>Documento:</strong> ${escapeHTML(m.type)}</p>
+  <p><strong>Área:</strong> ${escapeHTML(m.area)}</p>
+  <p>${escapeHTML(m.description)}</p>
+
+  <p><strong>Disponibilidade:</strong>
+  ${m.pdfUrl?"PDF cadastrado.":"Arquivo PDF ainda não cadastrado."}</p>
+
+  <div class="proof-actions">
+
+   ${m.pdfUrl?
+    `<a class="action-primary" href="${escapeHTML(m.pdfUrl)}" target="_blank" rel="noopener" download>Baixar PDF</a>`:""
+   }
+
+   ${m.officialUrl?
+    `<a class="action-light" href="${escapeHTML(m.officialUrl)}" target="_blank" rel="noopener">Site oficial</a>`:""
+   }
+
+  </div>
+ `;
+
+ $("detailModal").classList.add("show");
 }
 
-function clearFilters(){
-  ["searchInput","categoryFilter","institutionFilter","typeFilter","areaFilter","yearFilter","levelFilter"].forEach(id=>$(id).value="");
-  $("sortFilter").value="recent";
-  quickType="all";
-  selectedCollection="";
-  updateQuickButtons();
-  render();
-}
+/* AÇÕES DOS CARDS */
+proofList.addEventListener("click",event=>{
 
-function updateQuickButtons(){
-  document.querySelectorAll("[data-quick]").forEach(btn=>{
-    btn.classList.toggle("active",btn.dataset.quick===quickType);
-  });
-  document.querySelectorAll("[data-collection]").forEach(btn=>{
-    btn.classList.toggle("selected",btn.dataset.collection===selectedCollection);
-  });
-}
+ const button=event.target.closest("[data-action]");
+ if(!button)return;
 
-document.querySelectorAll("[data-quick]").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-    quickType=btn.dataset.quick;
-    selectedCollection="";
-    updateQuickButtons();
-    render();
-  });
-});
+ const index=Number(button.dataset.index);
+ const material=materials[index];
 
-document.querySelectorAll("[data-collection]").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-    selectedCollection=selectedCollection===btn.dataset.collection?"":btn.dataset.collection;
-    quickType="all";
-    updateQuickButtons();
-    render();
-    $("proofList").scrollIntoView({behavior:"smooth",block:"start"});
-  });
-});
+ if(!material)return;
 
-$("proofList").addEventListener("click",event=>{
-  const button=event.target.closest("[data-action]");
-  if(!button) return;
-  const index=Number(button.dataset.index);
-  if(button.dataset.action==="detail") openDetail(index);
-  if(button.dataset.action==="open") openMaterial(index);
-  if(button.dataset.action==="years") openYears(index);
-  if(button.dataset.action==="official"){
-    const url=materials[index]?.officialUrl;
-    if(url) window.open(url,"_blank","noopener");
+ if(button.dataset.action==="detail"){
+  openDetail(index);
+ }
+
+ if(button.dataset.action==="official"){
+  if(material.officialUrl){
+   window.open(material.officialUrl,"_blank","noopener");
   }
+ }
+
 });
 
-["searchInput","categoryFilter","institutionFilter","typeFilter","areaFilter","yearFilter","levelFilter","sortFilter"].forEach(id=>{
-  $(id).addEventListener("input",render);
-  $(id).addEventListener("change",render);
+/* CATEGORIAS */
+document.querySelectorAll(".category-option").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  setCategory(btn.dataset.category);
+ });
 });
 
-$("clearFilters").addEventListener("click",clearFilters);
+/* EVENTOS DOS FILTROS */
+[
+ "searchInput","institutionFilter","yearFilter",
+ "levelFilter","phaseFilter","typeFilter","sortFilter"
+].forEach(id=>{
+ $(id).addEventListener("input",render);
+ $(id).addEventListener("change",render);
+});
+
+/* LIMPAR */
+$("clearFilters").addEventListener("click",()=>{
+
+ searchInput.value="";
+ institutionFilter.value="";
+ yearFilter.value="";
+ levelFilter.value="";
+ phaseFilter.value="";
+ typeFilter.value="";
+ sortFilter.value="recent";
+
+ render();
+
+});
+
 $("applyFilters").addEventListener("click",render);
 
+/* MODAIS */
 document.querySelectorAll("[data-close]").forEach(btn=>{
-  btn.addEventListener("click",()=>$(btn.dataset.close).classList.remove("show"));
+ btn.addEventListener("click",()=>{
+  $(btn.dataset.close).classList.remove("show");
+ });
 });
 
 document.querySelectorAll(".modal").forEach(modal=>{
-  modal.addEventListener("click",event=>{
-    if(event.target===modal) modal.classList.remove("show");
+ modal.addEventListener("click",event=>{
+  if(event.target===modal)modal.classList.remove("show");
+ });
+});
+
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"){
+  document.querySelectorAll(".modal.show").forEach(modal=>{
+   modal.classList.remove("show");
   });
+ }
 });
 
-$("menuToggle").addEventListener("click",()=>{
-  $("sidebar").classList.toggle("open");
-  $("mobileOverlay").classList.toggle("show");
-});
-$("mobileOverlay").addEventListener("click",()=>{
-  $("sidebar").classList.remove("open");
-  $("mobileOverlay").classList.remove("show");
-});
-
+/* PESQUISA GLOBAL */
 const searchPages=[
-  ["Dashboard","index.html"],
-  ["Minhas Olimpíadas","minhas-olimpiadas.html"],
-  ["Meus Cursos","meus-cursos.html"],
-  ["Certificados","certificados.html"],
-  ["Resultados","resultados.html"],
-  ["Minhas Provas","minhas-provas.html"],
-  ["Biblioteca Digital","biblioteca-digital.html"],
-  ["Guia Olímpico","guia-olimpico.html"],
-  ["Simulados","simulados.html"],
-  ["Banco de Provas","banco-de-provas.html"],
-  ["Banco de Questões","banco-de-questoes.html"],
-  ["Trilha Universitária","trilha-universitaria.html"],
-  ["Calendário","calendario.html"],
-  ["Videoaulas","videoaulas.html"],
-  ["Meu Perfil","perfil.html"],
-  ["Configurações","configuracoes.html"],
-  ["Suporte","suporte.html"]
+ ["Dashboard","index.html"],
+ ["Minhas Olimpíadas","minhas-olimpiadas.html"],
+ ["Meus Cursos","meus-cursos.html"],
+ ["Certificados","certificados.html"],
+ ["Resultados","resultados.html"],
+ ["Minhas Provas","minhas-provas.html"],
+ ["Biblioteca Digital","biblioteca-digital.html"],
+ ["Guia Olímpico","guia-olimpico.html"],
+ ["Simulados","simulados.html"],
+ ["Banco de Provas","banco-de-provas.html"],
+ ["Banco de Questões","banco-de-questoes.html"],
+ ["Trilha Universitária","trilha-universitaria.html"],
+ ["Calendário","calendario.html"],
+ ["Videoaulas","videoaulas.html"],
+ ["Meu Perfil","perfil.html"],
+ ["Configurações","configuracoes.html"],
+ ["Suporte","suporte.html"]
 ];
 
-$("globalSearch").addEventListener("input",()=>{
-  const query=$("globalSearch").value.trim().toLowerCase();
-  const box=$("globalResults");
-  if(!query){box.classList.remove("show");box.innerHTML="";return;}
-  const results=searchPages.filter(p=>p[0].toLowerCase().includes(query));
-  box.innerHTML=results.length
-    ? results.map(p=>`<a href="${p[1]}">${escapeHTML(p[0])}</a>`).join("")
-    : '<a>Nenhuma página encontrada.</a>';
-  box.classList.add("show");
+const globalSearch=$("globalSearch");
+const globalResults=$("globalResults");
+
+function showGlobalSuggestions(value){
+
+ const query=normalizeText(value.trim());
+
+ if(!query){
+  globalResults.classList.remove("show");
+  globalResults.innerHTML="";
+  return;
+ }
+
+ const matches=searchPages.filter(page=>
+  normalizeText(page[0]).includes(query)
+ );
+
+ globalResults.innerHTML="";
+
+ if(!matches.length){
+  globalResults.innerHTML=
+   '<div class="search-empty">Nenhuma página encontrada.</div>';
+ }else{
+
+  matches.slice(0,8).forEach(page=>{
+
+   const link=document.createElement("a");
+   link.className="search-result";
+   link.href=page[1];
+
+   const icon=document.createElement("span");
+   icon.className="search-result-icon";
+   icon.textContent="↗";
+
+   const content=document.createElement("span");
+   const title=document.createElement("strong");
+   title.textContent=page[0];
+
+   const subtitle=document.createElement("small");
+   subtitle.textContent="Acessar página";
+
+   content.append(title,subtitle);
+   link.append(icon,content);
+   globalResults.append(link);
+
+  });
+
+ }
+
+ globalResults.classList.add("show");
+}
+
+globalSearch.addEventListener("input",()=>{
+ showGlobalSuggestions(globalSearch.value);
+});
+
+globalSearch.addEventListener("keydown",event=>{
+
+ if(event.key==="Escape"){
+  globalSearch.value="";
+  globalResults.classList.remove("show");
+ }
+
+ if(event.key==="Enter"){
+  const query=normalizeText(globalSearch.value.trim());
+  const match=searchPages.find(page=>
+   normalizeText(page[0]).includes(query)
+  );
+
+  if(match)window.location.href=match[1];
+ }
+
 });
 
 document.addEventListener("click",event=>{
-  if(!event.target.closest(".global-search")) $("globalResults").classList.remove("show");
+ if(!event.target.closest(".search-area")){
+  globalResults.classList.remove("show");
+ }
 });
 
-populateFilters();
+/* PÁGINA ATUAL */
+document.querySelectorAll(".nav-link").forEach(link=>{
+
+ if(link.getAttribute("href")===location.pathname.split("/").pop()){
+  link.classList.add("active");
+ }else{
+  link.classList.remove("active");
+ }
+
+});
+
+/* INICIALIZAÇÃO */
 updateStats();
-render();
+setCategory("Olimpíada");
+
 </script>
 </body>
 </html>
