@@ -4,943 +4,313 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Meus Cursos | Instituto Fibonacci</title>
-
-<!-- LOGO UNIVERSAL — INSTITUTO FIBONACCI -->
+<title>Minhas Olimpíadas | Instituto Fibonacci</title>
 
 <script>
-const FIBONACCI_LOGO_SRC = "logo.jpg";
+const LOGO_SRC = "logo.jpg";
 </script>
 
-<style id="fibonacci-logo-style">
-.fibonacci-brand {
-  display: flex !important;
-  align-items: center !important;
-  gap: 12px !important;
-  flex-shrink: 0 !important;
-}
-
-.fibonacci-logo {
-  width: 44px !important;
-  height: 44px !important;
-  object-fit: contain !important;
-  display: block !important;
-  flex-shrink: 0 !important;
-}
-
-@media(max-width:600px) {
-  .fibonacci-logo {
-    width: 38px !important;
-    height: 38px !important;
-  }
-}
-</style>
-
-<script id="fibonacci-logo-script">
-(function () {
-  function aplicarLogoFibonacci() {
-    const seletores = [
-      ".topbar .brand",
-      ".topbar .logo",
-      ".topbar .brand-area",
-      ".hotbar .brand",
-      ".hotbar .logo",
-      "header .brand",
-      "header .logo",
-      ".navbar-brand"
-    ];
-
-    let container = null;
-
-    for (const seletor of seletores) {
-      container = document.querySelector(seletor);
-      if (container) break;
-    }
-
-    if (!container) return;
-
-    container.classList.add("fibonacci-brand");
-
-    let logo = container.querySelector(".fibonacci-logo");
-
-    if (!logo) {
-      logo = document.createElement("img");
-      logo.className = "fibonacci-logo";
-      logo.alt = "Instituto Fibonacci";
-      container.prepend(logo);
-    }
-
-    logo.src = FIBONACCI_LOGO_SRC;
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", aplicarLogoFibonacci);
-  } else {
-    aplicarLogoFibonacci();
-  }
-})();
-</script>
-
-<!-- FIM LOGO UNIVERSAL -->
-  
 <style>
 :root{
- --purple:#a241cc;
- --purple-dark:#70239b;
- --purple-light:#f5ebfa;
- --navy:#142544;
- --navy2:#1c3155;
- --ink:#151b43;
- --muted:#71809e;
- --bg:#f5f6fa;
- --line:#e9ebf2;
- --white:#fff;
- --green:#159b70;
- --blue:#2875d7;
+ --purple:#a241cc;--purple-dark:#76239d;--purple-light:#f5eafa;
+ --navy:#142544;--navy2:#1c3155;--ink:#151b43;--muted:#71809e;
+ --bg:#f6f6fa;--line:#e9eaf1;--white:#fff;
+ --onmat:#2875d7;--onqui:#e5aa22;--onfis:#e34c55;--green:#159b70;
 }
-
 *{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,input{font:inherit}a{text-decoration:none;color:inherit}
+svg{display:block;width:21px;height:21px;flex-shrink:0}
 
-body{
- font-family:Inter,"Segoe UI",Arial,sans-serif;
- background:var(--bg);
- color:var(--ink);
-}
-
-button,input{font:inherit}
-a{text-decoration:none;color:inherit}
-svg{width:21px;height:21px;flex-shrink:0}
-
-/* HOTBAR */
-
+/* HEADER / HOTBAR */
 .topbar{
- height:82px;
- background:linear-gradient(105deg,#8422c5,var(--purple),#9224ce);
- display:flex;
- align-items:center;
- padding:0 28px;
- gap:30px;
- position:sticky;
- top:0;
- z-index:100;
- color:white;
- box-shadow:0 3px 15px #35144b16;
+ min-height:82px;background:linear-gradient(110deg,#7620a9,#a241cc 55%,#8525bd);
+ display:flex;align-items:center;padding:0 30px;gap:30px;position:sticky;
+ top:0;z-index:100;color:white;box-shadow:0 4px 20px #35144b20;
 }
-
-.brand{
- display:flex;
- align-items:center;
- gap:12px;
- min-width:225px;
-}
-
-.brand img{
- width:52px;
- height:52px;
- object-fit:contain;
-}
-
-.brand-name{
- font-size:18px;
- font-weight:750;
- line-height:1.1;
-}
-
-.search-area{
- flex:1;
- max-width:580px;
- position:relative;
-}
-
+.brand{display:flex;align-items:center;gap:12px;min-width:235px}
+.brand img{width:53px;height:53px;object-fit:contain;border-radius:50%;background:#fff}
+.brand-name{font-size:17px;font-weight:750;line-height:1.12;letter-spacing:-.4px}
+.search-area{flex:1;max-width:570px;position:relative}
 .search-box{
- display:flex;
- align-items:center;
- gap:12px;
- height:46px;
- padding:0 15px;
- background:#ffffff24;
- border:1px solid #ffffff35;
- border-radius:12px;
+ display:flex;align-items:center;gap:12px;height:46px;padding:0 16px;
+ background:#ffffff20;border:1px solid #ffffff38;border-radius:12px;transition:.2s;
 }
-
-.search-box input{
- flex:1;
- min-width:0;
- border:0;
- outline:0;
- background:transparent;
- color:white;
- font-size:13px;
-}
-
+.search-box:focus-within{background:white;color:var(--ink)}
+.search-box input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:inherit;font-size:13px}
 .search-box input::placeholder{color:#ffffffd9}
-
-.header-actions{
- margin-left:auto;
- display:flex;
- align-items:center;
- gap:14px;
+.search-box:focus-within input::placeholder{color:#8790a5}
+.search-results{
+ display:none;position:absolute;top:54px;left:0;width:100%;background:white;color:var(--ink);
+ border:1px solid var(--line);border-radius:12px;box-shadow:0 15px 40px #101b3b20;overflow:hidden;z-index:150;
 }
+.search-results.show{display:block}
+.search-result{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid #f0f1f5;cursor:pointer}
+.search-result:hover{background:#f8f2fb}
+.search-result-icon{width:33px;height:33px;display:grid;place-items:center;border-radius:9px;background:var(--purple-light);color:var(--purple-dark)}
+.search-result strong{display:block;font-size:13px}
+.search-result small{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.search-empty{padding:18px;font-size:13px;color:var(--muted)}
 
-.header-icon{
- width:42px;
- height:42px;
- display:grid;
- place-items:center;
- border:0;
- border-radius:11px;
- background:transparent;
- color:white;
- cursor:pointer;
-}
-
+/* ATALHOS */
+.top-links{display:flex;align-items:center;gap:17px;white-space:nowrap}
+.top-links a{font-size:11px;font-weight:700;color:#ffffffeb;transition:.2s}
+.top-links a:hover{color:white;text-decoration:underline;text-underline-offset:5px}
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:13px}
+.header-icon{width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:white;cursor:pointer}
 .header-icon:hover{background:#ffffff20}
 
-/* SELETOR DE PERFIL */
-
-.profile-menu{position:relative}
-
+/* PERFIL */
+.account-menu{position:relative}
 .profile-selector{
- display:flex;
- align-items:center;
- gap:10px;
- padding:11px 15px;
- border:1px solid #ffffff25;
- border-radius:11px;
- color:white;
- background:#ffffff20;
- font-weight:650;
- cursor:pointer;
- transition:.2s;
+ display:flex;align-items:center;gap:11px;padding:11px 15px;border:1px solid #ffffff30;
+ border-radius:10px;color:white;background:#ffffff1c;font-size:13px;font-weight:700;cursor:pointer;transition:.2s;
 }
-
-.profile-selector:hover{background:#ffffff30}
-
-.profile-dropdown{
- display:none;
- position:absolute;
- top:53px;
- right:0;
- width:220px;
- padding:8px;
- background:white;
- border:1px solid var(--line);
- border-radius:12px;
- box-shadow:0 12px 35px #101b3b20;
- color:var(--ink);
- z-index:150;
+.profile-selector:hover,.profile-selector.open{background:#ffffff32}
+.profile-selector .chevron{transition:transform .2s;font-size:12px}
+.profile-selector.open .chevron{transform:rotate(180deg)}
+.account-dropdown{
+ display:none;position:absolute;top:53px;right:0;width:245px;padding:9px;background:white;color:var(--ink);
+ border:1px solid var(--line);border-radius:13px;box-shadow:0 15px 40px #101b3b22;z-index:200;
 }
-
-.profile-dropdown.show{display:block}
-
-.profile-dropdown small{
- display:block;
- padding:9px 10px 7px;
- color:var(--muted);
- font-size:10px;
- font-weight:800;
- text-transform:uppercase;
- letter-spacing:1px;
+.account-dropdown.show{display:block;animation:drop .18s ease}
+@keyframes drop{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.account-heading{padding:10px 11px;border-bottom:1px solid var(--line);margin-bottom:7px}
+.account-heading strong{font-size:12px;display:block}
+.account-heading small{font-size:10px;color:var(--muted)}
+.account-option{
+ display:flex;align-items:center;gap:11px;width:100%;padding:12px 11px;border-radius:9px;
+ font-size:12px;text-align:left;border:0;background:white;cursor:pointer;
 }
+.account-option:hover{background:#f7f0fb}
+.account-option .option-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:#f2e7f8;color:var(--purple-dark)}
+.account-option strong{display:block;font-size:12px}
+.account-option small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.account-option.current{background:#faf5fd}
+.account-option .check{margin-left:auto;color:var(--purple);font-weight:bold}
+.profile-avatar{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:white;color:var(--purple)}
+.mobile-toggle{display:none;width:37px;height:37px;border:0;border-radius:8px;background:#ffffff20;color:white}
 
-.profile-option{
- display:flex;
- align-items:center;
- gap:11px;
- padding:11px 10px;
- border-radius:8px;
- font-size:13px;
- font-weight:650;
- cursor:pointer;
-}
-
-.profile-option:hover{background:var(--purple-light)}
-.profile-option svg{color:var(--purple)}
-.profile-option.active{background:#f4eafa;color:var(--purple-dark)}
-
-.profile-avatar{
- width:42px;
- height:42px;
- display:grid;
- place-items:center;
- border-radius:50%;
- background:white;
- color:var(--purple);
-}
-
-/* MOBILE */
-
-.mobile-toggle{
- display:none;
- width:38px;
- height:38px;
- border:0;
- border-radius:8px;
- background:#ffffff20;
- color:white;
-}
-
-/* LAYOUT */
-
-.layout{
- display:flex;
- min-height:calc(100vh - 82px);
-}
-
-/* SIDEBAR */
-
+.layout{display:flex;min-height:calc(100vh - 82px)}
 .sidebar{
- width:248px;
- flex-shrink:0;
- background:linear-gradient(180deg,#142544,#10203c);
- color:white;
- padding:22px 12px;
- position:sticky;
- top:82px;
- height:calc(100vh - 82px);
- overflow-y:auto;
- transition:.3s;
- z-index:90;
+ width:248px;flex-shrink:0;background:linear-gradient(180deg,#142544,#10203c);color:white;
+ padding:20px 12px;position:sticky;top:82px;height:calc(100vh - 82px);
+ overflow-y:auto;transition:width .3s,transform .3s;z-index:90;
 }
-
-.nav-heading{
- padding:17px 14px 8px;
- color:#8998b7;
- font-size:10px;
- font-weight:800;
- letter-spacing:1.4px;
- text-transform:uppercase;
-}
-
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:#ffffff30;border-radius:10px}
+.nav-heading{padding:17px 14px 8px;color:#8998b7;font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
 .nav-link{
- display:flex;
- align-items:center;
- gap:13px;
- min-height:47px;
- padding:11px 14px;
- margin:2px 0;
- border-radius:7px;
- position:relative;
- color:#e4e9f4;
- font-size:13px;
- transition:.2s;
+ display:flex;align-items:center;gap:13px;min-height:47px;padding:11px 14px;margin:2px 0;
+ border-radius:7px;position:relative;color:#e4e9f4;font-size:13px;transition:.2s;
 }
-
 .nav-link svg{width:20px;height:20px}
 .nav-link:hover{background:#ffffff13}
-
-.nav-link.active{
- background:#ffffff17;
- color:white;
-}
-
-.nav-link.active:before{
- content:"";
- position:absolute;
- left:-12px;
- top:0;
- bottom:0;
- width:5px;
- background:var(--purple);
-}
-
+.nav-link.active{background:#ffffff17;color:white}
+.nav-link.active:before{content:"";position:absolute;left:-12px;top:0;bottom:0;width:4px;background:var(--purple)}
 .nav-label{flex:1}
-
-.work-tag{
- font-size:8px;
- font-weight:800;
- color:#f1d9ff;
- background:#ffffff1c;
- padding:4px 6px;
- border-radius:4px;
-}
-
+.work-tag{font-size:8px;font-weight:800;white-space:nowrap;color:#f1d9ff;background:#ffffff1c;padding:4px 6px;border-radius:4px}
 .collapse-btn{
- position:absolute;
- right:11px;
- top:9px;
- border:0;
- width:26px;
- height:26px;
- border-radius:6px;
- color:white;
- background:#ffffff16;
- cursor:pointer;
+ position:absolute;right:11px;top:9px;border:0;width:26px;height:26px;border-radius:6px;
+ color:white;background:#ffffff16;cursor:pointer;
 }
-
 .sidebar.collapsed{width:76px}
-.sidebar.collapsed .nav-heading,
-.sidebar.collapsed .nav-label,
-.sidebar.collapsed .work-tag{display:none}
+.sidebar.collapsed .nav-heading,.sidebar.collapsed .nav-label,.sidebar.collapsed .work-tag{display:none}
 .sidebar.collapsed .nav-link{justify-content:center;padding:13px 5px}
 
-/* MAIN */
+/* CONTEÚDO */
+.main{flex:1;min-width:0;max-width:1800px;margin:auto;padding:34px clamp(20px,3vw,45px) 50px}
+.welcome{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:27px}
+.eyebrow{font-size:11px;font-weight:800;color:#7481a2;letter-spacing:1px;text-transform:uppercase}
+.welcome h1{font-size:37px;letter-spacing:-1.4px;margin:9px 0;color:#10173e}
+.welcome p{color:#697899;font-size:14px;line-height:1.65;max-width:720px}
+.date-chip{border:1px solid var(--line);background:white;padding:11px 15px;border-radius:10px;color:#65718d;font-size:12px;white-space:nowrap}
 
-.main{
- flex:1;
- min-width:0;
- max-width:1800px;
- margin:auto;
- padding:35px clamp(20px,3vw,45px) 55px;
-}
+/* INDICADORES */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:25px 0 25px}
+.stat{background:white;border:1px solid var(--line);border-radius:12px;min-height:112px;padding:18px;display:flex;align-items:center;gap:15px;transition:.2s}
+.stat:hover{transform:translateY(-3px);box-shadow:0 9px 23px #1b24430d}
+.stat-icon{width:47px;height:47px;flex-shrink:0;display:grid;place-items:center;border-radius:11px}
+.stat-icon svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stat-purple .stat-icon{background:#f1e6f8;color:#922cc1}
+.stat-blue .stat-icon{background:#e9f1fc;color:#2875d7}
+.stat-green .stat-icon{background:#e7f6ef;color:#159b70}
+.stat-orange .stat-icon{background:#fff1e8;color:#d66b25}
+.stat-number{font-size:30px;font-weight:800;letter-spacing:-1px}
+.stat-label{font-size:11px;color:var(--muted);font-weight:650;margin-top:4px}
 
-.breadcrumb{
- font-size:11px;
- color:var(--muted);
- margin-bottom:20px;
-}
+/* SEÇÕES */
+.section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:31px 0 15px}
+.section-heading h2{font-size:19px;letter-spacing:-.5px}
+.section-heading p{font-size:11px;color:var(--muted);margin-top:5px}
+.section-heading>a{font-size:11px;color:var(--purple-dark);font-weight:700;white-space:nowrap}
 
-.breadcrumb strong{color:var(--purple-dark)}
-
-.welcome{
- display:flex;
- justify-content:space-between;
- align-items:flex-start;
- gap:20px;
- margin-bottom:27px;
-}
-
-.eyebrow{
- font-size:11px;
- font-weight:800;
- color:#7481a2;
- letter-spacing:1px;
- text-transform:uppercase;
-}
-
-.welcome h1{
- font-size:37px;
- letter-spacing:-1.3px;
- margin:9px 0;
- color:#10173e;
-}
-
-.welcome p{
- color:#697899;
- font-size:14px;
- line-height:1.7;
- max-width:650px;
-}
-
-.date-chip{
- border:1px solid var(--line);
- background:white;
- padding:11px 15px;
- border-radius:10px;
- color:#65718d;
- font-size:12px;
- white-space:nowrap;
-}
-
-/* OVERVIEW */
-
-.overview{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:15px;
- margin:25px 0 30px;
-}
-
-.overview-card{
- background:white;
- border:1px solid var(--line);
- border-radius:12px;
- padding:19px;
- display:flex;
- align-items:center;
- gap:14px;
-}
-
-.overview-icon{
- width:45px;
- height:45px;
- display:grid;
- place-items:center;
- border-radius:11px;
- background:var(--purple-light);
- color:var(--purple);
-}
-
-.overview-icon svg{
- stroke:currentColor;
- fill:none;
- stroke-width:1.8;
-}
-
-.overview-number{
- font-size:26px;
- font-weight:800;
- letter-spacing:-1px;
-}
-
-.overview-label{
- font-size:11px;
- color:var(--muted);
- margin-top:3px;
-}
-
-/* SECTION HEADER */
-
-.section-heading{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:15px;
- margin:30px 0 16px;
-}
-
-.section-heading h2{
- font-size:19px;
- letter-spacing:-.5px;
-}
-
-.section-heading p{
- font-size:11px;
- color:var(--muted);
- margin-top:5px;
-}
-
-.section-link{
- font-size:12px;
- color:var(--purple-dark);
- font-weight:750;
-}
-
-/* FILTERS */
-
-.filters{
- display:flex;
- flex-wrap:wrap;
- gap:9px;
- margin-bottom:19px;
-}
-
+/* FILTROS */
+.filters{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:17px}
 .filter-btn{
- padding:9px 16px;
- border:1px solid var(--line);
- border-radius:8px;
- background:white;
- color:#687596;
- font-size:11px;
- font-weight:700;
- cursor:pointer;
- transition:.2s;
+ border:1px solid var(--line);background:white;color:#687596;border-radius:8px;
+ padding:9px 14px;font-size:11px;font-weight:700;cursor:pointer;transition:.2s;
 }
+.filter-btn:hover{border-color:#d5b4e5;color:var(--purple-dark)}
+.filter-btn.active{background:var(--purple-light);border-color:#e6c9f2;color:var(--purple-dark)}
 
-.filter-btn:hover,
-.filter-btn.active{
- background:var(--purple-light);
- border-color:#d9b8eb;
- color:var(--purple-dark);
+/* CARDS DAS OLIMPÍADAS */
+.olympiad-list{display:grid;grid-template-columns:1fr;gap:14px}
+.olympiad-card{
+ background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden;
+ transition:.2s;display:grid;grid-template-columns:7px minmax(0,1fr);
 }
-
-/* COURSE GRID */
-
-.course-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:17px;
+.olympiad-card:hover{box-shadow:0 10px 28px #1b24430c;transform:translateY(-2px)}
+.olympiad-stripe{background:var(--olymp-color)}
+.olympiad-content{padding:20px 22px}
+.olympiad-top{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}
+.olympiad-identity{display:flex;align-items:center;gap:14px;min-width:0}
+.olympiad-logo{
+ width:52px;height:52px;flex-shrink:0;display:grid;place-items:center;
+ border-radius:12px;background:var(--olymp-bg);color:var(--olymp-color);
+ font-size:15px;font-weight:900;letter-spacing:-.5px;
 }
-
-.course-card{
- background:white;
- border:1px solid var(--line);
- border-radius:13px;
- overflow:hidden;
- transition:.22s;
+.olympiad-name h3{font-size:17px;font-weight:800;letter-spacing:-.4px}
+.olympiad-name p{font-size:11px;color:var(--muted);margin-top:5px}
+.status{
+ display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:20px;
+ font-size:10px;font-weight:750;white-space:nowrap;
 }
-
-.course-card:hover{
- transform:translateY(-3px);
- box-shadow:0 12px 28px #1a20420c;
- border-color:#d8c3e6;
+.status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.status-progress{background:#eaf2fc;color:#2875d7}
+.status-done{background:#e8f6ef;color:#159b70}
+.status-pending{background:#fff5df;color:#a97813}
+.olympiad-description{font-size:12px;line-height:1.6;color:#77829d;margin:15px 0 17px;max-width:850px}
+.olympiad-meta{display:flex;align-items:center;gap:25px;flex-wrap:wrap;margin-bottom:17px}
+.meta-item{display:flex;align-items:center;gap:7px;color:#65718d;font-size:11px}
+.meta-item svg{width:16px;height:16px;color:#929bb0}
+.olympiad-progress{margin:0 0 17px}
+.progress-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:11px}
+.progress-label span{color:#77829d}
+.progress-label strong{color:var(--olymp-color)}
+.progress-track{height:8px;background:#eef0f5;border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;width:var(--value);background:var(--olymp-color);border-radius:20px;animation:grow 1s ease}
+@keyframes grow{from{width:0}to{width:var(--value)}}
+.olympiad-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:15px;border-top:1px solid #eff0f5}
+.olympiad-footer small{font-size:10px;color:#8993a9}
+.olympiad-actions{display:flex;align-items:center;gap:9px}
+.btn-outline,.btn-primary{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ padding:9px 13px;border-radius:8px;font-size:10px;font-weight:750;transition:.2s;
 }
+.btn-outline{border:1px solid #e4e5ed;background:white;color:#5e6b88}
+.btn-outline:hover{border-color:var(--purple);color:var(--purple-dark)}
+.btn-primary{border:1px solid var(--purple);background:var(--purple);color:white}
+.btn-primary:hover{background:var(--purple-dark);border-color:var(--purple-dark)}
 
-.course-cover{
- min-height:125px;
- padding:19px 21px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- position:relative;
- overflow:hidden;
-}
+/* ETAPAS */
+.panel{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.panel-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 19px;border-bottom:1px solid #eef0f5}
+.panel-header h2{font-size:15px;font-weight:750}
+.panel-header a{color:var(--purple-dark);font-size:11px;font-weight:700;white-space:nowrap}
+.panel-body{padding:15px 18px}
+.lower-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:23px}
+.timeline-item{display:flex;gap:13px;padding:11px 0;border-bottom:1px solid #eff0f5}
+.timeline-item:last-child{border:0}
+.timeline-marker{width:34px;height:34px;flex-shrink:0;display:grid;place-items:center;border-radius:9px;background:#f2eafa;color:var(--purple-dark)}
+.timeline-marker svg{width:17px;height:17px}
+.timeline-info{flex:1;min-width:0}
+.timeline-info strong{font-size:12px;display:block;margin:2px 0 5px}
+.timeline-info small{font-size:10px;color:#77829d;line-height:1.5}
+.timeline-date{font-size:10px;font-weight:750;color:#71809e;white-space:nowrap;padding-top:3px}
+.notice{padding:14px;margin-bottom:10px;border-radius:9px;background:#faf8fc;border-left:3px solid var(--purple)}
+.notice:last-child{margin-bottom:0}
+.notice strong{display:block;font-size:12px;margin-bottom:5px}
+.notice p{font-size:11px;color:#77829d;line-height:1.55}
 
-.course-cover:after{
- content:"";
- position:absolute;
- width:150px;
- height:150px;
- border:25px solid #ffffff20;
- border-radius:50%;
- right:-35px;
- top:-65px;
-}
-
-.cover-purple{background:linear-gradient(120deg,#70239b,#b45ad8);color:white}
-.cover-blue{background:linear-gradient(120deg,#20528f,#5596d9);color:white}
-.cover-orange{background:linear-gradient(120deg,#a65a20,#e5a54c);color:white}
-.cover-green{background:linear-gradient(120deg,#147557,#40b28a);color:white}
-
-.course-subject{
- font-size:10px;
- font-weight:800;
- letter-spacing:1.2px;
- text-transform:uppercase;
- opacity:.85;
- margin-bottom:8px;
-}
-
-.course-cover h3{
- font-size:21px;
- max-width:290px;
- line-height:1.2;
- letter-spacing:-.5px;
-}
-
-.course-cover-icon{
- width:54px;
- height:54px;
- border-radius:14px;
- background:#ffffff24;
- display:grid;
- place-items:center;
- z-index:1;
-}
-
-.course-cover-icon svg{
- width:29px;
- height:29px;
- stroke:currentColor;
- fill:none;
- stroke-width:1.7;
-}
-
-.course-content{padding:19px 20px}
-
-.course-description{
- font-size:12px;
- color:#77829d;
- line-height:1.6;
- min-height:39px;
-}
-
-.course-meta{
- display:flex;
- align-items:center;
- gap:15px;
- margin:15px 0;
- padding-bottom:14px;
- border-bottom:1px solid #eff0f5;
- color:#77829d;
- font-size:10px;
-}
-
-.course-meta span{
- display:flex;
- align-items:center;
- gap:5px;
-}
-
-.course-meta svg{
- width:15px;
- height:15px;
-}
-
-.course-progress-heading{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin-bottom:9px;
- font-size:11px;
-}
-
-.course-progress-heading strong{color:var(--purple-dark)}
-
-.progress-track{
- height:8px;
- width:100%;
- border-radius:20px;
- background:#eef0f5;
- overflow:hidden;
-}
-
-.progress-fill{
- height:100%;
- width:var(--value);
- background:linear-gradient(90deg,#9134c0,#bd70e1);
- border-radius:20px;
-}
-
-.course-footer{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- margin-top:17px;
-}
-
-.course-status{
- display:flex;
- align-items:center;
- gap:6px;
- font-size:10px;
- font-weight:750;
- color:var(--green);
-}
-
-.status-dot{
- width:7px;
- height:7px;
- background:var(--green);
- border-radius:50%;
-}
-
-.course-button{
- display:inline-flex;
- align-items:center;
- gap:8px;
- padding:10px 14px;
- border-radius:8px;
- background:var(--purple);
- color:white;
- font-size:11px;
- font-weight:750;
- transition:.2s;
-}
-
-.course-button:hover{background:var(--purple-dark)}
-
-.course-button svg{
- width:15px;
- height:15px;
-}
-
-/* COMPLETED COURSES */
-
-.completed-panel{
- margin-top:30px;
- background:white;
- border:1px solid var(--line);
- border-radius:13px;
- overflow:hidden;
-}
-
-.panel-header{
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:17px 20px;
- border-bottom:1px solid #eef0f5;
-}
-
-.panel-header h2{font-size:15px}
-
-.panel-header span{
- font-size:11px;
- color:var(--muted);
-}
-
-.completed-item{
- display:flex;
- align-items:center;
- gap:13px;
- padding:15px 20px;
- border-bottom:1px solid #eff0f5;
-}
-
-.completed-item:last-child{border:0}
-
-.completed-icon{
- width:39px;
- height:39px;
- border-radius:9px;
- background:#e7f6ef;
- color:var(--green);
- display:grid;
- place-items:center;
-}
-
-.completed-info{flex:1}
-
-.completed-info strong{
- display:block;
- font-size:12px;
- margin-bottom:4px;
-}
-
-.completed-info small{
- font-size:10px;
- color:var(--muted);
-}
-
-.completed-label{
- font-size:10px;
- color:var(--green);
- font-weight:750;
-}
-
-/* EMPTY STATE */
-
-.empty-state{
- display:none;
- background:white;
- border:1px dashed #d9dce8;
- border-radius:12px;
- padding:40px 20px;
- text-align:center;
- color:var(--muted);
- font-size:13px;
-}
+/* ESTADO VAZIO */
+.empty-state{display:none;text-align:center;background:white;border:1px dashed #d9dce7;border-radius:12px;padding:38px 20px;color:#77829d}
+.empty-state.show{display:block}
+.empty-state strong{display:block;color:#273252;font-size:14px;margin-bottom:7px}
+.empty-state p{font-size:11px;line-height:1.6}
 
 /* FOOTER */
-
-.footer{
- margin-top:45px;
- background:#142544;
- color:#e8eaf3;
- border-radius:13px;
- overflow:hidden;
-}
-
-.footer-main{
- padding:33px 30px;
- display:grid;
- grid-template-columns:1.5fr 1fr 1fr 1fr;
- gap:30px;
-}
-
-.footer-brand{
- display:flex;
- align-items:center;
- gap:12px;
- margin-bottom:15px;
-}
-
-.footer-brand img{
- width:46px;
- height:46px;
- object-fit:contain;
-}
-
-.footer-brand strong{
- font-size:14px;
- line-height:1.2;
-}
-
-.footer-description{
- max-width:270px;
- color:#aeb9d0;
- font-size:11px;
- line-height:1.8;
-}
-
-.footer-column h3{
- color:white;
- font-size:12px;
- margin-bottom:15px;
-}
-
-.footer-column a{
- display:block;
- color:#b9c4d9;
- font-size:11px;
- margin:11px 0;
- transition:.2s;
-}
-
-.footer-column a:hover{color:white}
-
-.footer-bottom{
- border-top:1px solid #ffffff1c;
- padding:16px 30px;
- display:flex;
- justify-content:space-between;
- gap:15px;
- color:#aab6cc;
- font-size:10px;
-}
-
+.footer{margin-top:43px;background:#142544;color:#e8eaf3;border-radius:13px;overflow:hidden}
+.footer-main{padding:32px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:28px}
+.footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.footer-logo{width:49px;height:49px;object-fit:contain;border-radius:50%;background:white}
+.footer-brand strong{font-size:14px;line-height:1.2}
+.footer-description{max-width:280px;color:#b4bfd3;font-size:11px;line-height:1.8}
+.footer-column h3{color:white;font-size:12px;margin-bottom:15px;letter-spacing:.3px}
+.footer-column a{display:block;color:#b9c4d9;font-size:11px;margin:11px 0;transition:.2s}
+.footer-column a:hover{color:#fff;padding-left:3px}
+.footer-contact{display:flex;flex-direction:column;gap:11px;color:#b9c4d9;font-size:11px}
+.footer-contact a:hover{color:white}
+.footer-social{display:flex;gap:8px;margin-top:17px}
+.footer-social a{width:32px;height:32px;display:grid;place-items:center;border:1px solid #ffffff28;border-radius:8px;color:white;font-size:12px;transition:.2s}
+.footer-social a:hover{background:var(--purple);border-color:var(--purple)}
+.footer-bottom{border-top:1px solid #ffffff1c;padding:16px 30px;display:flex;justify-content:space-between;align-items:center;gap:15px;color:#aab6cc;font-size:10px}
 .footer-bottom strong{color:white}
 
-/* MOBILE OVERLAY */
+/* PESQUISA */
+.searchable.search-hidden{display:none!important}
+.search-feedback{display:none;margin:0 0 18px;padding:13px 16px;background:white;border:1px solid var(--line);border-radius:9px;color:#687596;font-size:12px}
+.search-feedback.show{display:block}
 
+/* MOBILE */
 .mobile-overlay{display:none}
-
 @media(max-width:1100px){
- .overview{grid-template-columns:repeat(3,1fr)}
+ .stats{grid-template-columns:repeat(2,1fr)}
  .footer-main{grid-template-columns:1fr 1fr}
+ .top-links{display:none}
 }
-
 @media(max-width:760px){
- .topbar{
-  height:70px;
-  padding:0 12px;
-  gap:11px;
- }
+ .topbar{min-height:68px;padding:0 12px;gap:10px}
  .mobile-toggle{display:grid;place-items:center}
- .brand{min-width:auto;gap:8px}
- .brand img{width:40px;height:40px}
- .brand-name{font-size:13px}
- .search-box{height:40px;padding:0 9px}
+ .brand{min-width:auto;gap:7px}
+ .brand img{width:39px;height:39px}
+ .brand-name{font-size:12px}
+ .search-box{height:39px;padding:0 10px;gap:7px}
  .search-box input{font-size:11px}
+ .search-box svg{width:17px}
  .header-actions{display:none}
-
- .layout{min-height:calc(100vh - 70px)}
-
- .sidebar{
-  position:fixed;
-  top:70px;
-  left:0;
-  bottom:0;
-  width:min(83vw,310px);
-  height:auto;
-  transform:translateX(-105%);
-  transition:transform .3s;
-  box-shadow:10px 0 30px #101a3d30;
- }
+ .layout{min-height:calc(100vh - 68px)}
+ .sidebar{position:fixed;top:68px;left:0;bottom:0;width:min(83vw,310px);height:auto;transform:translateX(-105%);transition:transform .3s;box-shadow:10px 0 30px #101a3d30}
  .sidebar.open{transform:translateX(0)}
  .sidebar.collapsed{width:min(83vw,310px)}
- .sidebar.collapsed .nav-heading,
- .sidebar.collapsed .nav-label,
- .sidebar.collapsed .work-tag{display:block}
+ .sidebar.collapsed .nav-heading,.sidebar.collapsed .nav-label,.sidebar.collapsed .work-tag{display:block}
  .sidebar.collapsed .nav-link{justify-content:flex-start;padding:11px 14px}
  .collapse-btn{display:none}
-
- .mobile-overlay.show{
-  display:block;
-  position:fixed;
-  inset:70px 0 0;
-  background:#101a3d75;
-  z-index:80;
- }
-
- .main{padding:23px 14px 35px}
+ .mobile-overlay.show{display:block;position:fixed;inset:68px 0 0;background:#101a3d75;z-index:80}
+ .main{padding:22px 14px 32px}
  .welcome{display:block}
  .welcome h1{font-size:30px}
  .welcome p{font-size:13px}
  .date-chip{display:inline-block;margin-top:12px}
-
- .overview{grid-template-columns:1fr;gap:9px}
- .overview-card{padding:13px 16px}
- .overview-icon{width:40px;height:40px}
- .overview-number{font-size:23px}
-
- .course-grid{grid-template-columns:1fr}
- .course-cover{min-height:115px}
- .course-cover h3{font-size:19px}
-
- .section-heading h2{font-size:17px}
- .filters{gap:7px}
- .filter-btn{padding:8px 11px;font-size:10px}
-
- .footer-main{padding:25px 20px;gap:24px}
- .footer-bottom{padding:15px 20px;flex-direction:column}
+ .stats{gap:10px}
+ .stat{padding:12px;min-height:95px;gap:9px}
+ .stat-icon{width:36px;height:36px}
+ .stat-icon svg{width:21px;height:21px}
+ .stat-number{font-size:25px}
+ .stat-label{font-size:9px}
+ .olympiad-content{padding:15px}
+ .olympiad-top{align-items:flex-start}
+ .olympiad-identity{gap:10px}
+ .olympiad-logo{width:43px;height:43px;font-size:12px}
+ .olympiad-name h3{font-size:14px}
+ .olympiad-name p{font-size:10px}
+ .status{font-size:9px;padding:6px 8px}
+ .olympiad-meta{gap:12px}
+ .olympiad-footer{align-items:flex-start;flex-direction:column}
+ .olympiad-actions{width:100%}
+ .olympiad-actions a{flex:1}
+ .lower-grid{grid-template-columns:1fr}
+ .panel-header{padding:14px}
+ .panel-header h2{font-size:13px}
+ .footer-main{padding:24px 19px;gap:23px}
+ .footer-bottom{padding:15px 19px;flex-direction:column;align-items:flex-start}
 }
-
 @media(max-width:390px){
  .brand-name{display:none}
- .course-meta{gap:9px}
+ .olympiad-top{flex-direction:column}
+ .olympiad-meta{gap:10px}
+ .olympiad-actions{flex-direction:column}
+ .olympiad-actions a{width:100%}
 }
 </style>
 </head>
@@ -956,426 +326,329 @@ svg{width:21px;height:21px;flex-shrink:0}
 </button>
 
 <a href="index.html" class="brand">
-<!-- LINHA DA LOGO: COLE A SRC DA SUA LOGO -->
-<img src="COLE_AQUI_A_SRC_DA_LOGO" alt="Instituto Fibonacci">
+<img class="brand-logo" alt="Instituto Fibonacci">
 <div class="brand-name">Instituto<br>Fibonacci</div>
 </a>
 
 <div class="search-area">
 <div class="search-box">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-<circle cx="11" cy="11" r="7"/>
-<path d="m16 16 5 5"/>
+<circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/>
 </svg>
-<input type="search" id="searchInput" placeholder="Buscar cursos...">
+<input id="searchInput" type="search" placeholder="Buscar no portal..." autocomplete="off">
 </div>
+<div class="search-results" id="searchResults"></div>
 </div>
+
+<nav class="top-links" aria-label="Acessos principais">
+<a href="biblioteca-digital.html">Biblioteca Digital</a>
+<a href="guia-olimpico.html">Guia Olímpico</a>
+<a href="trilha-universitaria.html">Trilha Universitária</a>
+<a href="calendario.html">Calendário</a>
+</nav>
 
 <div class="header-actions">
-
 <button class="header-icon" aria-label="Notificações">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
-<path d="M10 21h4"/>
+<path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>
 </svg>
 </button>
 
-<div class="profile-menu">
-<button class="profile-selector" id="profileToggle">
-Estudante
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-<path d="m6 9 6 6 6-6"/>
-</svg>
+<div class="account-menu">
+<button class="profile-selector" id="profileSelector" aria-expanded="false">
+<span id="currentProfile">Estudante</span><span class="chevron">⌄</span>
 </button>
-
-<div class="profile-dropdown" id="profileDropdown">
-<small>Alternar ambiente</small>
-<a href="index.html" class="profile-option active">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<circle cx="12" cy="8" r="4"/>
-<path d="M4 21a8 8 0 0 1 16 0"/>
-</svg>
-Estudante
-</a>
-<a href="portal-educador.html" class="profile-option">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-7h6v7"/>
-</svg>
-Educador
+<div class="account-dropdown" id="accountDropdown">
+<div class="account-heading"><strong>Alternar ambiente</strong><small>Selecione o perfil que deseja acessar.</small></div>
+<div class="account-option current">
+<div class="option-icon">♙</div><div><strong>Estudante</strong><small>Portal do estudante</small></div><span class="check">✓</span>
+</div>
+<a href="portal-educador.html" class="account-option">
+<div class="option-icon">♧</div><div><strong>Educador</strong><small>Acessar ambiente do educador</small></div>
 </a>
 </div>
 </div>
 
-<a href="perfil.html" class="profile-avatar">
-<svg viewBox="0 0 24 24" fill="currentColor">
-<circle cx="12" cy="8" r="5"/>
-<path d="M3 22a9 9 0 0 1 18 0z"/>
-</svg>
+<a href="perfil.html" class="profile-avatar" aria-label="Meu perfil">
+<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="5"/><path d="M3 22a9 9 0 0 1 18 0z"/></svg>
 </a>
-
 </div>
 </header>
 
 <div class="layout">
 
 <aside class="sidebar" id="sidebar">
-
 <button class="collapse-btn" id="collapseBtn">‹</button>
 
 <div class="nav-heading">Portal</div>
-
 <a href="index.html" class="nav-link">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/>
-</svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg>
 <span class="nav-label">Dashboard</span>
 </a>
 
 <div class="nav-heading">Minha jornada</div>
-
-<a href="minhas-olimpiadas.html" class="nav-link">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<path d="M8 4h8v4a4 4 0 0 1-8 0z"/>
-<path d="M8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 0v5m-4 4h8m-6-4h4"/>
-</svg>
+<a href="minhas-olimpiadas.html" class="nav-link active">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 4h8v4a4 4 0 0 1-8 0z"/><path d="M8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 0v5m-4 4h8m-6-4h4"/></svg>
 <span class="nav-label">Minhas Olimpíadas</span>
 </a>
-
-<a href="meus-cursos.html" class="nav-link active">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H12v17H5.5A2.5 2.5 0 0 0 3 22z"/>
-<path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H12v17h6.5a2.5 2.5 0 0 1 2.5 2z"/>
-</svg>
+<a href="meus-cursos.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H12v17H5.5A2.5 2.5 0 0 0 3 22z"/><path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H12v17h6.5a2.5 2.5 0 0 1 2.5 2z"/></svg>
 <span class="nav-label">Meus Cursos</span>
 </a>
-
 <a href="certificados.html" class="nav-link">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<rect x="4" y="3" width="16" height="18" rx="2"/>
-<path d="M8 8h8M8 12h5"/>
-<circle cx="16" cy="16" r="2"/>
-</svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5"/><circle cx="16" cy="16" r="2"/></svg>
 <span class="nav-label">Certificados</span>
 </a>
-
 <a href="resultados.html" class="nav-link">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<path d="M4 20V12h4v8zM10 20V5h4v15zM16 20V9h4v11z"/>
-</svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V12h4v8zM10 20V5h4v15zM16 20V9h4v11z"/></svg>
 <span class="nav-label">Resultados</span>
 </a>
-
 <a href="minhas-provas.html" class="nav-link">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
-<path d="M14 3v5h5M8 12h8M8 16h8"/>
-</svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5M8 12h8M8 16h8"/></svg>
 <span class="nav-label">Minhas Provas</span>
 </a>
 
 <div class="nav-heading">Acervo acadêmico</div>
-
+<a href="biblioteca-digital.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 0 4 23z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5a2.5 2.5 0 0 1 2.5 2z"/></svg>
+<span class="nav-label">Biblioteca Digital</span>
+</a>
+<a href="guia-olimpico.html" class="nav-link">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m8 15 2-5 6-2-2 6-6 1z"/></svg>
+<span class="nav-label">Guia Olímpico</span>
+</a>
 <a href="simulados.html" class="nav-link">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<rect x="4" y="3" width="16" height="18" rx="2"/>
-<path d="M8 8h8M8 12h2m3 0h3M8 16h8"/>
-</svg>
-<span class="nav-label">Simulados</span>
-<span class="work-tag">EM OBRAS</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h2m3 0h3M8 16h8"/></svg>
+<span class="nav-label">Simulados</span><span class="work-tag">EM OBRAS</span>
 </a>
-
 <a href="banco-de-provas.html" class="nav-link">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<path d="M4 3h16v18H4zM8 8h8M8 12h8M8 16h5"/>
-</svg>
-<span class="nav-label">Banco de Provas</span>
-<span class="work-tag">EM OBRAS</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 3h16v18H4zM8 8h8M8 12h8M8 16h5"/></svg>
+<span class="nav-label">Banco de Provas</span><span class="work-tag">EM OBRAS</span>
 </a>
-
-<a href="banco-de-questoes.html" class="nav-link">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<path d="M5 5h14M5 12h14M5 19h14"/>
-<circle cx="3" cy="5" r="1"/>
-<circle cx="3" cy="12" r="1"/>
-<circle cx="3" cy="19" r="1"/>
-</svg>
-<span class="nav-label">Banco de Questões</span>
-<span class="work-tag">EM OBRAS</span>
-</a>
-
 <a href="trilha-universitaria.html" class="nav-link">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<path d="m2 9 10-6 10 6-10 6zM5 11v6l7 4 7-4v-6"/>
-</svg>
-<span class="nav-label">Trilha Universitária</span>
-<span class="work-tag">EM OBRAS</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m2 9 10-6 10 6-10 6zM5 11v6l7 4 7-4v-6"/></svg>
+<span class="nav-label">Trilha Universitária</span><span class="work-tag">EM OBRAS</span>
 </a>
-
 <a href="calendario.html" class="nav-link">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<rect x="3" y="5" width="18" height="16" rx="2"/>
-<path d="M7 3v4m10-4v4M3 10h18"/>
-</svg>
-<span class="nav-label">Calendário</span>
-<span class="work-tag">EM OBRAS</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2"/></svg>
+<span class="nav-label">Calendário</span><span class="work-tag">EM OBRAS</span>
 </a>
-
 <a href="videoaulas.html" class="nav-link">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<rect x="3" y="4" width="18" height="16" rx="2"/>
-<path d="m10 8 6 4-6 4z"/>
-</svg>
-<span class="nav-label">Videoaulas</span>
-<span class="work-tag">EM OBRAS</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 8 6 4-6 4z"/></svg>
+<span class="nav-label">Videoaulas</span><span class="work-tag">EM OBRAS</span>
 </a>
 
 <div class="nav-heading">Conta</div>
-
 <a href="perfil.html" class="nav-link">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<circle cx="12" cy="8" r="4"/>
-<path d="M4 21a8 8 0 0 1 16 0"/>
-</svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
 <span class="nav-label">Meu Perfil</span>
 </a>
-
 <a href="configuracoes.html" class="nav-link">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<circle cx="12" cy="12" r="3"/>
-<path d="M19 13l2 1-2 4-2-1-2 2v2h-5v-2l-2-2-2 1-2-4 2-1v-2l-2-1 2-4 2 1 2-2V5h5v2l2 2 2-1 2 4-2 1z"/>
-</svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19 13l2 1-2 4-2-1-2 2v2h-5v-2l-2-2-2 1-2-4 2-1v-2l-2-1 2-4 2 1 2-2V5h5v2l2 2 2-1 2 4-2 1z"/></svg>
 <span class="nav-label">Configurações</span>
 </a>
-
 <a href="suporte.html" class="nav-link">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-<circle cx="12" cy="12" r="9"/>
-<path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01"/>
-</svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01"/></svg>
 <span class="nav-label">Suporte</span>
 </a>
-
 </aside>
 
 <div class="mobile-overlay" id="mobileOverlay"></div>
 
-<main class="main">
+<main class="main" id="mainContent">
 
-<div class="breadcrumb">
-Portal <span> / </span> <strong>Meus Cursos</strong>
-</div>
+<div class="search-feedback" id="searchFeedback"></div>
 
-<section class="welcome">
+<section class="welcome searchable">
 <div>
-<div class="eyebrow">Área de aprendizagem</div>
-<h1>Meus Cursos</h1>
-<p>Acesse seus cursos, continue de onde parou e acompanhe sua evolução acadêmica em um só lugar.</p>
+<div class="eyebrow">Minha jornada acadêmica</div>
+<h1>Minhas Olimpíadas</h1>
+<p>Acompanhe suas inscrições, etapas, provas e resultados nas olimpíadas acadêmicas do Instituto Fibonacci.</p>
 </div>
 <div class="date-chip" id="currentDate"></div>
 </section>
 
-<!-- RESUMO -->
-
-<section class="overview">
-
-<div class="overview-card">
-<div class="overview-icon">
-<svg viewBox="0 0 24 24">
-<path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H12v17H5.5A2.5 2.5 0 0 0 3 22z"/>
-<path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H12v17h6.5a2.5 2.5 0 0 1 2.5 2z"/>
-</svg>
+<section class="stats">
+<div class="stat stat-purple searchable" data-search="olimpíadas inscritas inscrições total">
+<div class="stat-icon">
+<svg viewBox="0 0 24 24"><path d="M8 4h8v4a4 4 0 0 1-8 0z"/><path d="M8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 0v5m-4 4h8m-6-4h4"/></svg>
 </div>
-<div>
-<div class="overview-number" id="totalCourses">04</div>
-<div class="overview-label">Cursos disponíveis</div>
-</div>
+<div><div class="stat-number">03</div><div class="stat-label">Olimpíadas inscritas</div></div>
 </div>
 
-<div class="overview-card">
-<div class="overview-icon">
-<svg viewBox="0 0 24 24">
-<circle cx="12" cy="12" r="9"/>
-<path d="M12 7v5l4 2"/>
-</svg>
+<div class="stat stat-blue searchable" data-search="em andamento progresso etapas">
+<div class="stat-icon">
+<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>
 </div>
-<div>
-<div class="overview-number">02</div>
-<div class="overview-label">Em andamento</div>
-</div>
+<div><div class="stat-number">02</div><div class="stat-label">Em andamento</div></div>
 </div>
 
-<div class="overview-card">
-<div class="overview-icon">
-<svg viewBox="0 0 24 24">
-<path d="m5 12 5 5L20 7"/>
-</svg>
+<div class="stat stat-green searchable" data-search="concluídas finalizadas olimpíadas">
+<div class="stat-icon">
+<svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>
 </div>
-<div>
-<div class="overview-number">01</div>
-<div class="overview-label">Concluído</div>
-</div>
+<div><div class="stat-number">01</div><div class="stat-label">Concluídas</div></div>
 </div>
 
+<div class="stat stat-orange searchable" data-search="resultados certificados premiações medalhas">
+<div class="stat-icon">
+<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="m9 12-2 9 5-3 5 3-2-9"/></svg>
+</div>
+<div><div class="stat-number">01</div><div class="stat-label">Resultado disponível</div></div>
+</div>
 </section>
-
-<!-- CURSOS -->
 
 <div class="section-heading">
 <div>
-<h2>Continue aprendendo</h2>
-<p>Seus cursos e conteúdos de aprendizagem.</p>
+<h2>Minhas inscrições</h2>
+<p>Consulte o andamento de cada participação.</p>
 </div>
+<a href="guia-olimpico.html">Conhecer outras olimpíadas →</a>
 </div>
 
-<div class="filters">
-<button class="filter-btn active" data-filter="all">Todos</button>
+<div class="filters" aria-label="Filtrar olimpíadas">
+<button class="filter-btn active" data-filter="all">Todas</button>
 <button class="filter-btn" data-filter="progress">Em andamento</button>
-<button class="filter-btn" data-filter="completed">Concluídos</button>
-<button class="filter-btn" data-filter="available">Disponíveis</button>
+<button class="filter-btn" data-filter="done">Concluídas</button>
+<button class="filter-btn" data-filter="pending">Aguardando</button>
 </div>
 
-<section class="course-grid" id="courseGrid">
+<section class="olympiad-list" id="olympiadList">
 
-<!-- CURSO 1 -->
+<article class="olympiad-card searchable" data-status="progress" data-search="ONMat matemática olimpíada nacional matemática 2026 prova inscrição andamento">
+<div class="olympiad-stripe" style="--olymp-color:var(--onmat)"></div>
+<div class="olympiad-content">
+<div class="olympiad-top">
+<div class="olympiad-identity">
+<div class="olympiad-logo" style="--olymp-color:var(--onmat);--olymp-bg:#eaf2fc">ONMat</div>
+<div class="olympiad-name">
+<h3>ONMat 2026</h3>
+<p>Olimpíada Nacional de Matemática</p>
+</div>
+</div>
+<span class="status status-progress">Em andamento</span>
+</div>
 
-<article class="course-card" data-status="progress" data-search="matemática olimpíadas raciocínio lógico">
-<div class="course-cover cover-purple">
-<div>
-<div class="course-subject">Matemática</div>
-<h3>Matemática Olímpica</h3>
+<p class="olympiad-description">Acompanhe sua participação na Olimpíada Nacional de Matemática, consulte as etapas e acompanhe as atualizações referentes à sua inscrição.</p>
+
+<div class="olympiad-meta">
+<div class="meta-item">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16"/></svg>
+Edição 2026
 </div>
-<div class="course-cover-icon">
-<svg viewBox="0 0 24 24">
-<path d="M5 3h14M5 21h14M8 3c0 5 8 5 8 9s-8 4-8 9"/>
-<path d="M16 3c0 5-8 5-8 9s8 4 8 9"/>
-</svg>
+<div class="meta-item">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18m9-9H3"/></svg>
+Inscrição confirmada
+</div>
+<div class="meta-item">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>
+Etapa em andamento
 </div>
 </div>
-<div class="course-content">
-<p class="course-description">Desenvolva o raciocínio lógico e aprofunde seus conhecimentos para competições matemáticas.</p>
-<div class="course-meta">
-<span>◷ 24 aulas</span>
-<span>◈ Nível intermediário</span>
+
+<div class="olympiad-progress">
+<div class="progress-label"><span>Progresso da participação</span><strong>75%</strong></div>
+<div class="progress-track"><div class="progress-fill" style="--value:75%;--olymp-color:var(--onmat)"></div></div>
 </div>
-<div class="course-progress-heading">
-<span>Seu progresso</span>
-<strong>75%</strong>
+
+<div class="olympiad-footer">
+<small>Inscrição vinculada ao seu perfil de estudante.</small>
+<div class="olympiad-actions">
+<a href="resultados.html" class="btn-outline">Consultar resultados</a>
+<a href="minhas-provas.html" class="btn-primary">Acessar provas →</a>
 </div>
-<div class="progress-track">
-<div class="progress-fill" style="--value:75%"></div>
-</div>
-<div class="course-footer">
-<div class="course-status"><span class="status-dot"></span> Em andamento</div>
-<a href="#" class="course-button">Continuar <span>→</span></a>
 </div>
 </div>
 </article>
 
-<!-- CURSO 2 -->
+<article class="olympiad-card searchable" data-status="progress" data-search="ONFis física olimpíada nacional física 2026 prova inscrição andamento">
+<div class="olympiad-stripe" style="--olymp-color:var(--onfis)"></div>
+<div class="olympiad-content">
+<div class="olympiad-top">
+<div class="olympiad-identity">
+<div class="olympiad-logo" style="--olymp-color:var(--onfis);--olymp-bg:#fcecee">ONFis</div>
+<div class="olympiad-name">
+<h3>ONFis 2026</h3>
+<p>Olimpíada Nacional de Física</p>
+</div>
+</div>
+<span class="status status-progress">Em andamento</span>
+</div>
 
-<article class="course-card" data-status="progress" data-search="física mecânica movimento energia">
-<div class="course-cover cover-blue">
-<div>
-<div class="course-subject">Física</div>
-<h3>Fundamentos de Física</h3>
+<p class="olympiad-description">Consulte as informações da sua participação na Olimpíada Nacional de Física e acompanhe o desenvolvimento das etapas da competição.</p>
+
+<div class="olympiad-meta">
+<div class="meta-item">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16"/></svg>
+Edição 2026
 </div>
-<div class="course-cover-icon">
-<svg viewBox="0 0 24 24">
-<circle cx="12" cy="12" r="2"/>
-<ellipse cx="12" cy="12" rx="10" ry="4"/>
-<ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/>
-</svg>
+<div class="meta-item">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18m9-9H3"/></svg>
+Inscrição confirmada
+</div>
+<div class="meta-item">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>
+Etapa em andamento
 </div>
 </div>
-<div class="course-content">
-<p class="course-description">Estude os principais conceitos da Física e desenvolva habilidades para resolver problemas.</p>
-<div class="course-meta">
-<span>◷ 18 aulas</span>
-<span>◈ Nível básico</span>
+
+<div class="olympiad-progress">
+<div class="progress-label"><span>Progresso da participação</span><strong>40%</strong></div>
+<div class="progress-track"><div class="progress-fill" style="--value:40%;--olymp-color:var(--onfis)"></div></div>
 </div>
-<div class="course-progress-heading">
-<span>Seu progresso</span>
-<strong>40%</strong>
+
+<div class="olympiad-footer">
+<small>Inscrição vinculada ao seu perfil de estudante.</small>
+<div class="olympiad-actions">
+<a href="resultados.html" class="btn-outline">Consultar resultados</a>
+<a href="minhas-provas.html" class="btn-primary">Acessar provas →</a>
 </div>
-<div class="progress-track">
-<div class="progress-fill" style="--value:40%"></div>
-</div>
-<div class="course-footer">
-<div class="course-status"><span class="status-dot"></span> Em andamento</div>
-<a href="#" class="course-button">Continuar <span>→</span></a>
 </div>
 </div>
 </article>
 
-<!-- CURSO 3 -->
+<article class="olympiad-card searchable" data-status="done" data-search="ONQui química olimpíada nacional química 2026 concluída resultado">
+<div class="olympiad-stripe" style="--olymp-color:var(--onqui)"></div>
+<div class="olympiad-content">
+<div class="olympiad-top">
+<div class="olympiad-identity">
+<div class="olympiad-logo" style="--olymp-color:#b18410;--olymp-bg:#fff5df">ONQui</div>
+<div class="olympiad-name">
+<h3>ONQui 2026</h3>
+<p>Olimpíada Nacional de Química</p>
+</div>
+</div>
+<span class="status status-done">Concluída</span>
+</div>
 
-<article class="course-card" data-status="completed" data-search="introdução química ciências">
-<div class="course-cover cover-green">
-<div>
-<div class="course-subject">Química</div>
-<h3>Introdução à Química</h3>
-</div>
-<div class="course-cover-icon">
-<svg viewBox="0 0 24 24">
-<path d="M9 3h6M10 3v7l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>
-<path d="M7 16h10"/>
-</svg>
-</div>
-</div>
-<div class="course-content">
-<p class="course-description">Conheça conceitos fundamentais, estruturas e transformações da matéria.</p>
-<div class="course-meta">
-<span>◷ 16 aulas</span>
-<span>◈ Nível básico</span>
-</div>
-<div class="course-progress-heading">
-<span>Seu progresso</span>
-<strong>100%</strong>
-</div>
-<div class="progress-track">
-<div class="progress-fill" style="--value:100%"></div>
-</div>
-<div class="course-footer">
-<div class="course-status"><span class="status-dot"></span> Concluído</div>
-<a href="certificados.html" class="course-button">Certificado <span>→</span></a>
-</div>
-</div>
-</article>
+<p class="olympiad-description">Sua participação nesta edição foi concluída. Consulte os resultados e verifique a disponibilidade de documentos e informações sobre a premiação.</p>
 
-<!-- CURSO 4 -->
+<div class="olympiad-meta">
+<div class="meta-item">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16"/></svg>
+Edição 2026
+</div>
+<div class="meta-item">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 12 5 5L20 7"/></svg>
+Participação concluída
+</div>
+<div class="meta-item">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-6-3-6 3z"/></svg>
+Resultado disponível
+</div>
+</div>
 
-<article class="course-card" data-status="available" data-search="preparação vestibulares universidades">
-<div class="course-cover cover-orange">
-<div>
-<div class="course-subject">Preparação acadêmica</div>
-<h3>Preparação para Vestibulares</h3>
+<div class="olympiad-progress">
+<div class="progress-label"><span>Progresso da participação</span><strong>100%</strong></div>
+<div class="progress-track"><div class="progress-fill" style="--value:100%;--olymp-color:var(--onqui)"></div></div>
 </div>
-<div class="course-cover-icon">
-<svg viewBox="0 0 24 24">
-<path d="m2 9 10-6 10 6-10 6z"/>
-<path d="M5 11v6l7 4 7-4v-6M22 9v7"/>
-</svg>
+
+<div class="olympiad-footer">
+<small>Participação concluída nesta edição.</small>
+<div class="olympiad-actions">
+<a href="certificados.html" class="btn-outline">Ver certificados</a>
+<a href="resultados.html" class="btn-primary">Consultar resultado →</a>
 </div>
-</div>
-<div class="course-content">
-<p class="course-description">Prepare-se para processos seletivos e conheça estratégias de estudo e organização.</p>
-<div class="course-meta">
-<span>◷ 20 aulas</span>
-<span>◈ Todos os níveis</span>
-</div>
-<div class="course-progress-heading">
-<span>Disponibilidade</span>
-<strong>Disponível</strong>
-</div>
-<div class="progress-track">
-<div class="progress-fill" style="--value:0%"></div>
-</div>
-<div class="course-footer">
-<div class="course-status" style="color:#b18410">
-<span class="status-dot" style="background:#d49a20"></span>
-Não iniciado
-</div>
-<a href="#" class="course-button">Acessar <span>→</span></a>
 </div>
 </div>
 </article>
@@ -1383,127 +656,162 @@ Não iniciado
 </section>
 
 <div class="empty-state" id="emptyState">
-Nenhum curso encontrado nesta categoria.
+<strong>Nenhuma olimpíada encontrada</strong>
+<p>Não há inscrições correspondentes ao filtro selecionado.</p>
 </div>
 
-<!-- HISTÓRICO -->
+<section class="lower-grid">
 
-<section class="completed-panel">
+<div class="panel searchable" data-search="etapas próximas atividades datas calendário provas resultados">
 <div class="panel-header">
-<h2>Histórico de aprendizagem</h2>
-<span>Seu desempenho acadêmico</span>
+<h2>Etapas e atividades</h2>
+<a href="calendario.html">Ver calendário →</a>
+</div>
+<div class="panel-body">
+
+<div class="timeline-item">
+<div class="timeline-marker">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16"/></svg>
+</div>
+<div class="timeline-info">
+<strong>ONMat 2026 — Acompanhar etapa</strong>
+<small>Consulte as informações e atualizações da competição.</small>
+</div>
+<span class="timeline-date">ONMat</span>
 </div>
 
-<div class="completed-item">
-<div class="completed-icon">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-<path d="m5 12 5 5L20 7"/>
-</svg>
+<div class="timeline-item">
+<div class="timeline-marker">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>
 </div>
-<div class="completed-info">
-<strong>Introdução à Química</strong>
-<small>Curso concluído · Aproveitamento de 100%</small>
+<div class="timeline-info">
+<strong>ONFis 2026 — Etapa em andamento</strong>
+<small>Acompanhe o andamento da sua participação.</small>
 </div>
-<span class="completed-label">Concluído</span>
+<span class="timeline-date">ONFis</span>
 </div>
 
-<div class="completed-item">
-<div class="completed-icon">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-<path d="m5 12 5 5L20 7"/>
-</svg>
+<div class="timeline-item">
+<div class="timeline-marker">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 12 5 5L20 7"/></svg>
 </div>
-<div class="completed-info">
-<strong>Atividades e avaliações</strong>
-<small>Consulte seu histórico de desempenho.</small>
+<div class="timeline-info">
+<strong>ONQui 2026 — Participação concluída</strong>
+<small>Consulte o resultado e os documentos disponíveis.</small>
 </div>
-<a href="minhas-provas.html" class="section-link">Consultar →</a>
+<span class="timeline-date">ONQui</span>
 </div>
+
+</div>
+</div>
+
+<div class="panel searchable" data-search="informações orientações inscrições resultados certificados suporte">
+<div class="panel-header">
+<h2>Informações importantes</h2>
+<a href="suporte.html">Suporte →</a>
+</div>
+<div class="panel-body">
+
+<div class="notice">
+<strong>Inscrições e participação</strong>
+<p>As olimpíadas vinculadas ao seu perfil aparecem nesta página após a confirmação da inscrição.</p>
+</div>
+
+<div class="notice">
+<strong>Resultados e premiações</strong>
+<p>Consulte a área de Resultados para acompanhar classificações e a área de Certificados para acessar documentos disponíveis.</p>
+</div>
+
+<div class="notice">
+<strong>Conheça novas oportunidades</strong>
+<p>Explore o Guia Olímpico para conhecer outras competições acadêmicas e suas modalidades.</p>
+</div>
+
+</div>
+</div>
+
 </section>
 
-<!-- FOOTER -->
-
 <footer class="footer">
-
 <div class="footer-main">
-
 <div>
 <div class="footer-brand">
-<img src="COLE_AQUI_A_SRC_DA_LOGO" alt="Instituto Fibonacci">
+<img class="footer-logo brand-logo" alt="Logo Instituto Fibonacci">
 <strong>Instituto de Matemática<br>Fibonacci</strong>
 </div>
-<p class="footer-description">
-Educação matemática como instrumento de transformação social. Conhecimento, oportunidades e desenvolvimento acadêmico para estudantes de todo o Brasil.
-</p>
+<p class="footer-description">Educação matemática como instrumento de transformação social. Conhecimento, oportunidades e desenvolvimento acadêmico para estudantes de todo o Brasil.</p>
+<div class="footer-social">
+<a href="https://www.instagram.com/institutofibonacci_/" target="_blank" rel="noopener" aria-label="Instagram">ig</a>
+<a href="https://instfibonacci.com.br/" target="_blank" rel="noopener" aria-label="Site institucional">↗</a>
+</div>
 </div>
 
 <div class="footer-column">
 <h3>Portal do Aluno</h3>
 <a href="minhas-olimpiadas.html">Minhas Olimpíadas</a>
-<a href="meus-cursos.html">Meus Cursos</a>
 <a href="certificados.html">Certificados</a>
 <a href="resultados.html">Resultados</a>
+<a href="minhas-provas.html">Minhas Provas</a>
 </div>
 
 <div class="footer-column">
 <h3>Acervo Acadêmico</h3>
+<a href="biblioteca-digital.html">Biblioteca Digital</a>
+<a href="guia-olimpico.html">Guia Olímpico</a>
 <a href="simulados.html">Simulados</a>
 <a href="banco-de-provas.html">Banco de Provas</a>
-<a href="banco-de-questoes.html">Banco de Questões</a>
 <a href="trilha-universitaria.html">Trilha Universitária</a>
 </div>
 
 <div class="footer-column">
 <h3>Institucional</h3>
-<a href="https://instfibonacci.com.br/">Site institucional</a>
-<a href="calendario.html">Calendário</a>
+<div class="footer-contact">
+<a href="https://instfibonacci.com.br/" target="_blank" rel="noopener">Site institucional</a>
+<a href="https://www.instagram.com/institutofibonacci_/" target="_blank" rel="noopener">@institutofibonacci_</a>
+<a href="tel:+5512996745177">(12) 99674-5177</a>
+<a href="https://wa.me/5512996745177" target="_blank" rel="noopener">Atendimento pelo WhatsApp</a>
 <a href="suporte.html">Central de suporte</a>
-<a href="perfil.html">Minha conta</a>
 </div>
-
+</div>
 </div>
 
 <div class="footer-bottom">
 <span>© <span id="year"></span> <strong>Instituto de Matemática Fibonacci.</strong> Todos os direitos reservados.</span>
 <span>Portal do Aluno · Educação que transforma.</span>
 </div>
-
 </footer>
 
 </main>
 </div>
 
 <script>
+/* LOGO */
+document.querySelectorAll(".brand-logo").forEach(img=>{
+ img.src=LOGO_SRC;
+});
 
 /* MENU LATERAL */
-
 const sidebar=document.getElementById("sidebar");
 const mobileToggle=document.getElementById("mobileToggle");
 const collapseBtn=document.getElementById("collapseBtn");
 const mobileOverlay=document.getElementById("mobileOverlay");
 
-function isMobile(){
- return window.innerWidth<=760;
-}
+function isMobile(){return window.innerWidth<=760}
 
 mobileToggle.addEventListener("click",()=>{
  sidebar.classList.toggle("open");
  mobileOverlay.classList.toggle("show");
 });
-
 mobileOverlay.addEventListener("click",()=>{
  sidebar.classList.remove("open");
  mobileOverlay.classList.remove("show");
 });
-
 collapseBtn.addEventListener("click",()=>{
  if(!isMobile()){
   sidebar.classList.toggle("collapsed");
-  collapseBtn.textContent=
-   sidebar.classList.contains("collapsed")?"›":"‹";
+  collapseBtn.textContent=sidebar.classList.contains("collapsed")?"›":"‹";
  }
 });
-
 window.addEventListener("resize",()=>{
  if(!isMobile()){
   sidebar.classList.remove("open");
@@ -1511,100 +819,178 @@ window.addEventListener("resize",()=>{
  }
 });
 
-/* SELETOR ESTUDANTE / EDUCADOR */
+/* SELETOR DE PERFIL */
+const profileSelector=document.getElementById("profileSelector");
+const accountDropdown=document.getElementById("accountDropdown");
 
-const profileToggle=document.getElementById("profileToggle");
-const profileDropdown=document.getElementById("profileDropdown");
-
-profileToggle.addEventListener("click",e=>{
- e.stopPropagation();
- profileDropdown.classList.toggle("show");
+profileSelector.addEventListener("click",()=>{
+ const opened=accountDropdown.classList.toggle("show");
+ profileSelector.classList.toggle("open",opened);
+ profileSelector.setAttribute("aria-expanded",opened);
 });
 
 document.addEventListener("click",e=>{
- if(!e.target.closest(".profile-menu")){
-  profileDropdown.classList.remove("show");
+ if(!e.target.closest(".account-menu")){
+  accountDropdown.classList.remove("show");
+  profileSelector.classList.remove("open");
+  profileSelector.setAttribute("aria-expanded","false");
  }
 });
 
-/* DATA */
+/* DATA E RODAPÉ */
+document.getElementById("currentDate").textContent=new Date().toLocaleDateString("pt-BR",{
+ weekday:"long",day:"2-digit",month:"long",year:"numeric"
+});
+document.getElementById("year").textContent=new Date().getFullYear();
 
-document.getElementById("currentDate").textContent=
- new Date().toLocaleDateString("pt-BR",{
-  weekday:"long",
-  day:"2-digit",
-  month:"long",
-  year:"numeric"
- });
-
-document.getElementById("year").textContent=
- new Date().getFullYear();
-
-/* FILTROS DE CURSOS */
-
+/* FILTROS DAS OLIMPÍADAS */
 const filterButtons=document.querySelectorAll(".filter-btn");
-const courses=document.querySelectorAll(".course-card");
+const olympiadCards=document.querySelectorAll(".olympiad-card");
 const emptyState=document.getElementById("emptyState");
-
-let currentFilter="all";
-let currentSearch="";
-
-function updateCourses(){
- let visible=0;
-
- courses.forEach(course=>{
-  const status=course.dataset.status;
-  const text=(course.innerText+" "+course.dataset.search).toLowerCase();
-
-  const matchesFilter=
-   currentFilter==="all"||status===currentFilter;
-
-  const matchesSearch=
-   !currentSearch||text.includes(currentSearch);
-
-  const show=matchesFilter&&matchesSearch;
-
-  course.style.display=show?"":"none";
-
-  if(show)visible++;
- });
-
- emptyState.style.display=visible?"none":"block";
-}
 
 filterButtons.forEach(button=>{
  button.addEventListener("click",()=>{
-  filterButtons.forEach(b=>b.classList.remove("active"));
+  filterButtons.forEach(item=>item.classList.remove("active"));
   button.classList.add("active");
 
-  currentFilter=button.dataset.filter;
-  updateCourses();
+  const filter=button.dataset.filter;
+  let visible=0;
+
+  olympiadCards.forEach(card=>{
+   const show=filter==="all"||card.dataset.status===filter;
+   card.style.display=show?"grid":"none";
+   if(show)visible++;
+  });
+
+  emptyState.classList.toggle("show",visible===0);
  });
 });
 
-/* PESQUISA */
+/* PESQUISA FUNCIONAL */
+const input=document.getElementById("searchInput");
+const results=document.getElementById("searchResults");
+const feedback=document.getElementById("searchFeedback");
+const main=document.getElementById("mainContent");
 
-document.getElementById("searchInput").addEventListener("input",e=>{
- currentSearch=e.target.value
-  .trim()
-  .toLowerCase()
-  .normalize("NFD")
-  .replace(/[\u0300-\u036f]/g,"");
+function normalize(text){
+ return text.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+}
 
- updateCourses();
+function getSearchItems(){
+ return [...main.querySelectorAll(".searchable")].map((el,index)=>({
+  el,index,
+  title:(el.querySelector("h2,h1,h3,strong")?.innerText||el.innerText.trim().split("\n")[0]).trim(),
+  content:el.innerText+" "+(el.dataset.search||"")
+ }));
+}
+
+function performSearch(value){
+ const term=normalize(value.trim());
+ const items=getSearchItems();
+ let matches=0;
+
+ items.forEach(item=>{
+  const found=!term||normalize(item.content).includes(term);
+  item.el.classList.toggle("search-hidden",!found);
+  if(found)matches++;
+ });
+
+ feedback.classList.toggle("show",!!term);
+ feedback.textContent=term?`${matches} seção(ões) encontrada(s) para "${value}".`:"";
+
+ return items.filter(item=>term&&normalize(item.content).includes(term));
+}
+
+function showSuggestions(value){
+ const term=normalize(value.trim());
+
+ if(!term){
+  results.classList.remove("show");
+  results.innerHTML="";
+  performSearch("");
+  return;
+ }
+
+ const matches=performSearch(value).slice(0,7);
+ results.innerHTML="";
+
+ if(!matches.length){
+  results.innerHTML='<div class="search-empty">Nenhum resultado encontrado.</div>';
+ }else{
+  matches.forEach(item=>{
+   const button=document.createElement("div");
+   button.className="search-result";
+   button.setAttribute("role","button");
+   button.tabIndex=0;
+
+   const icon=document.createElement("div");
+   icon.className="search-result-icon";
+   icon.textContent="↗";
+
+   const content=document.createElement("div");
+   const title=document.createElement("strong");
+   title.textContent=item.title;
+
+   const subtitle=document.createElement("small");
+   subtitle.textContent=item.content.trim().replace(/\s+/g," ").slice(0,85);
+
+   content.append(title,subtitle);
+   button.append(icon,content);
+
+   const navigate=()=>{
+    results.classList.remove("show");
+    item.el.scrollIntoView({behavior:"smooth",block:"center"});
+    item.el.style.outline="2px solid #a241cc";
+    setTimeout(()=>item.el.style.outline="",1400);
+   };
+
+   button.addEventListener("click",navigate);
+   button.addEventListener("keydown",e=>{
+    if(e.key==="Enter")navigate();
+   });
+
+   results.append(button);
+  });
+ }
+
+ results.classList.add("show");
+}
+
+input.addEventListener("input",()=>{
+ /* Ao pesquisar, remove o filtro de status para não esconder resultados. */
+ filterButtons.forEach(item=>item.classList.remove("active"));
+ document.querySelector('[data-filter="all"]').classList.add("active");
+ olympiadCards.forEach(card=>card.style.display="grid");
+ showSuggestions(input.value);
+});
+
+input.addEventListener("keydown",e=>{
+ if(e.key==="Enter"){
+  const matches=performSearch(input.value);
+  results.classList.remove("show");
+  if(matches.length)matches[0].el.scrollIntoView({behavior:"smooth",block:"center"});
+ }
+
+ if(e.key==="Escape"){
+  input.value="";
+  results.classList.remove("show");
+  performSearch("");
+ }
+});
+
+document.addEventListener("click",e=>{
+ if(!e.target.closest(".search-area"))results.classList.remove("show");
 });
 
 /* NAVEGAÇÃO ATIVA */
-
 document.querySelectorAll(".nav-link").forEach(link=>{
- if(link.getAttribute("href")==="meus-cursos.html"){
+ if(link.getAttribute("href")===location.pathname.split("/").pop()){
   link.classList.add("active");
  }else{
   link.classList.remove("active");
  }
 });
-
 </script>
 
 </body>
-</html
+</html>
