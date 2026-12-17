@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#142544">
+<title>Guia Olímpico | Instituto Fibonacci</title>
+<script>const LOGO_SRC="logo.jpg";</script>
+<style>
+:root{
+ --purple:#a241cc;--purple-dark:#76239d;--purple-light:#f5eafa;
+ --navy:#142544;--navy2:#1c3155;--ink:#151b43;--muted:#71809e;
+ --bg:#f6f6fa;--line:#e9eaf1;--white:#fff;
+ --blue:#2875d7;--yellow:#e5aa22;--red:#e34c55;--green:#159b70;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select{font:inherit}a{text-decoration:none;color:inherit}
+button{cursor:pointer}
+svg{display:block;width:21px;height:21px;flex-shrink:0}
+.topbar{min-height:82px;background:linear-gradient(110deg,#7620a9,#a241cc 55%,#8525bd);display:flex;align-items:center;padding:0 30px;gap:25px;position:sticky;top:0;z-index:100;color:#fff;box-shadow:0 3px 15px #35144b25}
+.mobile-toggle{display:none;border:0;background:#ffffff20;color:#fff;border-radius:8px;width:37px;height:37px;font-size:20px}
+.brand{display:flex;align-items:center;gap:10px;min-width:190px;color:white}
+.brand img{width:44px;height:44px;object-fit:contain;border-radius:50%;background:white}
+.brand-name{font-size:14px;font-weight:800;line-height:1.1}
+.search-area{position:relative;flex:1;max-width:410px}
+.search-box{height:40px;display:flex;align-items:center;gap:10px;padding:0 13px;background:#ffffff20;border:1px solid #ffffff3d;border-radius:9px}
+.search-box input{width:100%;border:0;outline:0;background:transparent;color:#fff;font-size:12px}
+.search-box input::placeholder{color:#ffffffd9}
+.search-results{display:none;position:absolute;top:47px;left:0;right:0;background:#fff;color:var(--ink);border-radius:9px;box-shadow:0 10px 28px #101a3d25;padding:12px;font-size:11px;z-index:120}
+.search-results.show{display:block}
+.top-links{display:flex;align-items:center;gap:17px;white-space:nowrap}
+.top-links a{font-size:10px;font-weight:750;color:#ffffffed}
+.top-links a:hover{text-decoration:underline}
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:12px}
+.header-icon{width:35px;height:35px;border:1px solid #ffffff35;background:#ffffff19;border-radius:9px;color:white;font-size:17px}
+.account-menu{position:relative}
+.profile-selector{padding:10px 12px;border:1px solid #ffffff35;border-radius:8px;color:white;background:#ffffff1c;font-size:11px;font-weight:750}
+.account-dropdown{display:none;position:absolute;top:45px;right:0;width:210px;background:#fff;color:var(--ink);padding:12px;border-radius:10px;box-shadow:0 10px 30px #101a3d25}
+.account-dropdown.show{display:block}
+.account-heading{font-size:11px;line-height:1.6;padding:5px 7px 10px}
+.account-heading small{color:var(--muted)}
+.account-option{display:block;padding:10px;border-radius:7px;background:#f7f3fa;font-size:11px;font-weight:700}
+.profile-avatar{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:white;color:var(--purple);font-weight:850}
+.layout{display:flex;min-height:calc(100vh - 82px)}
+.sidebar{width:248px;flex-shrink:0;background:linear-gradient(180deg,#142544,#10203c);color:white;padding:20px 12px;position:sticky;top:82px;height:calc(100vh - 82px);overflow-y:auto;transition:width .25s;z-index:90}
+.sidebar.collapsed{width:76px}
+.collapse-btn{display:grid;place-items:center;margin:0 0 13px auto;width:29px;height:29px;border:1px solid #ffffff25;background:#ffffff12;color:white;border-radius:7px;font-size:19px}
+.nav-heading{padding:16px 12px 7px;color:#8998b7;font-size:9px;font-weight:850;letter-spacing:1.2px;text-transform:uppercase}
+.nav-link{display:flex;align-items:center;gap:12px;min-height:40px;padding:10px 12px;margin:2px 0;border-radius:8px;color:#e4e9f4;font-size:11px;font-weight:600;white-space:nowrap}
+.nav-link>span:first-child{width:20px;text-align:center;font-size:15px}
+.nav-link:hover,.nav-link.active{background:#ffffff17;color:#fff}
+.nav-link.active{box-shadow:inset 3px 0 var(--purple)}
+.work-tag{margin-left:auto;padding:3px 5px;background:#ffffff15;color:#b8c3d9;border-radius:4px;font-size:7px;font-weight:800}
+.sidebar.collapsed .nav-heading,.sidebar.collapsed .nav-label,.sidebar.collapsed .work-tag{display:none}
+.sidebar.collapsed .nav-link{justify-content:center;padding:10px 4px}
+.sidebar.collapsed .collapse-btn{margin:auto}
+.mobile-overlay{display:none}
+.main{flex:1;min-width:0;max-width:1600px;margin:0 auto;padding:25px clamp(15px,2.6vw,36px) 35px}
+.breadcrumb{font-size:10px;color:#8490a9;margin-bottom:16px}
+.breadcrumb b{color:var(--purple-dark)}
+.page-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:17px}
+.eyebrow{font-size:9px;color:#7b86a0;font-weight:850;letter-spacing:1.1px;text-transform:uppercase}
+.page-heading h1{font-size:29px;letter-spacing:-.8px;margin:5px 0;color:#10173e}
+.page-heading p{font-size:11px;color:#697899;line-height:1.5}
+.edition{font-size:9px;font-weight:850;letter-spacing:.7px;padding:9px 12px;border-radius:7px;background:#f1e6f8;color:var(--purple-dark);white-space:nowrap}
+.hero{position:relative;overflow:hidden;background:linear-gradient(110deg,#172849,#263d68);color:#fff;border-radius:13px;padding:28px 27px;margin-bottom:15px}
+.hero:after{content:"∑";position:absolute;right:35px;top:50%;transform:translateY(-50%);font-size:145px;font-weight:900;color:#ffffff0c}
+.hero small{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:#d9b9ed;font-weight:850}
+.hero h2{font-size:25px;margin:8px 0 7px;letter-spacing:-.5px;max-width:650px}
+.hero p{font-size:11px;color:#d3dced;max-width:650px;line-height:1.7}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.hero-btn{padding:10px 14px;border-radius:7px;font-size:10px;font-weight:800;background:#fff;color:#25395e}
+.hero-btn.alt{background:#ffffff19;border:1px solid #ffffff50;color:white}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:15px 0 25px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:9px;padding:13px 15px}
+.stat strong{display:block;font-size:22px;color:var(--purple-dark)}
+.stat span{display:block;font-size:9px;color:var(--muted);margin-top:3px}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:25px 0 11px}
+.section-title h2{font-size:16px;letter-spacing:-.2px}
+.section-title p{font-size:10px;color:var(--muted);line-height:1.5;margin-top:4px}
+.section-tag{font-size:8px;font-weight:850;letter-spacing:.8px;color:var(--purple-dark);background:#f1e6f8;border-radius:5px;padding:6px 8px;white-space:nowrap}
+.intro-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.info-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px}
+.info-icon{width:34px;height:34px;border-radius:9px;background:#f3e9fa;color:var(--purple-dark);display:grid;place-items:center;font-size:18px;margin-bottom:10px}
+.info-card h3{font-size:12px;margin-bottom:6px}
+.info-card p{font-size:10px;color:var(--muted);line-height:1.6}
+.info-card a{display:inline-block;margin-top:9px;color:var(--purple-dark);font-size:9px;font-weight:800}
+.notice{background:#fff9e9;border:1px solid #f1e1b7;color:#775b20;border-radius:8px;padding:12px 14px;font-size:10px;line-height:1.6;margin:12px 0}
+.notice strong{color:#674b12}
+.pill-row{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 13px}
+.pill{border:1px solid #e4e5ed;background:#fff;color:#65718c;border-radius:20px;padding:8px 12px;font-size:9px;font-weight:750}
+.pill.active,.pill:hover{background:#f2e7f8;border-color:#d7b4e8;color:var(--purple-dark)}
+.olympiad-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.olympiad-card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.oly-top{display:flex;align-items:center;gap:12px;padding:14px 14px 10px}
+.logo-box{width:55px;height:55px;flex-shrink:0;background:#faf9fc;border:1px solid #ececf2;border-radius:9px;display:grid;place-items:center;overflow:hidden}
+.logo-box img{width:100%;height:100%;object-fit:contain;padding:5px}
+.logo-placeholder{font-size:18px;font-weight:900;color:var(--purple-dark)}
+.oly-name{min-width:0}
+.oly-name h3{font-size:12px;line-height:1.3}
+.oly-name span{display:block;font-size:9px;color:var(--muted);margin-top:4px}
+.oly-body{padding:0 14px 13px;flex:1}
+.oly-body p{font-size:10px;color:#697692;line-height:1.55}
+.oly-meta{display:flex;gap:5px;flex-wrap:wrap;margin:9px 0}
+.tag{font-size:8px;font-weight:800;padding:4px 6px;border-radius:4px;background:#f1f3f8;color:#62708c}
+.oly-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.small-btn{border:1px solid #e3e5ed;background:#fff;color:#596580;border-radius:6px;padding:7px 9px;font-size:8px;font-weight:800}
+.small-btn.primary{background:var(--purple);border-color:var(--purple);color:#fff}
+.small-btn:hover{filter:brightness(.96)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.step{background:#fff;border:1px solid var(--line);border-radius:9px;padding:13px}
+.step-num{width:24px;height:24px;border-radius:50%;background:#f1e6f8;color:var(--purple-dark);font-weight:900;display:grid;place-items:center;font-size:10px;margin-bottom:9px}
+.step h3{font-size:10px;margin-bottom:5px}
+.step p{font-size:9px;color:var(--muted);line-height:1.5}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.panel-pad{padding:15px}
+.level-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.level{border:1px solid var(--line);border-radius:8px;padding:12px}
+.level strong{display:block;font-size:11px;margin-bottom:5px}
+.level span{font-size:9px;color:var(--muted);line-height:1.5;display:block}
+.vacancy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vacancy{background:#fff;border:1px solid var(--line);border-radius:9px;padding:14px}
+.vacancy h3{font-size:12px;margin-bottom:6px}
+.vacancy p{font-size:10px;color:var(--muted);line-height:1.55}
+.vacancy a{display:inline-block;margin-top:9px;color:var(--purple-dark);font-size:9px;font-weight:850}
+.vacancy-status{display:inline-block;margin-bottom:7px;font-size:8px;font-weight:850;color:#16835f;background:#e7f6ee;padding:4px 6px;border-radius:5px}
+.archive-tools{padding:15px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.archive-filters{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:10px}
+.field label{display:block;font-size:9px;font-weight:800;color:#5e6a86;margin-bottom:6px}
+.field input,.field select{width:100%;height:39px;border:1px solid #e2e5ee;border-radius:7px;background:#fff;padding:0 10px;font-size:10px;color:#34405e;outline:none}
+.field input:focus,.field select:focus{border-color:var(--purple);box-shadow:0 0 0 2px #a241cc18}
+.archive-result{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:13px}
+.archive-item{border:1px solid #ececf2;border-radius:8px;padding:12px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.archive-item h3{font-size:10px;margin-bottom:4px}
+.archive-item p{font-size:9px;color:var(--muted);line-height:1.4}
+.archive-item a{white-space:nowrap;background:#f2e7f8;color:var(--purple-dark);border-radius:6px;padding:8px 10px;font-size:8px;font-weight:850}
+.archive-note{font-size:9px;color:var(--muted);line-height:1.6;margin-top:12px}
+.social-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.social-link{display:flex;align-items:center;justify-content:space-between;padding:11px 12px;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:10px;font-weight:800}
+.social-link span{color:var(--purple-dark);font-size:9px}
+.faq-list{display:grid;gap:7px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.faq-question{width:100%;text-align:left;border:0;background:#fff;padding:13px 14px;display:flex;justify-content:space-between;gap:12px;font-size:10px;font-weight:800;color:#293452}
+.faq-question span{color:var(--purple-dark);font-size:15px}
+.faq-answer{display:none;padding:0 14px 13px;font-size:10px;color:var(--muted);line-height:1.65}
+.faq-item.open .faq-answer{display:block}
+.footer{margin-top:43px;background:#142544;color:#e8eaf3;border-radius:13px;overflow:hidden}
+.footer-main{padding:32px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:28px}
+.footer-brand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.footer-logo{width:42px;height:42px;object-fit:contain;border-radius:50%;background:#fff}
+.footer-brand strong{font-size:12px;line-height:1.3}
+.footer-description{max-width:270px;color:#b4bfd3;font-size:10px;line-height:1.65}
+.footer-column h3{font-size:11px;margin-bottom:11px;color:#fff}
+.footer-column a{display:block;color:#b9c4d9;font-size:10px;margin:8px 0}
+.footer-column a:hover{color:#fff}
+.footer-bottom{border-top:1px solid #ffffff1c;padding:14px 30px;display:flex;justify-content:space-between;gap:12px;color:#aab6cc;font-size:9px}
+.footer-bottom strong{color:#fff}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#101a3d9c;z-index:300;padding:20px;align-items:center;justify-content:center}
+.modal-backdrop.show{display:flex}
+.modal{background:#fff;border-radius:12px;width:min(620px,100%);max-height:85vh;overflow:auto;box-shadow:0 20px 60px #101a3d45}
+.modal-head{padding:17px 19px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.modal-head h2{font-size:15px}
+.modal-close{border:0;background:#f2f2f6;border-radius:7px;width:30px;height:30px;font-size:18px;color:#596580}
+.modal-body{padding:18px;font-size:11px;line-height:1.7;color:#5d6983}
+.modal-body p{margin-bottom:10px}
+.modal-body a{color:var(--purple-dark);font-weight:800}
+@media(max-width:1100px){
+ .top-links{display:none}.olympiad-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .footer-main{grid-template-columns:1fr 1fr}
+ .archive-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .social-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .topbar{min-height:68px;padding:0 12px;gap:10px}
+ .mobile-toggle{display:grid;place-items:center}
+ .brand{min-width:auto;gap:7px}.brand img{width:39px;height:39px}.brand-name{font-size:12px}
+ .search-box{height:39px;padding:0 10px}.search-box input{font-size:11px}
+ .header-actions{display:none}
+ .layout{min-height:calc(100vh - 68px)}
+ .sidebar{position:fixed;top:68px;left:0;bottom:0;width:min(83vw,310px);height:auto;transform:translateX(-105%);transition:transform .3s;box-shadow:10px 0 30px #101a3d30}
+ .sidebar.open{transform:translateX(0)}
+ .collapse-btn{display:none}
+ .mobile-overlay.show{display:block;position:fixed;inset:68px 0 0;background:#101a3d75;z-index:80}
+ .main{padding:20px 13px 30px}
+ .page-heading h1{font-size:25px}
+ .hero{padding:21px}.hero h2{font-size:21px}.hero:after{font-size:90px;right:10px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .intro-grid{grid-template-columns:1fr}
+ .olympiad-grid{grid-template-columns:1fr 1fr}
+ .steps{grid-template-columns:1fr 1fr}
+ .level-grid{grid-template-columns:1fr 1fr}
+ .vacancy-grid{grid-template-columns:1fr}
+ .archive-result{grid-template-columns:1fr}
+ .footer-main{padding:24px 19px;gap:23px}
+ .footer-bottom{padding:15px 19px;flex-direction:column}
+}
+@media(max-width:390px){
+ .brand-name{display:none}
+ .olympiad-grid{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr}
+ .archive-filters{grid-template-columns:1fr}
+ .social-grid{grid-template-columns:1fr 1fr}
+ .page-heading h1{font-size:22px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+<button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu">☰</button>
+<a href="index.html" class="brand"><img class="brand-logo" alt="Instituto Fibonacci"><span class="brand-name">Instituto<br>Fibonacci</span></a>
+<div class="search-area">
+ <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar no portal..." autocomplete="off"></div>
+ <div class="search-results" id="searchResults"></div>
+</div>
+<nav class="top-links">
+<a href="biblioteca-digital.html">Biblioteca Digital</a>
+<a href="guia-olimpico.html">Guia Olímpico</a>
+<a href="trilha-universitaria.html">Trilha Universitária</a>
+<a href="calendario.html">Calendário</a>
+</nav>
+<div class="header-actions">
+<button class="header-icon" aria-label="Notificações">♧</button>
+<div class="account-menu">
+ <button class="profile-selector" id="profileSelector"><span>Estudante</span> ▾</button>
+ <div class="account-dropdown" id="accountDropdown">
+  <div class="account-heading"><b>Alternar ambiente</b><br><small>Selecione o perfil que deseja acessar.</small></div>
+  <a class="account-option" href="portal-educador.html">♧ &nbsp; Educador</a>
+ </div>
+</div>
+<a href="perfil.html" class="profile-avatar">A</a>
+</div>
+</header>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<button class="collapse-btn" id="collapseBtn" aria-label="Recolher menu">‹</button>
+<div class="nav-heading">Portal</div>
+<a href="index.html" class="nav-link"><span>⌂</span><span class="nav-label">Dashboard</span></a>
+<div class="nav-heading">Minha jornada</div>
+<a href="minhas-olimpiadas.html" class="nav-link"><span>🏅</span><span class="nav-label">Minhas Olimpíadas</span></a>
+<a href="meus-cursos.html" class="nav-link"><span>▤</span><span class="nav-label">Meus Cursos</span></a>
+<a href="certificados.html" class="nav-link"><span>♧</span><span class="nav-label">Certificados</span></a>
+<a href="resultados.html" class="nav-link"><span>▥</span><span class="nav-label">Resultados</span></a>
+<a href="minhas-provas.html" class="nav-link"><span>▧</span><span class="nav-label">Minhas Provas</span></a>
+<div class="nav-heading">Acervo acadêmico</div>
+<a href="biblioteca-digital.html" class="nav-link"><span>▣</span><span class="nav-label">Biblioteca Digital</span></a>
+<a href="guia-olimpico.html" class="nav-link active"><span>♜</span><span class="nav-label">Guia Olímpico</span></a>
+<a href="simulados.html" class="nav-link"><span>✎</span><span class="nav-label">Simulados</span><span class="work-tag">EM OBRAS</span></a>
+<a href="banco-de-provas.html" class="nav-link"><span>▤</span><span class="nav-label">Banco de Provas</span><span class="work-tag">EM OBRAS</span></a>
+<a href="banco-de-questoes.html" class="nav-link"><span>☷</span><span class="nav-label">Banco de Questões</span></a>
+<a href="trilha-universitaria.html" class="nav-link"><span>⌖</span><span class="nav-label">Trilha Universitária</span><span class="work-tag">EM OBRAS</span></a>
+<a href="calendario.html" class="nav-link"><span>▦</span><span class="nav-label">Calendário</span></a>
+<a href="videoaulas.html" class="nav-link"><span>▷</span><span class="nav-label">Videoaulas</span><span class="work-tag">EM OBRAS</span></a>
+<div class="nav-heading">Conta</div>
+<a href="perfil.html" class="nav-link"><span>♙</span><span class="nav-label">Meu Perfil</span></a>
+<a href="configuracoes.html" class="nav-link"><span>⚙</span><span class="nav-label">Configurações</span></a>
+<a href="suporte.html" class="nav-link"><span>?</span><span class="nav-label">Suporte</span></a>
+</aside>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<main class="main">
+<div class="breadcrumb">Portal / Acervo acadêmico / <b>Guia Olímpico</b></div>
+
+<section class="page-heading">
+ <div><div class="eyebrow">Conhecimento, ciência e oportunidades</div><h1>Guia Olímpico</h1><p>Descubra competições, entenda como participar e encontre materiais para sua preparação.</p></div>
+ <span class="edition">GUIA DO ESTUDANTE</span>
+</section>
+
+<section class="hero">
+ <small>Seu ponto de partida no universo olímpico</small>
+ <h2>Aprender mais. Pensar melhor. Ir além.</h2>
+ <p>As olimpíadas científicas aproximam estudantes de desafios acadêmicos, novas áreas do conhecimento e oportunidades. Aqui você encontra um caminho para conhecer competições, organizar seus estudos e explorar provas anteriores.</p>
+ <div class="hero-actions">
+  <a class="hero-btn" href="#competicoes">Explorar competições ↓</a>
+  <a class="hero-btn alt" href="#acervo">Acessar provas anteriores</a>
+ </div>
+</section>
+
+<section class="stats">
+ <div class="stat"><strong>9+</strong><span>áreas e modalidades exploradas</span></div>
+ <div class="stat"><strong>15+</strong><span>competições para conhecer</span></div>
+ <div class="stat"><strong>8</strong><span>acervos oficiais em destaque</span></div>
+ <div class="stat"><strong>2027</strong><span>planejamento e oportunidades</span></div>
+</section>
+
+<div class="section-title"><div><h2>O que são olimpíadas científicas?</h2><p>Competições acadêmicas que estimulam o conhecimento para além do conteúdo escolar.</p></div><span class="section-tag">ENTENDA</span></div>
+<section class="intro-grid">
+ <article class="info-card"><div class="info-icon">∑</div><h3>Desafios de conhecimento</h3><p>São competições em que estudantes resolvem questões, problemas ou tarefas relacionadas a uma ou mais áreas. O nível de aprofundamento varia conforme a organização e a etapa.</p></article>
+ <article class="info-card"><div class="info-icon">♜</div><h3>Desenvolvimento acadêmico</h3><p>Participar pode ampliar repertório, desenvolver raciocínio, criatividade, autonomia, persistência e capacidade de resolver problemas complexos.</p></article>
+ <article class="info-card"><div class="info-icon">✦</div><h3>Reconhecimento e oportunidades</h3><p>Algumas competições oferecem medalhas, certificados, convites para treinamentos e seletivas. Determinadas universidades também possuem processos específicos para medalhistas.</p></article>
+</section>
+
+<div class="notice"><strong>Importante:</strong> nem toda olimpíada funciona da mesma maneira. Algumas são individuais, outras em equipes; algumas têm várias fases, enquanto outras podem ter uma única etapa. Sempre consulte o regulamento da edição vigente.</div>
+
+<div class="section-title" id="como-participar"><div><h2>Como participar?</h2><p>Um roteiro geral para quem está começando.</p></div><span class="section-tag">PASSO A PASSO</span></div>
+<section class="steps">
+ <article class="step"><div class="step-num">1</div><h3>Escolha uma área</h3><p>Comece por um assunto que desperte seu interesse: Matemática, Física, Química, Biologia, História, Computação ou outro.</p></article>
+ <article class="step"><div class="step-num">2</div><h3>Confira seu nível</h3><p>Veja se a competição aceita seu ano escolar, idade e modalidade. Os níveis mudam de uma olimpíada para outra.</p></article>
+ <article class="step"><div class="step-num">3</div><h3>Faça sua inscrição</h3><p>Algumas inscrições são feitas pela escola e outras permitem cadastro individual. Confirme o procedimento oficial.</p></article>
+ <article class="step"><div class="step-num">4</div><h3>Prepare-se</h3><p>Estude os conteúdos, resolva provas anteriores e pratique questões de dificuldade progressiva.</p></article>
+ <article class="step"><div class="step-num">5</div><h3>Participe e evolua</h3><p>Acompanhe as etapas, resultados e certificados. Use cada experiência para identificar o que precisa melhorar.</p></article>
+</section>
+
+<div class="section-title"><div><h2>Conheça os níveis</h2><p>As divisões abaixo são referências gerais. Cada competição possui sua própria classificação.</p></div></div>
+<section class="panel panel-pad">
+ <div class="level-grid">
+  <div class="level"><strong>Ensino Fundamental</strong><span>Competições introdutórias e níveis destinados aos anos finais ou iniciais, conforme o regulamento.</span></div>
+  <div class="level"><strong>Ensino Médio</strong><span>Em muitas competições, há divisões para 1º, 2º e 3º ano ou níveis que agrupam essas séries.</span></div>
+  <div class="level"><strong>Ensino Técnico</strong><span>Algumas olimpíadas possuem categoria específica para estudantes de cursos técnicos.</span></div>
+  <div class="level"><strong>Universitário</strong><span>Certas competições mantêm níveis próprios para estudantes de graduação.</span></div>
+ </div>
+</section>
+
+<div class="section-title" id="competicoes"><div><h2>Competições em destaque</h2><p>Explore olimpíadas nacionais de diferentes áreas do conhecimento.</p></div><span class="section-tag">CATÁLOGO</span></div>
+<div class="pill-row" id="areaFilters">
+ <button class="pill active" data-area="Todas">Todas</button>
+ <button class="pill" data-area="Matemática">Matemática</button>
+ <button class="pill" data-area="Física">Física</button>
+ <button class="pill" data-area="Química">Química</button>
+ <button class="pill" data-area="Biologia">Biologia</button>
+ <button class="pill" data-area="Astronomia">Astronomia</button>
+ <button class="pill" data-area="Computação">Computação</button>
+ <button class="pill" data-area="Humanas">Humanas</button>
+ <button class="pill" data-area="Multidisciplinar">Multidisciplinar</button>
+</div>
+<section class="olympiad-grid" id="olympiadGrid"></section>
+
+<div class="section-title"><div><h2>Como funcionam as etapas?</h2><p>Um exemplo de estrutura comum, não uma regra universal.</p></div></div>
+<section class="intro-grid">
+ <article class="info-card"><div class="info-icon">01</div><h3>Primeira fase</h3><p>Etapa inicial de seleção ou classificação. Pode ocorrer na escola, em ambiente virtual ou em local definido pela organização.</p></article>
+ <article class="info-card"><div class="info-icon">02</div><h3>Fases seguintes</h3><p>Os estudantes classificados avançam para etapas com novos desafios. O formato pode mudar: questões objetivas, discursivas, práticas ou projetos.</p></article>
+ <article class="info-card"><div class="info-icon">03</div><h3>Premiação</h3><p>Os resultados podem reconhecer estudantes com medalhas, menções honrosas, certificados ou convites para atividades posteriores.</p></article>
+</section>
+
+<div class="section-title"><div><h2>Medalhas, certificados e seletivas</h2><p>O reconhecimento pode abrir portas, mas não é automático.</p></div></div>
+<section class="panel panel-pad">
+ <div class="intro-grid">
+  <div><h3 style="font-size:12px;margin-bottom:6px">Medalhas</h3><p style="font-size:10px;color:var(--muted);line-height:1.6">Ouro, prata e bronze são distinções comuns, mas cada competição define seus critérios, faixas de premiação e eventuais menções honrosas.</p></div>
+  <div><h3 style="font-size:12px;margin-bottom:6px">Seletivas internacionais</h3><p style="font-size:10px;color:var(--muted);line-height:1.6">Algumas competições nacionais integram processos de seleção para representar o Brasil em eventos internacionais. O desempenho e os critérios variam.</p></div>
+  <div><h3 style="font-size:12px;margin-bottom:6px">Treinamentos</h3><p style="font-size:10px;color:var(--muted);line-height:1.6">Estudantes com bom desempenho podem ser convidados para cursos, encontros, treinamentos ou processos de preparação avançada.</p></div>
+ </div>
+</section>
+
+<div class="section-title" id="vagas-olimpicas"><div><h2>Olimpíadas e ingresso universitário</h2><p>Vagas olímpicas: uma oportunidade que merece atenção.</p></div><span class="section-tag">ENSINO SUPERIOR</span></div>
+<section class="hero" style="background:linear-gradient(110deg,#1b3155,#31517c);padding:21px 23px">
+ <small>Uma possibilidade de ingresso</small>
+ <h2 style="font-size:20px">Sua trajetória olímpica também pode contar no ingresso à universidade.</h2>
+ <p>Algumas instituições oferecem processos seletivos específicos para estudantes premiados em olimpíadas do conhecimento. As regras são próprias de cada universidade e podem mudar a cada edição.</p>
+</section>
+<section class="vacancy-grid">
+ <article class="vacancy"><span class="vacancy-status">Edital 2027 publicado</span><h3>UNICAMP — Vagas Olímpicas</h3><p>Processo de ingresso com vagas destinadas a estudantes com premiações em competições previstas no edital. O documento define cursos, competições aceitas e critérios.</p><a href="https://www.comvest.unicamp.br/ingresso-2027/vagas-olimpicas-2027/" target="_blank" rel="noopener">Consultar edital oficial ↗</a></article>
+ <article class="vacancy"><span class="vacancy-status">Edital 2027 publicado</span><h3>UNESP — Olimpíadas Científicas</h3><p>Processo específico com vagas adicionais. A aceitação das premiações depende da competição, do curso e das regras do edital.</p><a href="https://www.vunesp.com.br/VNSP2606" target="_blank" rel="noopener">Consultar processo oficial ↗</a></article>
+ <article class="vacancy"><span class="vacancy-status">Processo 2027 publicado</span><h3>UFMS — Olimpíadas do Conhecimento</h3><p>Processo seletivo para ingresso em cursos de graduação. Confira a lista de competições, pontuação e requisitos no edital.</p><a href="https://ingresso.ufms.br/" target="_blank" rel="noopener">Portal de ingresso ↗</a></article>
+ <article class="vacancy"><span class="vacancy-status">Processo 2027 publicado</span><h3>UFCG — Vagas Olímpicas</h3><p>Processo com vagas distribuídas por campi e cursos. A elegibilidade depende das premiações e condições estabelecidas no edital.</p><a href="https://comprov.ufcg.edu.br/" target="_blank" rel="noopener">Consultar processo oficial ↗</a></article>
+ <article class="vacancy"><span class="vacancy-status">Consultar edição vigente</span><h3>USP — Vagas Olímpicas</h3><p>Modalidade de ingresso por olimpíadas, com critérios, competições e cursos definidos pela regulamentação da edição.</p><a href="https://www.fuvest.br/olimpiadas/" target="_blank" rel="noopener">Consultar FUVEST ↗</a></article>
+ <article class="vacancy"><span class="vacancy-status">Consultar nova edição</span><h3>UFABC — Vagas Olímpicas</h3><p>Acompanhe a página institucional e confirme a existência de edital vigente, as premiações aceitas e os cursos participantes.</p><a href="https://prograd.ufabc.edu.br/vagas-olimpicas-principal" target="_blank" rel="noopener">Consultar PROGRAD ↗</a></article>
+</section>
+<div class="notice"><strong>Atenção:</strong> uma medalha não garante vaga universitária. Verifique se a competição aparece no edital, se o ano da premiação é aceito, qual curso oferece a vaga e quais documentos e prazos são exigidos. Não presuma que uma universidade aceita todas as olimpíadas.</div>
+
+<div class="section-title" id="acervo"><div><h2>Acervo de provas anteriores</h2><p>Encontre cadernos de questões para treinar por competição, edição e nível.</p></div><span class="section-tag">PROVAS OFICIAIS</span></div>
+<section class="archive-tools">
+ <div class="archive-filters">
+  <div class="field"><label for="archiveSearch">Buscar competição</label><input id="archiveSearch" placeholder="Ex.: OBMEP, OBA, OBI..."></div>
+  <div class="field"><label for="archiveArea">Área</label><select id="archiveArea"><option value="">Todas as áreas</option><option>Matemática</option><option>Física</option><option>Química</option><option>Biologia</option><option>Astronomia</option><option>Computação</option><option>Humanas</option><option>Multidisciplinar</option></select></div>
+  <div class="field"><label for="archiveLevel">Nível desejado</label><select id="archiveLevel"><option>Ensino Médio</option><option>Todos os níveis</option><option>Ensino Fundamental</option><option>1º ano do Ensino Médio</option><option>2º ano do Ensino Médio</option><option>3º ano do Ensino Médio</option><option>Universitário</option></select></div>
+  <div class="field"><label for="archiveYear">Edição</label><select id="archiveYear"><option value="">Todas as edições</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option></select></div>
+ </div>
+ <div class="archive-result" id="archiveResults"></div>
+ <p class="archive-note">Os botões abrem os acervos oficiais das organizações. Dentro deles, selecione o ano, nível, modalidade e fase disponíveis. Quando houver escolha, priorize o caderno de questões da primeira fase e o nível correspondente ao seu ano escolar. Alguns sites disponibilizam gabaritos na mesma página; confira o nome do arquivo antes de baixar.</p>
+</section>
+
+<div class="section-title"><div><h2>Materiais para estudar</h2><p>Use o portal para organizar sua preparação.</p></div></div>
+<section class="intro-grid">
+ <article class="info-card"><div class="info-icon">▣</div><h3>Biblioteca Digital</h3><p>Guias, e-books, materiais de aprofundamento e conteúdos para sua formação acadêmica.</p><a href="biblioteca-digital.html">Abrir Biblioteca Digital →</a></article>
+ <article class="info-card"><div class="info-icon">▤</div><h3>Banco de Provas</h3><p>Consulte a área de provas do portal para organizar cadernos, edições e exercícios de treinamento.</p><a href="banco-de-provas.html">Abrir Banco de Provas →</a></article>
+ <article class="info-card"><div class="info-icon">▦</div><h3>Calendário 2027</h3><p>Acompanhe inscrições, etapas, prazos, resultados e oportunidades de ingresso universitário.</p><a href="calendario.html">Abrir Calendário →</a></article>
+</section>
+
+<div class="section-title"><div><h2>Sites e canais oficiais</h2><p>Consulte as organizações responsáveis pelas competições.</p></div></div>
+<div class="social-grid">
+ <a class="social-link" href="https://www.obmep.org.br/" target="_blank" rel="noopener">OBMEP <span>Site oficial ↗</span></a>
+ <a class="social-link" href="https://www.obm.org.br/" target="_blank" rel="noopener">OBM <span>Site oficial ↗</span></a>
+ <a class="social-link" href="https://www.oba.org.br/" target="_blank" rel="noopener">OBA <span>Site oficial ↗</span></a>
+ <a class="social-link" href="https://www.cangurudematematicabrasil.com.br/" target="_blank" rel="noopener">Canguru <span>Site oficial ↗</span></a>
+ <a class="social-link" href="https://www.sbfisica.org.br/v1/olimpiada/" target="_blank" rel="noopener">OBF <span>Site oficial ↗</span></a>
+ <a class="social-link" href="https://www.obquimica.org/" target="_blank" rel="noopener">OBQ <span>Site oficial ↗</span></a>
+ <a class="social-link" href="https://olimpiada.ic.unicamp.br/" target="_blank" rel="noopener">OBI <span>Site oficial ↗</span></a>
+ <a class="social-link" href="https://www.onciencias.org/" target="_blank" rel="noopener">ONC <span>Site oficial ↗</span></a>
+ <a class="social-link" href="https://www.olimpiadadehistoria.com.br/" target="_blank" rel="noopener">ONHB <span>Site oficial ↗</span></a>
+ <a class="social-link" href="https://obr.robocup.org.br/" target="_blank" rel="noopener">OBR <span>Site oficial ↗</span></a>
+ <a class="social-link" href="https://www.sab-astro.org.br/" target="_blank" rel="noopener">Sociedade Astronômica Brasileira <span>Site ↗</span></a>
+ <a class="social-link" href="https://www.sbfisica.org.br/" target="_blank" rel="noopener">Sociedade Brasileira de Física <span>Site ↗</span></a>
+</div>
+
+<div class="section-title"><div><h2>Perguntas frequentes</h2><p>Respostas rápidas para quem está começando.</p></div></div>
+<section class="faq-list">
+ <article class="faq-item"><button class="faq-question">Preciso ser medalhista para participar de uma olimpíada? <span>+</span></button><div class="faq-answer">Não. Em geral, as competições são abertas aos estudantes que atendem aos critérios de inscrição. A medalha é uma possibilidade de reconhecimento pelo desempenho, não um requisito para participar.</div></article>
+ <article class="faq-item"><button class="faq-question">Posso participar de mais de uma olimpíada? <span>+</span></button><div class="faq-answer">Sim, desde que você cumpra as regras de cada competição e consiga conciliar os cronogramas. Organize as datas de inscrição, provas e etapas para evitar conflitos.</div></article>
+ <article class="faq-item"><button class="faq-question">Preciso pagar para participar? <span>+</span></button><div class="faq-answer">Depende da competição. Algumas são gratuitas para o estudante ou para a escola; outras podem ter taxas, custos de aplicação ou regras específicas. Consulte sempre o regulamento.</div></article>
+ <article class="faq-item"><button class="faq-question">Como sei qual nível devo fazer? <span>+</span></button><div class="faq-answer">Confira o regulamento da edição. O nível pode depender do ano escolar, idade, modalidade ou série cursada. Não utilize automaticamente a divisão de outra olimpíada como referência.</div></article>
+ <article class="faq-item"><button class="faq-question">Uma medalha pode garantir minha entrada na universidade? <span>+</span></button><div class="faq-answer">Não automaticamente. Algumas universidades oferecem processos específicos para premiados, mas cada edital define competições aceitas, anos válidos, cursos, quantidade de vagas e critérios de classificação.</div></article>
+ <article class="faq-item"><button class="faq-question">Onde encontro provas de anos anteriores? <span>+</span></button><div class="faq-answer">Use o acervo desta página. Os links direcionam às páginas oficiais das competições, onde você poderá escolher a edição, nível, modalidade e fase disponíveis.</div></article>
+ <article class="faq-item"><button class="faq-question">O que devo estudar primeiro? <span>+</span></button><div class="faq-answer">Comece pelo conteúdo programático e por provas anteriores do seu nível. Resolva questões sem consultar a solução, corrija seus erros e registre os assuntos que precisam de revisão.</div></article>
+</section>
+
+<footer class="footer">
+ <div class="footer-main">
+  <div>
+   <div class="footer-brand"><img class="footer-logo brand-logo" alt="Instituto Fibonacci"><strong>Instituto de Matemática<br>Fibonacci</strong></div>
+   <p class="footer-description">Educação matemática como instrumento de transformação social. Conhecimento, oportunidades e desenvolvimento acadêmico para estudantes de todo o Brasil.</p>
+  </div>
+  <div class="footer-column"><h3>Portal do Aluno</h3><a href="index.html">Dashboard</a><a href="minhas-olimpiadas.html">Minhas Olimpíadas</a><a href="meus-cursos.html">Meus Cursos</a><a href="certificados.html">Certificados</a><a href="resultados.html">Resultados</a><a href="minhas-provas.html">Minhas Provas</a></div>
+  <div class="footer-column"><h3>Acervo Acadêmico</h3><a href="biblioteca-digital.html">Biblioteca Digital</a><a href="guia-olimpico.html">Guia Olímpico</a><a href="simulados.html">Simulados</a><a href="banco-de-provas.html">Banco de Provas</a><a href="banco-de-questoes.html">Banco de Questões</a><a href="trilha-universitaria.html">Trilha Universitária</a><a href="calendario.html">Calendário</a></div>
+  <div class="footer-column"><h3>Institucional</h3><a href="https://fibonacci.guisites.com.br/" target="_blank" rel="noopener">Site institucional</a><a href="https://www.instagram.com/institutofibonacci_/" target="_blank" rel="noopener">@institutofibonacci_</a><a href="https://wa.me/5512996745177" target="_blank" rel="noopener">(12) 99674-5177 · WhatsApp</a><a href="suporte.html">Suporte</a><a href="configuracoes.html">Configurações</a></div>
+ </div>
+ <div class="footer-bottom"><span>© <strong id="year"></strong> Instituto Fibonacci. Todos os direitos reservados.</span><span>Portal do Aluno · Educação que transforma.</span></div>
+</footer>
+</main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+ <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-head"><h2 id="modalTitle">Competição</h2><button class="modal-close" id="modalClose" aria-label="Fechar">×</button></div>
+  <div class="modal-body" id="modalBody"></div>
+ </section>
+</div>
+
+<script>
+document.querySelectorAll(".brand-logo").forEach(img=>img.src=LOGO_SRC);
+document.getElementById("year").textContent=new Date().getFullYear();
+
+const sidebar=document.getElementById("sidebar");
+const overlay=document.getElementById("mobileOverlay");
+document.getElementById("mobileToggle").addEventListener("click",()=>{
+ sidebar.classList.toggle("open");overlay.classList.toggle("show");
+});
+overlay.addEventListener("click",()=>{
+ sidebar.classList.remove("open");overlay.classList.remove("show");
+});
+document.getElementById("collapseBtn").addEventListener("click",()=>{
+ if(innerWidth>760){
+  sidebar.classList.toggle("collapsed");
+  document.getElementById("collapseBtn").textContent=sidebar.classList.contains("collapsed")?"›":"‹";
+ }
+});
+document.getElementById("profileSelector").addEventListener("click",()=>{
+ document.getElementById("accountDropdown").classList.toggle("show");
+});
+
+const olympiads=[
+ {name:"OBMEP",full:"Olimpíada Brasileira de Matemática das Escolas Públicas",area:"Matemática",desc:"Competição nacional de Matemática voltada a estudantes da educação básica. Possui fases classificatórias e níveis organizados por escolaridade.",levels:"Níveis conforme série e regulamento da edição.",site:"https://www.obmep.org.br/",archive:"https://www.obmep.org.br/provas.htm",instagram:"https://www.google.com/search?q=OBMEP+Instagram+oficial",logo:"https://www.google.com/search?tbm=isch&q=logo+OBMEP+oficial",how:"A participação ocorre por meio da escola, conforme regras da edição. A primeira fase seleciona estudantes para a etapa seguinte. Consulte o regulamento anual para confirmar níveis, inscrição e calendário."},
+ {name:"OBM",full:"Olimpíada Brasileira de Matemática",area:"Matemática",desc:"Competição de aprofundamento matemático, com níveis escolares e universitário. Também integra processos de preparação e seleção para competições internacionais.",levels:"Níveis 1, 2, 3 e Universitário, conforme edição.",site:"https://www.obm.org.br/",archive:"https://www.obm.org.br/como-se-preparar/provas-e-gabaritos/",instagram:"https://www.google.com/search?q=OBM+Olimp%C3%ADada+Brasileira+de+Matem%C3%A1tica+Instagram",logo:"https://www.google.com/search?tbm=isch&q=logo+Olimp%C3%ADada+Brasileira+de+Matem%C3%A1tica+OBM",how:"A estrutura pode variar conforme nível e edição. A OBM possui provas anteriores e pode integrar processos de seleção para equipes brasileiras em competições internacionais."},
+ {name:"Canguru de Matemática",full:"Concurso Canguru de Matemática Brasil",area:"Matemática",desc:"Concurso internacional de Matemática com questões de raciocínio, lógica, interpretação e resolução de problemas.",levels:"P, E, B, C, J e S. No Ensino Médio, os níveis J e S atendem respectivamente ao 1º/2º e ao 3º ano.",site:"https://www.cangurudematematicabrasil.com.br/pt-br",archive:"https://www.cangurudematematicabrasil.com.br/pt-br/o-concurso/provas-anteriores",instagram:"https://www.google.com/search?q=Canguru+de+Matem%C3%A1tica+Brasil+Instagram",logo:"https://www.google.com/search?tbm=isch&q=logo+Canguru+de+Matem%C3%A1tica+Brasil",how:"A escola organiza a participação e a aplicação da prova. O concurso utiliza níveis escolares próprios e publica provas anteriores por edição. Confira as regras e o cronograma da edição atual."},
+ {name:"OBF",full:"Olimpíada Brasileira de Física",area:"Física",desc:"Competição que desafia estudantes em conceitos e problemas de Física, com etapas e regras definidas em regulamento.",levels:"Níveis e séries definidos no regulamento da edição.",site:"https://www.sbfisica.org.br/v1/olimpiada/",archive:"https://www.sbfisica.org.br/v1/olimpiada/",instagram:"https://www.google.com/search?q=Olimp%C3%ADada+Brasileira+de+F%C3%ADsica+Instagram",logo:"https://www.google.com/search?tbm=isch&q=logo+Olimp%C3%ADada+Brasileira+de+F%C3%ADsica",how:"A competição possui etapas e critérios de classificação próprios. Consulte a página oficial para verificar inscrições, provas anteriores, regulamento e orientações da escola."},
+ {name:"OBFEP",full:"Olimpíada Brasileira de Física das Escolas Públicas",area:"Física",desc:"Olimpíada voltada à valorização do ensino de Física nas escolas públicas, com provas e categorias definidas pela organização.",levels:"Categorias e séries conforme regulamento.",site:"https://www.sbfisica.org.br/",archive:"https://www.sbfisica.org.br/",instagram:"https://www.google.com/search?q=OBFEP+Instagram+oficial",logo:"https://www.google.com/search?tbm=isch&q=logo+OBFEP",how:"Consulte o regulamento e as orientações oficiais para confirmar público elegível, inscrição, etapas e materiais de preparação."},
+ {name:"OBQ",full:"Olimpíada Brasileira de Química",area:"Química",desc:"Competição de Química que reúne etapas e modalidades, podendo integrar processos de seleção e preparação para olimpíadas internacionais.",levels:"Modalidades e etapas conforme edição e série.",site:"https://www.obquimica.org/",archive:"https://obquimica.org/olimpiada/olimpiada-brasileira-de-quimica",instagram:"https://www.google.com/search?q=Olimp%C3%ADada+Brasileira+de+Qu%C3%ADmica+Instagram",logo:"https://www.google.com/search?tbm=isch&q=logo+Olimp%C3%ADada+Brasileira+de+Qu%C3%ADmica",how:"A OBQ possui diferentes etapas e modalidades. O portal oficial reúne exames e arquivos de edições anteriores. Verifique qual modalidade corresponde ao seu ano escolar."},
+ {name:"OBA",full:"Olimpíada Brasileira de Astronomia e Astronáutica",area:"Astronomia",desc:"Competição que explora Astronomia e Astronáutica, com provas divididas em níveis de acordo com a escolaridade.",levels:"Níveis I, II, III e IV; o nível IV é destinado ao Ensino Médio.",site:"https://www.oba.org.br/",archive:"https://site.oba.org.br/provas-e-gabaritos",instagram:"https://www.google.com/search?q=OBA+Olimp%C3%ADada+Brasileira+de+Astronomia+Instagram",logo:"https://www.google.com/search?tbm=isch&q=logo+OBA+Olimp%C3%ADada+Brasileira+de+Astronomia",how:"A escola realiza a inscrição dos estudantes e organiza a aplicação conforme as regras da edição. O acervo oficial oferece provas e gabaritos por ano e nível."},
+ {name:"OBI",full:"Olimpíada Brasileira de Informática",area:"Computação",desc:"Competição de raciocínio computacional e programação. Possui modalidades com diferentes formatos e níveis.",levels:"Iniciação e Programação. No Ensino Médio, atenção aos níveis 1 e 2; nível Sênior possui regras específicas.",site:"https://olimpiada.ic.unicamp.br/",archive:"https://olimpiada.ic.unicamp.br/passadas/",instagram:"https://www.google.com/search?q=Olimp%C3%ADada+Brasileira+de+Inform%C3%A1tica+Instagram",logo:"https://www.google.com/search?tbm=isch&q=logo+Olimp%C3%ADada+Brasileira+de+Inform%C3%A1tica",how:"As inscrições são realizadas pelas escolas. Na modalidade Iniciação, as tarefas trabalham lógica sem exigir programação; na modalidade Programação, o estudante resolve problemas usando linguagens permitidas."},
+ {name:"ONC",full:"Olimpíada Nacional de Ciências",area:"Multidisciplinar",desc:"Competição interdisciplinar que envolve Física, Química, Biologia, História e Astronomia.",levels:"Níveis definidos por ano escolar. Consulte o regulamento da edição.",site:"https://www.onciencias.org/",archive:"https://antigo.onciencias.org/exames",instagram:"https://www.instagram.com/onciencias/",logo:"https://www.google.com/search?tbm=isch&q=logo+ONC+Olimp%C3%ADada+Nacional+de+Ci%C3%AAncias",how:"A organização publica regulamento, calendário, níveis e etapas. A inscrição é realizada pela escola ou conforme procedimento da edição."},
+ {name:"ONHB",full:"Olimpíada Nacional em História do Brasil",area:"Humanas",desc:"Competição de História desenvolvida pela Unicamp. Trabalha interpretação de documentos, fontes históricas, pesquisa e discussão em equipe.",levels:"Participação em equipes, conforme regras da edição.",site:"https://www.olimpiadadehistoria.com.br/",archive:"https://www.olimpiadadehistoria.com.br/paginas",instagram:"https://www.google.com/search?q=ONHB+Olimp%C3%ADada+Nacional+em+Hist%C3%B3ria+Instagram",logo:"https://www.google.com/search?tbm=isch&q=logo+ONHB+Olimp%C3%ADada+Nacional+em+Hist%C3%B3ria",how:"A ONHB é realizada em equipes e possui etapas com atividades e questões. Consulte o site para regras de formação, calendário, inscrição e acesso às edições anteriores."},
+ {name:"OBR",full:"Olimpíada Brasileira de Robótica",area:"Computação",desc:"Competição de robótica educacional com modalidades e atividades teóricas e práticas.",levels:"Níveis e modalidades conforme regulamento.",site:"https://obr.robocup.org.br/",archive:"https://obr.robocup.org.br/",instagram:"https://www.google.com/search?q=Olimp%C3%ADada+Brasileira+de+Rob%C3%B3tica+Instagram",logo:"https://www.google.com/search?tbm=isch&q=logo+Olimp%C3%ADada+Brasileira+de+Rob%C3%B3tica",how:"A OBR possui modalidades com diferentes formas de participação. Verifique o regulamento para saber se a escola participa na modalidade teórica, prática ou em ambas."},
+ {name:"Olimpíadas de Biologia",full:"Competições brasileiras de Biologia",area:"Biologia",desc:"Competições e desafios de Biologia que estimulam o estudo dos seres vivos, ecologia, genética, fisiologia e outras áreas.",levels:"Público, séries e etapas variam conforme a competição.",site:"https://olimpiadasdebiologia.butantan.gov.br/",archive:"https://olimpiadasdebiologia.butantan.gov.br/",instagram:"https://www.google.com/search?q=Olimp%C3%ADada+de+Biologia+Brasil+Instagram",logo:"https://www.google.com/search?tbm=isch&q=logo+Olimp%C3%ADada+de+Biologia+Brasil",how:"Consulte a página da organização para verificar a edição vigente, regras de participação, etapas, conteúdo programático e provas disponibilizadas."}
+];
+
+function renderOlympiads(area="Todas"){
+ const list=area==="Todas"?olympiads:olympiads.filter(o=>o.area===area);
+ document.getElementById("olympiadGrid").innerHTML=list.map((o,i)=>`
+ <article class="olympiad-card">
+  <div class="oly-top">
+   <div class="logo-box"><div class="logo-placeholder">${o.name.slice(0,3).toUpperCase()}</div></div>
+   <div class="oly-name"><h3>${o.name}</h3><span>${o.area}</span></div>
+  </div>
+  <div class="oly-body">
+   <p>${o.desc}</p>
+   <div class="oly-meta"><span class="tag">${o.area}</span><span class="tag">Provas anteriores</span></div>
+   <p><strong style="color:#34405e">Níveis:</strong> ${o.levels}</p>
+   <div class="oly-actions">
+    <button class="small-btn primary" data-detail="${i}">Como funciona</button>
+    <a class="small-btn" href="${o.site}" target="_blank" rel="noopener">Site oficial ↗</a>
+    <a class="small-btn" href="${o.archive}" target="_blank" rel="noopener">Provas ↗</a>
+   </div>
+   <div class="oly-actions">
+    <a class="small-btn" href="${o.instagram}" target="_blank" rel="noopener">Instagram / busca ↗</a>
+    <a class="small-btn" href="${o.logo}" target="_blank" rel="noopener">Ver logo ↗</a>
+   </div>
+  </div>
+ </article>`).join("");
+ document.querySelectorAll("[data-detail]").forEach(btn=>btn.addEventListener("click",()=>openDetail(olympiads[Number(btn.dataset.detail)])));
+}
+renderOlympiads();
+
+document.querySelectorAll("#areaFilters .pill").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll("#areaFilters .pill").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");renderOlympiads(btn.dataset.area);
+ });
+});
+
+const modalBackdrop=document.getElementById("modalBackdrop");
+function openDetail(o){
+ document.getElementById("modalTitle").textContent=o.name+" · "+o.full;
+ document.getElementById("modalBody").innerHTML=`
+  <p>${o.desc}</p>
+  <p><strong>Como funciona:</strong> ${o.how}</p>
+  <p><strong>Níveis e público:</strong> ${o.levels}</p>
+  <p><strong>Área:</strong> ${o.area}</p>
+  <p><a href="${o.site}" target="_blank" rel="noopener">Site oficial da competição ↗</a></p>
+  <p><a href="${o.archive}" target="_blank" rel="noopener">Consultar provas e edições anteriores ↗</a></p>
+  <p><a href="${o.logo}" target="_blank" rel="noopener">Pesquisar logotipo no Google Imagens ↗</a></p>
+  <p><a href="${o.instagram}" target="_blank" rel="noopener">Encontrar Instagram oficial ↗</a></p>
+  <p style="font-size:9px;color:#8993a9">Confirme informações, níveis, calendário e regras diretamente com a organização da edição vigente.</p>`;
+ modalBackdrop.classList.add("show");
+}
+function closeModal(){modalBackdrop.classList.remove("show")}
+document.getElementById("modalClose").addEventListener("click",closeModal);
+modalBackdrop.addEventListener("click",e=>{if(e.target===modalBackdrop)closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+
+const archiveData=[
+ {name:"OBMEP",area:"Matemática",years:"2021–2026",level:"Níveis conforme série",url:"https://www.obmep.org.br/provas.htm",detail:"Acesse as provas da 1ª fase e selecione o nível correspondente ao seu ano escolar."},
+ {name:"OBM",area:"Matemática",years:"2021–2026",level:"Níveis 1, 2, 3 e Universitário",url:"https://www.obm.org.br/como-se-preparar/provas-e-gabaritos/",detail:"O acervo reúne provas de edições anteriores por nível. Confira a fase indicada em cada arquivo."},
+ {name:"Canguru",area:"Matemática",years:"2021–2026",level:"J e S no Ensino Médio",url:"https://www.cangurudematematicabrasil.com.br/pt-br/o-concurso/provas-anteriores",detail:"Selecione a edição e o nível J (1º/2º EM) ou S (3º EM)."},
+ {name:"OBA",area:"Astronomia",years:"2021–2026",level:"Nível IV — Ensino Médio",url:"https://site.oba.org.br/provas-e-gabaritos",detail:"O acervo oficial oferece provas e gabaritos por edição e nível. Selecione Nível IV para Ensino Médio."},
+ {name:"OBI",area:"Computação",years:"2021–2025",level:"Programação 1 e 2",url:"https://olimpiada.ic.unicamp.br/passadas/",detail:"Abra a edição desejada e procure Fase 1, Modalidade Programação, Nível 1 ou 2. A modalidade Iniciação é introdutória."},
+ {name:"OBQ",area:"Química",years:"2021–2024",level:"Modalidades conforme edição",url:"https://obquimica.org/olimpiada/olimpiada-brasileira-de-quimica",detail:"A página reúne exames e arquivos de edições anteriores. Verifique modalidade e etapa antes de baixar."},
+ {name:"ONC",area:"Multidisciplinar",years:"2017–2021 e outras edições no acervo",level:"Níveis conforme série",url:"https://antigo.onciencias.org/exames",detail:"O acervo histórico apresenta exames por nível e fase. Consulte também o regulamento vigente para identificar o nível correto."},
+ {name:"ONHB",area:"Humanas",years:"Edições anteriores",level:"Equipes",url:"https://www.olimpiadadehistoria.com.br/paginas",detail:"A página de edições reúne materiais e provas históricas. A estrutura é em equipe e não corresponde a uma prova individual tradicional."},
+ {name:"OBF",area:"Física",years:"Consultar acervo",level:"Níveis conforme edição",url:"https://www.sbfisica.org.br/v1/olimpiada/",detail:"Consulte a área de provas e documentos da organização para localizar os cadernos de cada edição."}
+];
+
+function renderArchives(){
+ const q=document.getElementById("archiveSearch").value.toLowerCase().trim();
+ const area=document.getElementById("archiveArea").value;
+ const level=document.getElementById("archiveLevel").value;
+ const year=document.getElementById("archiveYear").value;
+ const results=archiveData.filter(a=>{
+  const text=(a.name+" "+a.area+" "+a.level+" "+a.detail).toLowerCase();
+  const areaMatch=!area||a.area===area;
+  const yearMatch=!year||a.years.includes(year)||a.years.includes("Consultar")||a.years.includes("Edições");
+  const levelMatch=level==="Todos os níveis"||level==="Ensino Médio"||a.level.toLowerCase().includes(level.toLowerCase())||a.level.includes("série");
+  return (!q||text.includes(q))&&areaMatch&&yearMatch&&levelMatch;
+ });
+ document.getElementById("archiveResults").innerHTML=results.length?results.map(a=>`
+  <article class="archive-item"><div><h3>${a.name} · ${a.years}</h3><p>${a.area} · ${a.level}<br>${a.detail}</p></div><a href="${a.url}" target="_blank" rel="noopener">Abrir acervo ↗</a></article>
+ `).join(""):'<p class="archive-note">Nenhum acervo corresponde aos filtros selecionados. Experimente ampliar sua busca.</p>';
+}
+["archiveSearch","archiveArea","archiveLevel","archiveYear"].forEach(id=>document.getElementById(id).addEventListener("input",renderArchives));
+renderArchives();
+
+document.querySelectorAll(".faq-question").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  const item=btn.closest(".faq-item");item.classList.toggle("open");
+  btn.querySelector("span").textContent=item.classList.contains("open")?"−":"+";
+ });
+});
+
+document.getElementById("searchInput").addEventListener("input",e=>{
+ const v=e.target.value.trim();
+ const box=document.getElementById("searchResults");
+ box.classList.toggle("show",!!v);
+ box.innerHTML=v?`Buscando por <b>${v.replace(/[&<>"']/g,"")}</b>. Use as seções do Guia Olímpico para localizar competições, provas e oportunidades.`:"";
+});
+</script>
+</body>
+</html>
