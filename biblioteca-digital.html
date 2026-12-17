@@ -1,0 +1,930 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biblioteca Digital | Instituto Fibonacci</title>
+
+<script>
+const LOGO_SRC = "logo.jpg";
+</script>
+
+<style>
+:root{
+ --purple:#a241cc;--purple-dark:#76239d;--purple-light:#f5eafa;
+ --navy:#142544;--navy2:#1c3155;--ink:#151b43;--muted:#71809e;
+ --bg:#f6f6fa;--line:#e9eaf1;--white:#fff;
+ --onmat:#2875d7;--onqui:#e5aa22;--onfis:#e34c55;--green:#159b70;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select{font:inherit}a{text-decoration:none;color:inherit}
+svg{display:block;width:21px;height:21px;flex-shrink:0}
+button{cursor:pointer}
+
+/* HOTBAR */
+.topbar{
+ min-height:82px;background:linear-gradient(110deg,#7620a9,#a241cc 55%,#8525bd);
+ display:flex;align-items:center;padding:0 30px;gap:30px;position:sticky;
+ top:0;z-index:100;color:white;box-shadow:0 4px 20px #35144b20;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:235px}
+.brand img{width:53px;height:53px;object-fit:contain;border-radius:50%;background:#fff}
+.brand-name{font-size:17px;font-weight:750;line-height:1.12;letter-spacing:-.4px}
+.search-area{flex:1;max-width:570px;position:relative}
+.search-box{
+ display:flex;align-items:center;gap:12px;height:46px;padding:0 16px;
+ background:#ffffff20;border:1px solid #ffffff38;border-radius:12px;
+}
+.search-box:focus-within{background:white;color:var(--ink)}
+.search-box input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:inherit;font-size:13px}
+.search-box input::placeholder{color:#ffffffd9}
+.search-box:focus-within input::placeholder{color:#8790a5}
+.search-results{
+ display:none;position:absolute;top:54px;left:0;width:100%;background:white;color:var(--ink);
+ border:1px solid var(--line);border-radius:12px;box-shadow:0 15px 40px #101b3b20;overflow:hidden;z-index:150;
+}
+.search-results.show{display:block}
+.search-result{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid #f0f1f5;cursor:pointer}
+.search-result:hover{background:#f8f2fb}
+.search-result-icon{width:33px;height:33px;display:grid;place-items:center;border-radius:9px;background:var(--purple-light);color:var(--purple-dark)}
+.search-result strong{display:block;font-size:13px}
+.search-result small{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.search-empty{padding:18px;font-size:13px;color:var(--muted)}
+.top-links{display:flex;align-items:center;gap:17px;white-space:nowrap}
+.top-links a{font-size:11px;font-weight:700;color:#ffffffeb}
+.top-links a:hover{color:white;text-decoration:underline;text-underline-offset:5px}
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:13px}
+.header-icon{width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:white}
+.header-icon:hover{background:#ffffff20}
+.account-menu{position:relative}
+.profile-selector{
+ display:flex;align-items:center;gap:11px;padding:11px 15px;border:1px solid #ffffff30;
+ border-radius:10px;color:white;background:#ffffff1c;font-size:13px;font-weight:700;
+}
+.profile-selector:hover,.profile-selector.open{background:#ffffff32}
+.profile-selector .chevron{transition:.2s}
+.profile-selector.open .chevron{transform:rotate(180deg)}
+.account-dropdown{
+ display:none;position:absolute;top:53px;right:0;width:245px;padding:9px;background:white;color:var(--ink);
+ border:1px solid var(--line);border-radius:13px;box-shadow:0 15px 40px #101b3b22;z-index:200;
+}
+.account-dropdown.show{display:block}
+.account-heading{padding:10px 11px;border-bottom:1px solid var(--line);margin-bottom:7px}
+.account-heading strong{font-size:12px;display:block}
+.account-heading small{font-size:10px;color:var(--muted)}
+.account-option{display:flex;align-items:center;gap:11px;width:100%;padding:12px 11px;border-radius:9px;font-size:12px;border:0;background:white;text-align:left}
+.account-option:hover{background:#f7f0fb}
+.option-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:#f2e7f8;color:var(--purple-dark)}
+.account-option strong{display:block;font-size:12px}
+.account-option small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.account-option.current{background:#faf5fd}
+.account-option .check{margin-left:auto;color:var(--purple);font-weight:bold}
+.profile-avatar{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:white;color:var(--purple)}
+.mobile-toggle{display:none;width:37px;height:37px;border:0;border-radius:8px;background:#ffffff20;color:white}
+
+/* SIDEBAR */
+.layout{display:flex;min-height:calc(100vh - 82px)}
+.sidebar{
+ width:248px;flex-shrink:0;background:linear-gradient(180deg,#142544,#10203c);color:white;
+ padding:20px 12px;position:sticky;top:82px;height:calc(100vh - 82px);
+ overflow-y:auto;transition:width .3s,transform .3s;z-index:90;
+}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:#ffffff30;border-radius:10px}
+.nav-heading{padding:17px 14px 8px;color:#8998b7;font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+.nav-link{display:flex;align-items:center;gap:13px;min-height:47px;padding:11px 14px;margin:2px 0;border-radius:7px;position:relative;color:#e4e9f4;font-size:13px;transition:.2s}
+.nav-link svg{width:20px;height:20px}
+.nav-link:hover{background:#ffffff13}
+.nav-link.active{background:#ffffff17;color:white}
+.nav-link.active:before{content:"";position:absolute;left:-12px;top:0;bottom:0;width:4px;background:var(--purple)}
+.nav-label{flex:1}
+.work-tag{font-size:8px;font-weight:800;white-space:nowrap;color:#f1d9ff;background:#ffffff1c;padding:4px 6px;border-radius:4px}
+.collapse-btn{position:absolute;right:11px;top:9px;border:0;width:26px;height:26px;border-radius:6px;color:white;background:#ffffff16}
+.sidebar.collapsed{width:76px}
+.sidebar.collapsed .nav-heading,.sidebar.collapsed .nav-label,.sidebar.collapsed .work-tag{display:none}
+.sidebar.collapsed .nav-link{justify-content:center;padding:13px 5px}
+
+/* CONTEÚDO */
+.main{flex:1;min-width:0;max-width:1800px;margin:auto;padding:34px clamp(20px,3vw,45px) 50px}
+.welcome{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:26px}
+.eyebrow{font-size:11px;font-weight:800;color:#7481a2;letter-spacing:1px;text-transform:uppercase}
+.welcome h1{font-size:37px;letter-spacing:-1.4px;margin:9px 0;color:#10173e}
+.welcome p{color:#697899;font-size:14px;line-height:1.65;max-width:760px}
+.date-chip{border:1px solid var(--line);background:white;padding:11px 15px;border-radius:10px;color:#65718d;font-size:12px;white-space:nowrap}
+.hero-strip{
+ background:linear-gradient(110deg,#142544,#263d67);border-radius:14px;padding:25px 28px;
+ color:white;display:flex;justify-content:space-between;align-items:center;gap:20px;margin:25px 0;
+}
+.hero-strip h2{font-size:21px;margin-bottom:8px}
+.hero-strip p{font-size:12px;line-height:1.7;color:#d2d9e8;max-width:650px}
+.hero-icon{width:75px;height:75px;border-radius:17px;background:#ffffff16;display:grid;place-items:center;flex-shrink:0}
+.hero-icon svg{width:39px;height:39px}
+
+/* INDICADORES */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0 28px}
+.stat{background:white;border:1px solid var(--line);border-radius:12px;padding:17px;display:flex;align-items:center;gap:13px}
+.stat-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:11px;background:#f1e6f8;color:#922cc1}
+.stat-number{font-size:25px;font-weight:800}
+.stat-label{font-size:11px;color:var(--muted);font-weight:650;margin-top:3px}
+
+/* SEÇÕES */
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:32px 0 15px}
+.section-heading h2{font-size:20px;letter-spacing:-.5px}
+.section-heading p{font-size:11px;color:var(--muted);margin-top:5px}
+.section-link{font-size:11px;color:var(--purple-dark);font-weight:750}
+.category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.category-card{
+ background:white;border:1px solid var(--line);border-radius:12px;padding:17px;
+ min-height:145px;display:flex;flex-direction:column;transition:.2s;cursor:pointer;text-align:left;
+}
+.category-card:hover,.category-card.selected{border-color:#cba5df;box-shadow:0 8px 22px #25143b0d;transform:translateY(-2px)}
+.category-card.selected{background:#fcf8ff}
+.category-icon{width:40px;height:40px;border-radius:10px;background:#f3eafa;color:var(--purple-dark);display:grid;place-items:center;margin-bottom:12px}
+.category-icon svg{width:22px;height:22px}
+.category-card strong{font-size:13px;margin-bottom:5px}
+.category-card small{font-size:10px;color:var(--muted);line-height:1.5}
+.category-count{font-size:10px;color:var(--purple-dark);font-weight:750;margin-top:auto;padding-top:10px}
+
+/* FILTROS */
+.library-toolbar{
+ background:white;border:1px solid var(--line);border-radius:13px;padding:18px;margin:25px 0 17px;
+}
+.toolbar-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}
+.toolbar-title strong{font-size:14px}
+.toolbar-title span{font-size:10px;color:var(--muted)}
+.filters{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:11px}
+.filter-field label{display:block;font-size:10px;font-weight:800;color:#667391;margin-bottom:7px}
+.filter-field input,.filter-field select{
+ width:100%;height:43px;border:1px solid #e3e5ee;border-radius:9px;padding:0 12px;
+ background:#fff;color:var(--ink);font-size:12px;outline:none;
+}
+.filter-field input:focus,.filter-field select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #a241cc16}
+.clear-filters{border:0;background:#f5eafa;color:var(--purple-dark);border-radius:8px;padding:9px 13px;font-size:11px;font-weight:750;margin-top:12px}
+.result-line{display:flex;justify-content:space-between;align-items:center;margin:16px 0;font-size:11px;color:var(--muted)}
+.result-line strong{color:var(--ink)}
+
+/* CARDS DOS LIVROS */
+.resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.resource-card{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.resource-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #1c24420e}
+.book-cover{
+ min-height:150px;padding:19px;display:flex;align-items:center;justify-content:center;position:relative;
+ background:linear-gradient(135deg,#f0e5f8,#e4d5f1);overflow:hidden;
+}
+.book-cover.blue{background:linear-gradient(135deg,#e3efff,#cbdcf6)}
+.book-cover.green{background:linear-gradient(135deg,#e2f4ec,#cce9db)}
+.book-cover.orange{background:linear-gradient(135deg,#fff0d8,#f7dfb2)}
+.book-cover.red{background:linear-gradient(135deg,#fce9eb,#f5d3d8)}
+.book-cover.navy{background:linear-gradient(135deg,#e3e9f2,#c6d2e3)}
+.cover-sheet{
+ width:116px;height:125px;background:white;border-radius:5px;box-shadow:5px 7px 15px #1c244225;
+ padding:15px 12px;display:flex;flex-direction:column;justify-content:space-between;
+ transform:rotate(-3deg);border-left:5px solid var(--purple);
+}
+.cover-sheet.blue{border-color:#2875d7}
+.cover-sheet.green{border-color:#159b70}
+.cover-sheet.orange{border-color:#d99a24}
+.cover-sheet.red{border-color:#e34c55}
+.cover-sheet.navy{border-color:#142544}
+.cover-mark{font-size:8px;font-weight:900;letter-spacing:1px;color:#7b8296}
+.cover-sheet strong{font-size:13px;line-height:1.2;color:#182443}
+.cover-sheet small{font-size:7px;color:#7b8296}
+.resource-type{position:absolute;top:12px;left:12px;background:#ffffffd9;border-radius:5px;padding:5px 8px;font-size:9px;font-weight:800;color:#4d5670}
+.resource-body{padding:16px;display:flex;flex-direction:column;flex:1}
+.resource-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.pill{font-size:9px;font-weight:750;padding:5px 8px;border-radius:5px;background:#f1eafa;color:var(--purple-dark)}
+.pill.gray{background:#f0f2f6;color:#66728c}
+.pill.green{background:#e7f6ef;color:#16845f}
+.resource-card h3{font-size:14px;line-height:1.4;margin-bottom:7px}
+.resource-description{font-size:11px;line-height:1.6;color:#77829d;min-height:52px}
+.resource-institution{font-size:10px;color:#596783;margin-top:11px}
+.resource-institution strong{color:#343e5c}
+.resource-actions{display:flex;gap:8px;margin-top:16px}
+.btn{border:0;border-radius:8px;padding:10px 12px;font-size:10px;font-weight:800;display:inline-flex;justify-content:center;align-items:center;gap:6px}
+.btn-primary{background:var(--purple);color:white;flex:1}
+.btn-primary:hover{background:var(--purple-dark)}
+.btn-secondary{background:#f2eafa;color:var(--purple-dark);flex:1}
+.btn-secondary:hover{background:#eadcf4}
+.btn-disabled{background:#f0f1f5;color:#9aa2b5;cursor:not-allowed;flex:1}
+
+/* INSTITUIÇÕES */
+.institution-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.institution-card{background:white;border:1px solid var(--line);border-radius:12px;padding:17px}
+.institution-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.institution-symbol{width:43px;height:43px;border-radius:10px;background:#f1eafa;color:var(--purple-dark);font-weight:900;display:grid;place-items:center;font-size:13px}
+.institution-card h3{font-size:13px}
+.institution-card .subtitle{font-size:10px;color:var(--muted);margin-top:3px}
+.institution-card p{font-size:11px;line-height:1.65;color:#77829d;min-height:55px}
+.institution-card a{display:inline-block;color:var(--purple-dark);font-size:10px;font-weight:800;margin-top:13px}
+
+/* DESTAQUE */
+.notice{margin-top:24px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--purple);border-radius:10px;padding:16px}
+.notice strong{font-size:12px}
+.notice p{font-size:11px;color:var(--muted);line-height:1.65;margin-top:5px}
+
+/* FOOTER */
+.footer{margin-top:43px;background:#142544;color:#e8eaf3;border-radius:13px;overflow:hidden}
+.footer-main{padding:32px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:28px}
+.footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.footer-logo{width:49px;height:49px;object-fit:contain;border-radius:50%;background:white}
+.footer-brand strong{font-size:14px;line-height:1.2}
+.footer-description{max-width:280px;color:#b4bfd3;font-size:11px;line-height:1.8}
+.footer-column h3{color:white;font-size:12px;margin-bottom:15px}
+.footer-column a{display:block;color:#b9c4d9;font-size:11px;margin:11px 0}
+.footer-column a:hover{color:#fff;padding-left:3px}
+.footer-contact{display:flex;flex-direction:column;gap:11px;color:#b9c4d9;font-size:11px}
+.footer-social{display:flex;gap:8px;margin-top:17px}
+.footer-social a{width:32px;height:32px;display:grid;place-items:center;border:1px solid #ffffff28;border-radius:8px;color:white;font-size:12px}
+.footer-social a:hover{background:var(--purple);border-color:var(--purple)}
+.footer-bottom{border-top:1px solid #ffffff1c;padding:16px 30px;display:flex;justify-content:space-between;align-items:center;gap:15px;color:#aab6cc;font-size:10px}
+.footer-bottom strong{color:white}
+
+/* MODAL */
+.modal-backdrop{display:none;position:fixed;inset:0;background:#10182dcc;z-index:300;padding:20px;align-items:center;justify-content:center}
+.modal-backdrop.show{display:flex}
+.modal{background:white;width:min(720px,100%);max-height:90vh;overflow:auto;border-radius:15px;box-shadow:0 25px 80px #0004}
+.modal-header{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px}
+.modal-header h2{font-size:16px}
+.modal-close{border:0;background:#f2f2f6;border-radius:8px;width:34px;height:34px;font-size:20px;color:#58627a}
+.modal-content{padding:22px}
+.modal-content p{font-size:12px;line-height:1.75;color:#667391;margin:9px 0}
+.preview-page{margin-top:17px;padding:23px;border:1px solid #e4e6ed;border-radius:9px;background:#fafafd;min-height:210px}
+.preview-page .preview-label{font-size:9px;color:var(--purple);font-weight:900;letter-spacing:1px}
+.preview-page h3{font-size:19px;margin:12px 0}
+.preview-page p{font-size:11px}
+.preview-lines{height:7px;background:#e8eaf0;border-radius:5px;margin:12px 0;width:90%}
+.preview-lines.short{width:60%}
+.preview-lines.mid{width:75%}
+.modal-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.modal-actions .btn{min-width:140px}
+.empty-state{display:none;text-align:center;background:white;border:1px dashed #d5d8e4;border-radius:12px;padding:40px 20px;color:var(--muted)}
+.empty-state strong{display:block;color:var(--ink);font-size:14px;margin-bottom:7px}
+.empty-state p{font-size:11px}
+
+/* MOBILE */
+.mobile-overlay{display:none}
+@media(max-width:1100px){
+ .top-links{display:none}.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .footer-main{grid-template-columns:1fr 1fr}
+ .institution-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .topbar{min-height:68px;padding:0 12px;gap:10px}
+ .mobile-toggle{display:grid;place-items:center}
+ .brand{min-width:auto;gap:7px}.brand img{width:39px;height:39px}.brand-name{font-size:12px}
+ .search-box{height:39px;padding:0 10px;gap:7px}.search-box input{font-size:11px}.search-box svg{width:17px}
+ .header-actions{display:none}
+ .layout{min-height:calc(100vh - 68px)}
+ .sidebar{position:fixed;top:68px;left:0;bottom:0;width:min(83vw,310px);height:auto;transform:translateX(-105%);transition:transform .3s;box-shadow:10px 0 30px #101a3d30}
+ .sidebar.open{transform:translateX(0)}
+ .sidebar.collapsed{width:min(83vw,310px)}
+ .sidebar.collapsed .nav-heading,.sidebar.collapsed .nav-label,.sidebar.collapsed .work-tag{display:block}
+ .sidebar.collapsed .nav-link{justify-content:flex-start;padding:11px 14px}
+ .collapse-btn{display:none}
+ .mobile-overlay.show{display:block;position:fixed;inset:68px 0 0;background:#101a3d75;z-index:80}
+ .main{padding:22px 14px 32px}
+ .welcome{display:block}.welcome h1{font-size:30px}.welcome p{font-size:13px}
+ .date-chip{display:inline-block;margin-top:12px}
+ .hero-strip{padding:20px}.hero-strip h2{font-size:18px}.hero-icon{width:55px;height:55px}
+ .stats{gap:8px}.stat{padding:11px;gap:8px}.stat-icon{width:35px;height:35px}.stat-number{font-size:21px}.stat-label{font-size:9px}
+ .resource-grid{grid-template-columns:1fr}.institution-grid{grid-template-columns:1fr}
+ .filters{grid-template-columns:1fr 1fr}.filter-field:first-child{grid-column:1/-1}
+ .footer-main{padding:24px 19px;gap:23px}
+ .footer-bottom{padding:15px 19px;flex-direction:column;align-items:flex-start}
+}
+@media(max-width:390px){
+ .brand-name{display:none}.category-grid{gap:8px}.category-card{padding:12px;min-height:140px}
+ .filters{grid-template-columns:1fr}.filter-field:first-child{grid-column:auto}
+ .stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+<button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+</button>
+
+<a href="index.html" class="brand">
+<img class="brand-logo" alt="Instituto Fibonacci">
+<div class="brand-name">Instituto<br>Fibonacci</div>
+</a>
+
+<div class="search-area">
+<div class="search-box">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+<input id="searchInput" type="search" placeholder="Buscar livros, guias e materiais..." autocomplete="off">
+</div>
+<div class="search-results" id="searchResults"></div>
+</div>
+
+<nav class="top-links" aria-label="Acessos principais">
+<a href="biblioteca-digital.html">Biblioteca Digital</a>
+<a href="guia-olimpico.html">Guia Olímpico</a>
+<a href="trilha-universitaria.html">Trilha Universitária</a>
+<a href="calendario.html">Calendário</a>
+</nav>
+
+<div class="header-actions">
+<button class="header-icon" aria-label="Notificações">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+</button>
+<div class="account-menu">
+<button class="profile-selector" id="profileSelector" aria-expanded="false"><span>Estudante</span><span class="chevron">⌄</span></button>
+<div class="account-dropdown" id="accountDropdown">
+<div class="account-heading"><strong>Alternar ambiente</strong><small>Selecione o perfil que deseja acessar.</small></div>
+<div class="account-option current"><div class="option-icon">♙</div><div><strong>Estudante</strong><small>Portal do estudante</small></div><span class="check">✓</span></div>
+<a href="portal-educador.html" class="account-option"><div class="option-icon">♧</div><div><strong>Educador</strong><small>Acessar ambiente do educador</small></div></a>
+</div>
+</div>
+<a href="perfil.html" class="profile-avatar" aria-label="Meu perfil">
+<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="5"/><path d="M3 22a9 9 0 0 1 18 0z"/></svg>
+</a>
+</div>
+</header>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<button class="collapse-btn" id="collapseBtn">‹</button>
+
+<div class="nav-heading">Portal</div>
+<a href="index.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg><span class="nav-label">Dashboard</span></a>
+
+<div class="nav-heading">Minha jornada</div>
+<a href="minhas-olimpiadas.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 4h8v4a4 4 0 0 1-8 0zM8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 0v5m-4 4h8m-6-4h4"/></svg><span class="nav-label">Minhas Olimpíadas</span></a>
+<a href="meus-cursos.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H12v17H5.5A2.5 2.5 0 0 0 3 22zM21 5.5A2.5 2.5 0 0 0 18.5 3H12v17h6.5a2.5 2.5 0 0 1 2.5 2z"/></svg><span class="nav-label">Meus Cursos</span></a>
+<a href="certificados.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5"/><circle cx="16" cy="16" r="2"/></svg><span class="nav-label">Certificados</span></a>
+<a href="resultados.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V12h4v8zM10 20V5h4v15zM16 20V9h4v11z"/></svg><span class="nav-label">Resultados</span></a>
+<a href="minhas-provas.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM14 3v5h5M8 12h8M8 16h8"/></svg><span class="nav-label">Minhas Provas</span></a>
+
+<div class="nav-heading">Acervo acadêmico</div>
+<a href="biblioteca-digital.html" class="nav-link active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 0 4 23zM20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5a2.5 2.5 0 0 1 2.5 2z"/></svg><span class="nav-label">Biblioteca Digital</span></a>
+<a href="guia-olimpico.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m8 15 2-5 6-2-2 6-6 1z"/></svg><span class="nav-label">Guia Olímpico</span></a>
+<a href="simulados.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h2m3 0h3M8 16h8"/></svg><span class="nav-label">Simulados</span><span class="work-tag">EM OBRAS</span></a>
+<a href="banco-de-provas.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 3h16v18H4zM8 8h8M8 12h8M8 16h5"/></svg><span class="nav-label">Banco de Provas</span><span class="work-tag">EM OBRAS</span></a>
+<a href="banco-de-questoes.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h3"/><circle cx="17" cy="16" r="2"/></svg><span class="nav-label">Banco de Questões</span></a>
+<a href="trilha-universitaria.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m2 9 10-6 10 6-10 6zM5 11v6l7 4 7-4v-6"/></svg><span class="nav-label">Trilha Universitária</span><span class="work-tag">EM OBRAS</span></a>
+<a href="calendario.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2"/></svg><span class="nav-label">Calendário</span><span class="work-tag">EM OBRAS</span></a>
+<a href="videoaulas.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 8 6 4-6 4z"/></svg><span class="nav-label">Videoaulas</span><span class="work-tag">EM OBRAS</span></a>
+
+<div class="nav-heading">Conta</div>
+<a href="perfil.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="nav-label">Meu Perfil</span></a>
+<a href="configuracoes.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19 13l2 1-2 4-2-1-2 2v2h-5v-2l-2-2-2 1-2-4 2-1v-2l-2-1 2-4 2 1 2-2V5h5v2l2 2 2-1 2 4-2 1z"/></svg><span class="nav-label">Configurações</span></a>
+<a href="suporte.html" class="nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01"/></svg><span class="nav-label">Suporte</span></a>
+</aside>
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<main class="main">
+<section class="welcome">
+<div>
+<div class="eyebrow">Acervo acadêmico · Instituto Fibonacci</div>
+<h1>Biblioteca Digital</h1>
+<p>Um espaço de conhecimento para aprofundar seus estudos, preparar-se para olimpíadas científicas e conhecer caminhos de ingresso nas principais universidades.</p>
+</div>
+<div class="date-chip" id="currentDate"></div>
+</section>
+
+<section class="hero-strip">
+<div>
+<h2>Conhecimento que abre caminhos.</h2>
+<p>Explore livros, e-books, apostilas, guias de preparação e materiais institucionais. Organize sua leitura por área do conhecimento ou encontre conteúdos sobre vestibulares, processos seletivos e oportunidades acadêmicas.</p>
+</div>
+<div class="hero-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H12v18H5.5A2.5 2.5 0 0 0 3 23zM21 5.5A2.5 2.5 0 0 0 18.5 3H12v18h6.5a2.5 2.5 0 0 1 2.5 2z"/><path d="M7 8h2M7 12h2m8-4h1m-1 4h1"/></svg>
+</div>
+</section>
+
+<section class="stats">
+<div class="stat"><div class="stat-icon">📚</div><div><div class="stat-number" id="totalMaterials">08</div><div class="stat-label">Materiais no catálogo demonstrativo</div></div></div>
+<div class="stat"><div class="stat-icon">🔬</div><div><div class="stat-number">04</div><div class="stat-label">Grandes áreas olímpicas</div></div></div>
+<div class="stat"><div class="stat-icon">🎓</div><div><div class="stat-number">06</div><div class="stat-label">Instituições em destaque</div></div></div>
+</section>
+
+<div class="section-heading">
+<div><h2>Explore por área</h2><p>Escolha uma área para encontrar materiais relacionados.</p></div>
+</div>
+
+<section class="category-grid" id="categoryGrid">
+<button class="category-card" data-category="Matemática">
+<div class="category-icon">∑</div><strong>Matemática</strong>
+<small>Teoria, problemas, técnicas de resolução e aprofundamento.</small>
+<span class="category-count">Explorar materiais →</span>
+</button>
+<button class="category-card" data-category="Física">
+<div class="category-icon">⚛</div><strong>Física</strong>
+<small>Mecânica, termodinâmica, óptica, eletricidade e muito mais.</small>
+<span class="category-count">Explorar materiais →</span>
+</button>
+<button class="category-card" data-category="Química">
+<div class="category-icon">⚗</div><strong>Química</strong>
+<small>Química geral, físico-química, orgânica e inorgânica.</small>
+<span class="category-count">Explorar materiais →</span>
+</button>
+<button class="category-card" data-category="Biologia">
+<div class="category-icon">⌬</div><strong>Biologia</strong>
+<small>Citologia, genética, ecologia, evolução e ciências da vida.</small>
+<span class="category-count">Explorar materiais →</span>
+</button>
+</section>
+
+<div class="section-heading">
+<div><h2>Acervo da biblioteca</h2><p>Materiais organizados para estudo e consulta.</p></div>
+</div>
+
+<section class="library-toolbar">
+<div class="toolbar-title">
+<strong>Encontre seu próximo material</strong>
+<span>Use os filtros para refinar a busca.</span>
+</div>
+<div class="filters">
+<div class="filter-field">
+<label for="materialSearch">BUSCAR NO ACERVO</label>
+<input id="materialSearch" type="search" placeholder="Título, assunto, instituição...">
+</div>
+<div class="filter-field">
+<label for="areaFilter">ÁREA DO CONHECIMENTO</label>
+<select id="areaFilter">
+<option value="">Todas as áreas</option>
+<option>Matemática</option><option>Física</option><option>Química</option><option>Biologia</option>
+<option>Astronomia</option><option>Computação</option><option>Interdisciplinar</option><option>Universidades</option>
+</select>
+</div>
+<div class="filter-field">
+<label for="typeFilter">TIPO DE MATERIAL</label>
+<select id="typeFilter">
+<option value="">Todos os tipos</option>
+<option>E-book</option><option>Guia</option><option>Apostila</option><option>Manual</option><option>Institucional</option>
+</select>
+</div>
+<div class="filter-field">
+<label for="topicFilter">CATEGORIA</label>
+<select id="topicFilter">
+<option value="">Todas as categorias</option>
+<option>Olimpíadas científicas</option><option>Vestibulares</option><option>Processos seletivos</option><option>Graduação</option><option>Estudo avançado</option>
+</select>
+</div>
+</div>
+<button class="clear-filters" id="clearFilters">Limpar filtros ×</button>
+</section>
+
+<div class="result-line">
+<span id="resultCount">Exibindo materiais</span>
+<span>Ordenação: <strong>Relevância</strong></span>
+</div>
+
+<section class="resource-grid" id="resourceGrid"></section>
+<div class="empty-state" id="emptyState">
+<strong>Nenhum material encontrado.</strong>
+<p>Tente alterar os filtros ou buscar por outro termo.</p>
+</div>
+
+<div class="notice">
+<strong>Sobre os materiais desta versão</strong>
+<p>Esta é a estrutura inicial da Biblioteca Digital. Os itens exibidos são exemplos de organização e conteúdo, não arquivos oficiais disponíveis para download. Os PDFs e e-books reais poderão ser cadastrados posteriormente, com seus respectivos links, instituições responsáveis e permissões de acesso.</p>
+</div>
+
+<div class="section-heading">
+<div><h2>Conheça as instituições</h2><p>Consulte informações introdutórias sobre universidades e organizações acadêmicas.</p></div>
+<a class="section-link" href="trilha-universitaria.html">Explorar trilha universitária →</a>
+</div>
+
+<section class="institution-grid">
+<article class="institution-card">
+<div class="institution-top"><div class="institution-symbol">USP</div><div><h3>Universidade de São Paulo</h3><div class="subtitle">Universidade pública estadual</div></div></div>
+<p>Instituição pública de ensino superior e pesquisa, com cursos de graduação em diversas áreas e diferentes formas de ingresso.</p>
+<a href="https://www.usp.br/" target="_blank" rel="noopener">Site oficial da USP ↗</a>
+</article>
+<article class="institution-card">
+<div class="institution-top"><div class="institution-symbol">FGV</div><div><h3>Fundação Getulio Vargas</h3><div class="subtitle">Ensino, pesquisa e formação</div></div></div>
+<p>Instituição com escolas e cursos em áreas como administração, economia, direito, relações internacionais e ciências sociais.</p>
+<a href="https://www.fgv.br/" target="_blank" rel="noopener">Site oficial da FGV ↗</a>
+</article>
+<article class="institution-card">
+<div class="institution-top"><div class="institution-symbol">IN</div><div><h3>Insper</h3><div class="subtitle">Instituição privada de ensino superior</div></div></div>
+<p>Oferece formação em áreas como administração, economia, engenharias, direito e ciência da computação.</p>
+<a href="https://www.insper.edu.br/" target="_blank" rel="noopener">Site oficial do Insper ↗</a>
+</article>
+<article class="institution-card">
+<div class="institution-top"><div class="institution-symbol">ITA</div><div><h3>Instituto Tecnológico de Aeronáutica</h3><div class="subtitle">Ensino superior e engenharia</div></div></div>
+<p>Instituição de ensino superior com forte atuação em engenharia, tecnologia e ciências exatas.</p>
+<a href="https://www.ita.br/" target="_blank" rel="noopener">Site oficial do ITA ↗</a>
+</article>
+<article class="institution-card">
+<div class="institution-top"><div class="institution-symbol">UNI</div><div><h3>Unicamp</h3><div class="subtitle">Universidade pública estadual</div></div></div>
+<p>Universidade pública de pesquisa, com cursos de graduação e processos seletivos próprios, além de outras modalidades de ingresso.</p>
+<a href="https://www.unicamp.br/" target="_blank" rel="noopener">Site oficial da Unicamp ↗</a>
+</article>
+<article class="institution-card">
+<div class="institution-top"><div class="institution-symbol">UF</div><div><h3>UFABC</h3><div class="subtitle">Universidade pública federal</div></div></div>
+<p>Universidade federal com proposta interdisciplinar e cursos nas áreas de ciência, tecnologia, engenharia e humanidades.</p>
+<a href="https://www.ufabc.edu.br/" target="_blank" rel="noopener">Site oficial da UFABC ↗</a>
+</article>
+</section>
+
+<footer class="footer">
+<div class="footer-main">
+<div>
+<div class="footer-brand"><img class="footer-logo brand-logo" alt="Logo Instituto Fibonacci"><strong>Instituto de Matemática<br>Fibonacci</strong></div>
+<p class="footer-description">Educação matemática como instrumento de transformação social. Conhecimento, oportunidades e desenvolvimento acadêmico para estudantes de todo o Brasil.</p>
+<div class="footer-social">
+<a href="https://www.instagram.com/institutofibonacci_/" target="_blank" rel="noopener">ig</a>
+<a href="https://instfibonacci.com.br/" target="_blank" rel="noopener">↗</a>
+</div>
+</div>
+<div class="footer-column">
+<h3>Portal do Aluno</h3>
+<a href="minhas-olimpiadas.html">Minhas Olimpíadas</a><a href="certificados.html">Certificados</a><a href="resultados.html">Resultados</a><a href="minhas-provas.html">Minhas Provas</a>
+</div>
+<div class="footer-column">
+<h3>Acervo Acadêmico</h3>
+<a href="biblioteca-digital.html">Biblioteca Digital</a><a href="guia-olimpico.html">Guia Olímpico</a><a href="simulados.html">Simulados</a><a href="banco-de-provas.html">Banco de Provas</a><a href="trilha-universitaria.html">Trilha Universitária</a>
+</div>
+<div class="footer-column">
+<h3>Institucional</h3>
+<div class="footer-contact">
+<a href="https://instfibonacci.com.br/" target="_blank" rel="noopener">Site institucional</a>
+<a href="https://www.instagram.com/institutofibonacci_/" target="_blank" rel="noopener">@institutofibonacci_</a>
+<a href="tel:+5512996745177">(12) 99674-5177</a>
+<a href="https://wa.me/5512996745177" target="_blank" rel="noopener">Atendimento pelo WhatsApp</a>
+<a href="suporte.html">Central de suporte</a>
+</div>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© <span id="year"></span> <strong>Instituto de Matemática Fibonacci.</strong> Todos os direitos reservados.</span>
+<span>Portal do Aluno · Educação que transforma.</span>
+</div>
+</footer>
+</main>
+</div>
+
+<!-- MODAL DE PRÉVIA E DETALHES -->
+<div class="modal-backdrop" id="modalBackdrop">
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal-header">
+<h2 id="modalTitle">Detalhes do material</h2>
+<button class="modal-close" id="modalClose" aria-label="Fechar">×</button>
+</div>
+<div class="modal-content" id="modalContent"></div>
+</div>
+</div>
+
+<script>
+/* LOGO */
+document.querySelectorAll(".brand-logo").forEach(img=>img.src=LOGO_SRC);
+
+/* MENU */
+const sidebar=document.getElementById("sidebar");
+const mobileToggle=document.getElementById("mobileToggle");
+const collapseBtn=document.getElementById("collapseBtn");
+const mobileOverlay=document.getElementById("mobileOverlay");
+function isMobile(){return window.innerWidth<=760}
+
+mobileToggle.addEventListener("click",()=>{
+ sidebar.classList.toggle("open");
+ mobileOverlay.classList.toggle("show");
+});
+mobileOverlay.addEventListener("click",()=>{
+ sidebar.classList.remove("open");
+ mobileOverlay.classList.remove("show");
+});
+collapseBtn.addEventListener("click",()=>{
+ if(!isMobile()){
+  sidebar.classList.toggle("collapsed");
+  collapseBtn.textContent=sidebar.classList.contains("collapsed")?"›":"‹";
+ }
+});
+window.addEventListener("resize",()=>{
+ if(!isMobile()){
+  sidebar.classList.remove("open");
+  mobileOverlay.classList.remove("show");
+ }
+});
+
+/* PERFIL */
+const profileSelector=document.getElementById("profileSelector");
+const accountDropdown=document.getElementById("accountDropdown");
+profileSelector.addEventListener("click",()=>{
+ const opened=accountDropdown.classList.toggle("show");
+ profileSelector.classList.toggle("open",opened);
+ profileSelector.setAttribute("aria-expanded",opened);
+});
+document.addEventListener("click",e=>{
+ if(!e.target.closest(".account-menu")){
+  accountDropdown.classList.remove("show");
+  profileSelector.classList.remove("open");
+  profileSelector.setAttribute("aria-expanded","false");
+ }
+});
+
+/* CATÁLOGO
+   Para cadastrar um arquivo real, preencha:
+   fileUrl: "arquivos/nome-do-arquivo.pdf"
+   previewUrl: "arquivos/nome-do-arquivo.pdf"
+*/
+const materials=[
+{
+ id:1,title:"Fundamentos de Matemática para Olimpíadas",
+ area:"Matemática",type:"E-book",topic:"Olimpíadas científicas",
+ institution:"Instituto Fibonacci",level:"Aprofundamento",
+ description:"Material introdutório de aprofundamento matemático, com tópicos de teoria dos números, álgebra, geometria e combinatória.",
+ cover:"purple",symbol:"∑",
+ fileUrl:"",previewUrl:"",
+ details:"Uma proposta de organização de estudos para estudantes que desejam avançar além do currículo escolar e desenvolver raciocínio matemático."
+},
+{
+ id:2,title:"Problemas de Física: fundamentos e aplicações",
+ area:"Física",type:"Apostila",topic:"Olimpíadas científicas",
+ institution:"Instituto Fibonacci",level:"Intermediário",
+ description:"Organização de conteúdos fundamentais de mecânica, energia, ondas, óptica e eletricidade.",
+ cover:"blue",symbol:"⚛",
+ fileUrl:"",previewUrl:"",
+ details:"Material de referência para estudo progressivo de Física, com foco na compreensão conceitual e resolução de problemas."
+},
+{
+ id:3,title:"Química Geral e Aprofundamento",
+ area:"Química",type:"E-book",topic:"Olimpíadas científicas",
+ institution:"Instituto Fibonacci",level:"Aprofundamento",
+ description:"Conteúdos de estrutura atômica, ligações, estequiometria, soluções, equilíbrio e reações químicas.",
+ cover:"orange",symbol:"⚗",
+ fileUrl:"",previewUrl:"",
+ details:"Guia temático para organizar o estudo de Química e aprofundar conceitos relevantes para competições científicas."
+},
+{
+ id:4,title:"Biologia: conceitos essenciais e aprofundamento",
+ area:"Biologia",type:"Apostila",topic:"Olimpíadas científicas",
+ institution:"Instituto Fibonacci",level:"Intermediário",
+ description:"Revisão e aprofundamento em citologia, genética, evolução, ecologia, fisiologia e diversidade biológica.",
+ cover:"green",symbol:"⌬",
+ fileUrl:"",previewUrl:"",
+ details:"Material organizado por grandes eixos da Biologia, para consulta e planejamento de estudos."
+},
+{
+ id:5,title:"Guia de preparação para vestibulares",
+ area:"Universidades",type:"Guia",topic:"Vestibulares",
+ institution:"Instituto Fibonacci",level:"Planejamento",
+ description:"Como organizar a preparação, analisar editais, conhecer etapas, estruturar revisões e acompanhar o calendário.",
+ cover:"navy",symbol:"🎓",
+ fileUrl:"",previewUrl:"",
+ details:"Guia geral de planejamento para candidatos a processos seletivos de graduação. Consulte sempre os editais oficiais das instituições."
+},
+{
+ id:6,title:"Guia de processos seletivos universitários",
+ area:"Universidades",type:"Guia",topic:"Processos seletivos",
+ institution:"Instituto Fibonacci",level:"Planejamento",
+ description:"Panorama de modalidades de ingresso, inscrição, provas, chamadas, matrícula e acompanhamento de resultados.",
+ cover:"purple",symbol:"📋",
+ fileUrl:"",previewUrl:"",
+ details:"Apresenta as principais etapas que costumam compor processos seletivos de graduação. Regras e datas variam por instituição e edição."
+},
+{
+ id:7,title:"Introdução à Astronomia e Ciências Espaciais",
+ area:"Astronomia",type:"E-book",topic:"Olimpíadas científicas",
+ institution:"Instituto Fibonacci",level:"Intermediário",
+ description:"Conceitos de astronomia, sistema solar, estrelas, movimentos celestes e fundamentos de observação.",
+ cover:"blue",symbol:"✦",
+ fileUrl:"",previewUrl:"",
+ details:"Material de apoio para estudantes interessados em astronomia e ciências espaciais."
+},
+{
+ id:8,title:"Raciocínio computacional e algoritmos",
+ area:"Computação",type:"Apostila",topic:"Olimpíadas científicas",
+ institution:"Instituto Fibonacci",level:"Intermediário",
+ description:"Lógica, algoritmos, estruturas básicas, decomposição de problemas e pensamento computacional.",
+ cover:"green",symbol:"⌘",
+ fileUrl:"",previewUrl:"",
+ details:"Introdução aos fundamentos de computação e resolução estruturada de problemas."
+}
+];
+
+const resourceGrid=document.getElementById("resourceGrid");
+const materialSearch=document.getElementById("materialSearch");
+const areaFilter=document.getElementById("areaFilter");
+const typeFilter=document.getElementById("typeFilter");
+const topicFilter=document.getElementById("topicFilter");
+const resultCount=document.getElementById("resultCount");
+const emptyState=document.getElementById("emptyState");
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ })[char]);
+}
+
+function renderMaterials(){
+ const term=materialSearch.value.trim().toLocaleLowerCase("pt-BR");
+ const area=areaFilter.value;
+ const type=typeFilter.value;
+ const topic=topicFilter.value;
+
+ const filtered=materials.filter(item=>{
+  const text=[item.title,item.description,item.area,item.institution,item.topic,item.type].join(" ").toLocaleLowerCase("pt-BR");
+  return (!term||text.includes(term))&&(!area||item.area===area)&&(!type||item.type===type)&&(!topic||item.topic===topic);
+ });
+
+ resourceGrid.innerHTML=filtered.map(item=>`
+ <article class="resource-card">
+  <div class="book-cover ${item.cover}">
+   <span class="resource-type">${escapeHTML(item.type)}</span>
+   <div class="cover-sheet ${item.cover}">
+    <span class="cover-mark">INSTITUTO FIBONACCI</span>
+    <strong>${escapeHTML(item.title)}</strong>
+    <small>${escapeHTML(item.area)} · ${escapeHTML(item.level)}</small>
+   </div>
+  </div>
+  <div class="resource-body">
+   <div class="resource-meta">
+    <span class="pill">${escapeHTML(item.area)}</span>
+    <span class="pill gray">${escapeHTML(item.topic)}</span>
+   </div>
+   <h3>${escapeHTML(item.title)}</h3>
+   <p class="resource-description">${escapeHTML(item.description)}</p>
+   <div class="resource-institution">Responsável: <strong>${escapeHTML(item.institution)}</strong></div>
+   <div class="resource-actions">
+    <button class="btn btn-secondary" onclick="openMaterial(${item.id},'preview')">Prévia</button>
+    <button class="btn ${item.fileUrl?'btn-primary':'btn-disabled'}" ${item.fileUrl?`onclick="downloadMaterial(${item.id})"`:'disabled'}>${item.fileUrl?'Baixar PDF':'PDF indisponível'}</button>
+   </div>
+   <button class="section-link" style="border:0;background:none;text-align:left;margin-top:12px" onclick="openMaterial(${item.id},'details')">Saiba mais sobre o material →</button>
+  </div>
+ </article>
+ `).join("");
+
+ resultCount.innerHTML=`Exibindo <strong>${filtered.length}</strong> de <strong>${materials.length}</strong> materiais`;
+ emptyState.style.display=filtered.length?"none":"block";
+ resourceGrid.style.display=filtered.length?"grid":"none";
+}
+
+materialSearch.addEventListener("input",renderMaterials);
+areaFilter.addEventListener("change",renderMaterials);
+typeFilter.addEventListener("change",renderMaterials);
+topicFilter.addEventListener("change",renderMaterials);
+
+document.getElementById("clearFilters").addEventListener("click",()=>{
+ materialSearch.value="";
+ areaFilter.value="";
+ typeFilter.value="";
+ topicFilter.value="";
+ document.querySelectorAll(".category-card").forEach(card=>card.classList.remove("selected"));
+ renderMaterials();
+});
+
+document.querySelectorAll(".category-card").forEach(card=>{
+ card.addEventListener("click",()=>{
+  const category=card.dataset.category;
+  document.querySelectorAll(".category-card").forEach(c=>c.classList.remove("selected"));
+  card.classList.add("selected");
+  areaFilter.value=category;
+  renderMaterials();
+  document.querySelector(".library-toolbar").scrollIntoView({behavior:"smooth",block:"start"});
+ });
+});
+
+/* MODAL */
+const modalBackdrop=document.getElementById("modalBackdrop");
+const modalTitle=document.getElementById("modalTitle");
+const modalContent=document.getElementById("modalContent");
+
+function openMaterial(id,mode){
+ const item=materials.find(material=>material.id===id);
+ if(!item)return;
+
+ modalTitle.textContent=mode==="preview"?"Prévia do material":item.title;
+
+ let previewContent="";
+ if(mode==="preview"){
+  if(item.previewUrl){
+   previewContent=`<iframe src="${escapeHTML(item.previewUrl)}" title="Prévia do material" style="width:100%;height:440px;border:1px solid #e4e6ed;border-radius:8px"></iframe>`;
+  }else{
+   previewContent=`
+   <div class="preview-page">
+    <div class="preview-label">PRÉVIA ILUSTRATIVA · INSTITUTO FIBONACCI</div>
+    <h3>${escapeHTML(item.title)}</h3>
+    <p><strong>Área:</strong> ${escapeHTML(item.area)} · <strong>Tipo:</strong> ${escapeHTML(item.type)}</p>
+    <p>${escapeHTML(item.description)}</p>
+    <div class="preview-lines"></div><div class="preview-lines mid"></div><div class="preview-lines short"></div>
+    <p style="margin-top:20px">Esta visualização é demonstrativa. O arquivo integral ainda não foi cadastrado.</p>
+   </div>`;
+  }
+ }else{
+  previewContent=`
+   <p>${escapeHTML(item.details)}</p>
+   <p><strong>Área do conhecimento:</strong> ${escapeHTML(item.area)}</p>
+   <p><strong>Categoria:</strong> ${escapeHTML(item.topic)}</p>
+   <p><strong>Tipo:</strong> ${escapeHTML(item.type)}</p>
+   <p><strong>Instituição responsável:</strong> ${escapeHTML(item.institution)}</p>
+   <p><strong>Nível indicado:</strong> ${escapeHTML(item.level)}</p>
+   <div class="preview-page">
+    <div class="preview-label">SOBRE ESTE MATERIAL</div>
+    <h3>${escapeHTML(item.title)}</h3>
+    <p>${escapeHTML(item.description)}</p>
+    <p>Consulte as informações editoriais e a versão definitiva do documento quando o arquivo estiver disponível no acervo.</p>
+   </div>`;
+ }
+
+ modalContent.innerHTML=`
+  ${previewContent}
+  <div class="modal-actions">
+   ${item.fileUrl?`<button class="btn btn-primary" onclick="downloadMaterial(${item.id})">Baixar material</button>`:`<button class="btn btn-disabled" disabled>Arquivo ainda não cadastrado</button>`}
+   <button class="btn btn-secondary" onclick="closeModal()">Fechar</button>
+  </div>`;
+ modalBackdrop.classList.add("show");
+}
+
+function downloadMaterial(id){
+ const item=materials.find(material=>material.id===id);
+ if(!item||!item.fileUrl){
+  alert("O arquivo deste material ainda não foi cadastrado.");
+  return;
+ }
+ const link=document.createElement("a");
+ link.href=item.fileUrl;
+ link.download="";
+ link.target="_blank";
+ link.rel="noopener";
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+}
+
+function closeModal(){modalBackdrop.classList.remove("show")}
+document.getElementById("modalClose").addEventListener("click",closeModal);
+modalBackdrop.addEventListener("click",e=>{if(e.target===modalBackdrop)closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+
+/* PESQUISA GLOBAL DO PORTAL */
+const globalInput=document.getElementById("searchInput");
+const searchResults=document.getElementById("searchResults");
+function showGlobalSuggestions(value){
+ const term=value.trim().toLocaleLowerCase("pt-BR");
+ if(!term){searchResults.classList.remove("show");searchResults.innerHTML="";return}
+ const matches=materials.filter(item=>(item.title+" "+item.description+" "+item.area+" "+item.topic).toLocaleLowerCase("pt-BR").includes(term)).slice(0,6);
+ searchResults.innerHTML="";
+ if(!matches.length){
+  searchResults.innerHTML='<div class="search-empty">Nenhum material encontrado na biblioteca.</div>';
+ }else{
+  matches.forEach(item=>{
+   const el=document.createElement("div");
+   el.className="search-result";
+   const icon=document.createElement("div");
+   icon.className="search-result-icon";
+   icon.textContent="📖";
+   const content=document.createElement("div");
+   const title=document.createElement("strong");
+   title.textContent=item.title;
+   const subtitle=document.createElement("small");
+   subtitle.textContent=item.area+" · "+item.type;
+   content.append(title,subtitle);
+   el.append(icon,content);
+   el.addEventListener("click",()=>{
+    materialSearch.value=item.title;
+    areaFilter.value="";
+    typeFilter.value="";
+    topicFilter.value="";
+    renderMaterials();
+    searchResults.classList.remove("show");
+    document.querySelector(".library-toolbar").scrollIntoView({behavior:"smooth"});
+   });
+   searchResults.append(el);
+  });
+ }
+ searchResults.classList.add("show");
+}
+globalInput.addEventListener("input",()=>showGlobalSuggestions(globalInput.value));
+globalInput.addEventListener("keydown",e=>{
+ if(e.key==="Enter"){
+  materialSearch.value=globalInput.value;
+  renderMaterials();
+  searchResults.classList.remove("show");
+  document.querySelector(".library-toolbar").scrollIntoView({behavior:"smooth"});
+ }
+ if(e.key==="Escape"){
+  globalInput.value="";
+  searchResults.classList.remove("show");
+ }
+});
+document.addEventListener("click",e=>{
+ if(!e.target.closest(".search-area"))searchResults.classList.remove("show");
+});
+
+/* DATA E RODAPÉ */
+document.getElementById("currentDate").textContent=new Date().toLocaleDateString("pt-BR",{
+ weekday:"long",day:"2-digit",month:"long",year:"numeric"
+});
+document.getElementById("year").textContent=new Date().getFullYear();
+
+/* NAVEGAÇÃO ATIVA */
+document.querySelectorAll(".nav-link").forEach(link=>{
+ if(link.getAttribute("href")==="biblioteca-digital.html")link.classList.add("active");
+});
+
+renderMaterials();
+</script>
+</body>
+</html>
