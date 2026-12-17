@@ -1,1 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#142544">
+<title>Calendário 2027 | Instituto Fibonacci</title>
+<script>const LOGO_SRC = "logo.jpg";</script>
+<style>
+:root{
+ --purple:#a241cc;--purple-dark:#76239d;--purple-light:#f5eafa;
+ --navy:#142544;--navy2:#1c3155;--ink:#151b43;--muted:#71809e;
+ --bg:#f6f6fa;--line:#e9eaf1;--white:#fff;
+ --green:#159b70;--orange:#d18d17;--red:#d94c58;--blue:#2875d7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select{font:inherit}a{text-decoration:none;color:inherit}
+button{cursor:pointer}
+svg{display:block;width:21px;height:21px;flex-shrink:0}
+.topbar{min-height:82px;background:linear-gradient(110deg,#7620a9,#a241cc 55%,#8525bd);display:flex;align-items:center;padding:0 30px;gap:25px;position:sticky;top:0;z-index:100;color:#fff;box-shadow:0 3px 15px #35144b25}
+.mobile-toggle{display:none;border:0;background:#ffffff20;color:#fff;border-radius:8px;width:37px;height:37px;font-size:20px}
+.brand{display:flex;align-items:center;gap:10px;min-width:190px;color:white}
+.brand img{width:44px;height:44px;object-fit:contain;border-radius:50%;background:white}
+.brand-name{font-size:14px;font-weight:800;line-height:1.1}
+.search-area{position:relative;flex:1;max-width:410px}
+.search-box{height:40px;display:flex;align-items:center;gap:10px;padding:0 13px;background:#ffffff20;border:1px solid #ffffff3d;border-radius:9px}
+.search-box input{width:100%;border:0;outline:0;background:transparent;color:#fff;font-size:12px}
+.search-box input::placeholder{color:#ffffffd9}
+.search-results{display:none;position:absolute;top:47px;left:0;right:0;background:#fff;color:var(--ink);border-radius:9px;box-shadow:0 10px 28px #101a3d25;padding:12px;font-size:11px;z-index:120}
+.search-results.show{display:block}
+.top-links{display:flex;align-items:center;gap:17px;white-space:nowrap}
+.top-links a{font-size:10px;font-weight:750;color:#ffffffed}
+.top-links a:hover{text-decoration:underline}
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:12px}
+.header-icon{width:35px;height:35px;border:1px solid #ffffff35;background:#ffffff19;border-radius:9px;color:white;font-size:17px}
+.account-menu{position:relative}
+.profile-selector{padding:10px 12px;border:1px solid #ffffff35;border-radius:8px;color:white;background:#ffffff1c;font-size:11px;font-weight:750}
+.account-dropdown{display:none;position:absolute;top:45px;right:0;width:210px;background:#fff;color:var(--ink);padding:12px;border-radius:10px;box-shadow:0 10px 30px #101a3d25}
+.account-dropdown.show{display:block}
+.account-heading{font-size:11px;line-height:1.6;padding:5px 7px 10px}
+.account-heading small{color:var(--muted)}
+.account-option{display:block;padding:10px;border-radius:7px;background:#f7f3fa;font-size:11px;font-weight:700}
+.profile-avatar{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:white;color:var(--purple);font-weight:850}
+.layout{display:flex;min-height:calc(100vh - 82px)}
+.sidebar{width:248px;flex-shrink:0;background:linear-gradient(180deg,#142544,#10203c);color:white;padding:20px 12px;position:sticky;top:82px;height:calc(100vh - 82px);overflow-y:auto;transition:width .25s;z-index:90}
+.sidebar.collapsed{width:76px}
+.collapse-btn{display:grid;place-items:center;margin:0 0 13px auto;width:29px;height:29px;border:1px solid #ffffff25;background:#ffffff12;color:white;border-radius:7px;font-size:19px}
+.nav-heading{padding:16px 12px 7px;color:#8998b7;font-size:9px;font-weight:850;letter-spacing:1.2px;text-transform:uppercase}
+.nav-link{display:flex;align-items:center;gap:12px;min-height:40px;padding:10px 12px;margin:2px 0;border-radius:8px;color:#e4e9f4;font-size:11px;font-weight:600;white-space:nowrap}
+.nav-link>span:first-child{width:20px;text-align:center;font-size:15px}
+.nav-link:hover,.nav-link.active{background:#ffffff17;color:#fff}
+.nav-link.active{box-shadow:inset 3px 0 var(--purple)}
+.work-tag{margin-left:auto;padding:3px 5px;background:#ffffff15;color:#b8c3d9;border-radius:4px;font-size:7px;font-weight:800}
+.sidebar.collapsed .nav-heading,.sidebar.collapsed .nav-label,.sidebar.collapsed .work-tag{display:none}
+.sidebar.collapsed .nav-link{justify-content:center;padding:10px 4px}
+.sidebar.collapsed .collapse-btn{margin:auto}
+.mobile-overlay{display:none}
+.main{flex:1;min-width:0;max-width:1600px;margin:0 auto;padding:25px clamp(15px,2.6vw,36px) 35px}
+.breadcrumb{font-size:10px;color:#8490a9;margin-bottom:16px}
+.breadcrumb b{color:var(--purple-dark)}
+.page-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:17px}
+.eyebrow{font-size:9px;color:#7b86a0;font-weight:850;letter-spacing:1.1px;text-transform:uppercase}
+.page-heading h1{font-size:29px;letter-spacing:-.8px;margin:5px 0;color:#10173e}
+.page-heading p{font-size:11px;color:#697899;line-height:1.5}
+.edition{font-size:9px;font-weight:850;letter-spacing:.7px;padding:9px 12px;border-radius:7px;background:#f1e6f8;color:var(--purple-dark);white-space:nowrap}
+.hero{position:relative;overflow:hidden;background:linear-gradient(110deg,#172849,#263d68);color:#fff;border-radius:13px;padding:22px 25px;margin-bottom:15px}
+.hero:after{content:"2027";position:absolute;right:24px;top:50%;transform:translateY(-50%);font-size:76px;font-weight:900;color:#ffffff0c;letter-spacing:-5px}
+.hero small{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:#d9b9ed;font-weight:850}
+.hero h2{font-size:21px;margin:6px 0 5px;letter-spacing:-.4px}
+.hero p{font-size:10px;color:#d3dced;max-width:650px;line-height:1.55}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:15px 0 22px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:9px;padding:13px 15px}
+.stat strong{display:block;font-size:23px;color:var(--purple-dark);letter-spacing:-.5px}
+.stat span{display:block;font-size:9px;color:var(--muted);margin-top:3px}
+.section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:23px 0 10px}
+.section-title h2{font-size:15px;letter-spacing:-.2px}
+.section-title p{font-size:10px;color:var(--muted);line-height:1.4}
+.section-tag{font-size:8px;font-weight:850;letter-spacing:.8px;color:var(--purple-dark);background:#f1e6f8;border-radius:5px;padding:6px 8px}
+.filter-panel,.panel,.calendar-panel,.agenda-box{background:#fff;border:1px solid var(--line);border-radius:10px}
+.filter-panel{padding:15px}
+.filter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.field label{display:block;font-size:9px;font-weight:800;color:#5e6a86;margin-bottom:6px}
+.field input,.field select{width:100%;height:39px;border:1px solid #e2e5ee;border-radius:7px;background:#fff;padding:0 10px;font-size:10px;color:#34405e;outline:none}
+.field input:focus,.field select:focus{border-color:var(--purple);box-shadow:0 0 0 2px #a241cc18}
+.filter-actions{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-top:13px}
+.filter-status{font-size:10px;color:var(--muted)}
+.btn{border:1px solid #e3e5ed;background:#fff;color:#4d5874;border-radius:7px;padding:9px 12px;font-size:10px;font-weight:750}
+.btn.primary{background:var(--purple);border-color:var(--purple);color:#fff}
+.btn:hover{filter:brightness(.97)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:880px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid #edf0f5;vertical-align:top}
+th{background:#fafafe;color:#77829d;font-size:8px;text-transform:uppercase;letter-spacing:.55px;white-space:nowrap}
+td{font-size:9px;color:#4e5875;line-height:1.45}
+td strong{display:block;font-size:10px;color:#202947}
+td small{display:block;color:#8993a9;font-size:8px;margin-top:3px}
+td a{color:var(--purple-dark);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.status{display:inline-block;padding:4px 6px;border-radius:5px;font-size:8px;font-weight:850;white-space:nowrap}
+.confirmed{background:#e7f6ee;color:#16835f}
+.estimated{background:#fff4df;color:#9a6a0c}
+.pending{background:#f0f1f5;color:#737f98}
+.status-cell{min-width:115px}
+.note{padding:11px 13px;background:#fbf8fd;border-top:1px solid #f0e7f5;color:#6d6680;font-size:9px;line-height:1.55}
+.legend{display:flex;gap:13px;flex-wrap:wrap;margin:10px 0 0}
+.legend span{display:flex;align-items:center;gap:5px;font-size:9px;color:var(--muted)}
+.legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.calendar-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(245px,.75fr);gap:11px}
+.calendar-panel{padding:14px}
+.calendar-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.month-title{font-size:14px;font-weight:850}
+.month-controls{display:flex;gap:5px}
+.month-controls button{border:1px solid var(--line);background:#fff;color:#596580;border-radius:6px;padding:6px 10px;font-size:11px}
+.month-controls button:hover{background:#f7effb;border-color:#d6b4e6}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.weekday{text-align:center;color:#8a94aa;font-size:8px;font-weight:850;padding:6px 0}
+.day{min-height:65px;border:1px solid #eff0f5;border-radius:6px;padding:6px 5px;background:#fff;text-align:left;color:#4e5875;font-size:10px;position:relative}
+.day.muted{background:#fafafd;color:#c0c5d2}
+.day.selected{background:#f6eafa;border-color:var(--purple)}
+.day.has-event{border-color:#d9c0e7;background:#fdfaff}
+.day-dots{display:flex;gap:3px;margin-top:7px;flex-wrap:wrap}
+.day-dots i{width:5px;height:5px;border-radius:50%;background:var(--purple)}
+.day-dots i.uni{background:var(--blue)}
+.agenda-box{padding:15px}
+.agenda-box h3{font-size:13px;margin-bottom:5px}
+.agenda-box>p{font-size:9px;color:var(--muted);line-height:1.5;margin-bottom:10px}
+.agenda-item{padding:10px 0;border-bottom:1px solid #edf0f5}
+.agenda-item:last-child{border-bottom:0}
+.agenda-item strong{display:block;font-size:10px;line-height:1.4}
+.agenda-item small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+.agenda-item a{display:inline-block;margin-top:5px;color:var(--purple-dark);font-size:9px;font-weight:800}
+.empty{font-size:10px;color:var(--muted);padding:12px 0;line-height:1.5}
+.event-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.event-card{padding:12px;background:#fff;border:1px solid var(--line);border-radius:9px}
+.event-card time{display:block;font-size:9px;color:var(--purple-dark);font-weight:850}
+.event-card strong{display:block;font-size:11px;margin:5px 0}
+.event-card p{font-size:9px;color:var(--muted);line-height:1.45}
+.event-card a{display:inline-block;margin-top:7px;font-size:9px;color:var(--purple-dark);font-weight:800}
+.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.quick-link{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:10px;font-weight:800}
+.quick-link span{color:var(--purple-dark);font-size:9px}
+.quick-link:hover{border-color:#cda9df;background:#fdfaff}
+.footer{margin-top:43px;background:#142544;color:#e8eaf3;border-radius:13px;overflow:hidden}
+.footer-main{padding:32px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:28px}
+.footer-brand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.footer-logo{width:42px;height:42px;object-fit:contain;border-radius:50%;background:#fff}
+.footer-brand strong{font-size:12px;line-height:1.3}
+.footer-description{max-width:270px;color:#b4bfd3;font-size:10px;line-height:1.65}
+.footer-column h3{font-size:11px;margin-bottom:11px;color:#fff}
+.footer-column a{display:block;color:#b9c4d9;font-size:10px;margin:8px 0}
+.footer-column a:hover{color:#fff}
+.footer-bottom{border-top:1px solid #ffffff1c;padding:14px 30px;display:flex;justify-content:space-between;gap:12px;color:#aab6cc;font-size:9px}
+.footer-bottom strong{color:#fff}
+@media(max-width:1100px){
+ .top-links{display:none}.stats{grid-template-columns:repeat(2,1fr)}
+ .filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .footer-main{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+ .topbar{min-height:68px;padding:0 12px;gap:10px}
+ .mobile-toggle{display:grid;place-items:center}
+ .brand{min-width:auto;gap:7px}.brand img{width:39px;height:39px}.brand-name{font-size:12px}
+ .search-box{height:39px;padding:0 10px}.search-box input{font-size:11px}
+ .header-actions{display:none}
+ .layout{min-height:calc(100vh - 68px)}
+ .sidebar{position:fixed;top:68px;left:0;bottom:0;width:min(83vw,310px);height:auto;transform:translateX(-105%);transition:transform .3s;box-shadow:10px 0 30px #101a3d30}
+ .sidebar.open{transform:translateX(0)}
+ .collapse-btn{display:none}
+ .mobile-overlay.show{display:block;position:fixed;inset:68px 0 0;background:#101a3d75;z-index:80}
+ .main{padding:20px 13px 30px}
+ .page-heading h1{font-size:25px}
+ .hero{padding:20px}.hero h2{font-size:19px}.hero:after{font-size:55px;right:12px}
+ .calendar-layout{grid-template-columns:1fr}
+ .day{min-height:53px;padding:5px}
+ .event-list{grid-template-columns:1fr 1fr}
+ .quick-grid{grid-template-columns:1fr 1fr}
+ .footer-main{padding:24px 19px;gap:23px}
+ .footer-bottom{padding:15px 19px;flex-direction:column}
+}
+@media(max-width:390px){
+ .brand-name{display:none}
+ .filter-grid{grid-template-columns:1fr}
+ .event-list{grid-template-columns:1fr}
+ .day{min-height:45px}
+ .page-heading h1{font-size:22px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+<button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu">☰</button>
+<a href="index.html" class="brand"><img class="brand-logo" alt="Instituto Fibonacci"><span class="brand-name">Instituto<br>Fibonacci</span></a>
+<div class="search-area">
+ <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar no portal..." autocomplete="off"></div>
+ <div class="search-results" id="searchResults"></div>
+</div>
+<nav class="top-links">
+<a href="biblioteca-digital.html">Biblioteca Digital</a>
+<a href="guia-olimpico.html">Guia Olímpico</a>
+<a href="trilha-universitaria.html">Trilha Universitária</a>
+<a href="calendario.html">Calendário</a>
+</nav>
+<div class="header-actions">
+<button class="header-icon" aria-label="Notificações">♧</button>
+<div class="account-menu">
+ <button class="profile-selector" id="profileSelector"><span>Estudante</span> ▾</button>
+ <div class="account-dropdown" id="accountDropdown">
+  <div class="account-heading"><b>Alternar ambiente</b><br><small>Selecione o perfil que deseja acessar.</small></div>
+  <a class="account-option" href="portal-educador.html">♧ &nbsp; Educador</a>
+ </div>
+</div>
+<a href="perfil.html" class="profile-avatar">A</a>
+</div>
+</header>
 
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<button class="collapse-btn" id="collapseBtn" aria-label="Recolher menu">‹</button>
+<div class="nav-heading">Portal</div>
+<a href="index.html" class="nav-link"><span>⌂</span><span class="nav-label">Dashboard</span></a>
+<div class="nav-heading">Minha jornada</div>
+<a href="minhas-olimpiadas.html" class="nav-link"><span>🏅</span><span class="nav-label">Minhas Olimpíadas</span></a>
+<a href="meus-cursos.html" class="nav-link"><span>▤</span><span class="nav-label">Meus Cursos</span></a>
+<a href="certificados.html" class="nav-link"><span>♧</span><span class="nav-label">Certificados</span></a>
+<a href="resultados.html" class="nav-link"><span>▥</span><span class="nav-label">Resultados</span></a>
+<a href="minhas-provas.html" class="nav-link"><span>▧</span><span class="nav-label">Minhas Provas</span></a>
+<div class="nav-heading">Acervo acadêmico</div>
+<a href="biblioteca-digital.html" class="nav-link"><span>▣</span><span class="nav-label">Biblioteca Digital</span></a>
+<a href="guia-olimpico.html" class="nav-link"><span>♜</span><span class="nav-label">Guia Olímpico</span></a>
+<a href="simulados.html" class="nav-link"><span>✎</span><span class="nav-label">Simulados</span><span class="work-tag">EM OBRAS</span></a>
+<a href="banco-de-provas.html" class="nav-link"><span>▤</span><span class="nav-label">Banco de Provas</span><span class="work-tag">EM OBRAS</span></a>
+<a href="banco-de-questoes.html" class="nav-link"><span>☷</span><span class="nav-label">Banco de Questões</span></a>
+<a href="trilha-universitaria.html" class="nav-link"><span>⌖</span><span class="nav-label">Trilha Universitária</span><span class="work-tag">EM OBRAS</span></a>
+<a href="calendario.html" class="nav-link active"><span>▦</span><span class="nav-label">Calendário</span></a>
+<a href="videoaulas.html" class="nav-link"><span>▷</span><span class="nav-label">Videoaulas</span><span class="work-tag">EM OBRAS</span></a>
+<div class="nav-heading">Conta</div>
+<a href="perfil.html" class="nav-link"><span>♙</span><span class="nav-label">Meu Perfil</span></a>
+<a href="configuracoes.html" class="nav-link"><span>⚙</span><span class="nav-label">Configurações</span></a>
+<a href="suporte.html" class="nav-link"><span>?</span><span class="nav-label">Suporte</span></a>
+</aside>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<main class="main">
+<div class="breadcrumb">Portal / Acervo acadêmico / <b>Calendário</b></div>
+
+<section class="page-heading">
+ <div><div class="eyebrow">Planejamento acadêmico</div><h1>Calendário 2027</h1><p>Vestibulares, processos seletivos, olimpíadas científicas e oportunidades acadêmicas.</p></div>
+ <span class="edition">EDIÇÃO 2027</span>
+</section>
+
+<section class="hero">
+ <small>Planeje seu próximo passo</small>
+ <h2>Um ano inteiro de oportunidades.</h2>
+ <p>Acompanhe inscrições, provas, resultados, matrículas e competições científicas. Consulte as fontes oficiais antes de tomar decisões: datas ainda não publicadas são identificadas claramente.</p>
+</section>
+
+<section class="stats">
+ <div class="stat"><strong id="totalEvents">0</strong><span>eventos cadastrados</span></div>
+ <div class="stat"><strong id="confirmedCount">0</strong><span>prazos com data definida</span></div>
+ <div class="stat"><strong id="olympCount">0</strong><span>modalidades científicas</span></div>
+ <div class="stat"><strong id="pendingCount">0</strong><span>aguardando divulgação oficial</span></div>
+</section>
+
+<div class="section-title">
+ <div><h2>Filtros do calendário</h2><p>Encontre rapidamente uma instituição, competição ou etapa.</p></div>
+ <span class="section-tag">BUSCA E FILTROS</span>
+</div>
+
+<section class="filter-panel">
+ <div class="filter-grid">
+  <div class="field"><label for="filterSearch">Buscar evento ou instituição</label><input id="filterSearch" placeholder="Ex.: OBMEP, FGV, Insper..."></div>
+  <div class="field"><label for="filterCategory">Categoria</label><select id="filterCategory"><option value="">Todas</option><option value="Universidades">Universidades e vestibulares</option><option value="Olimpíadas">Olimpíadas científicas</option></select></div>
+  <div class="field"><label for="filterInstitution">Instituição / competição</label><select id="filterInstitution"><option value="">Todas</option></select></div>
+  <div class="field"><label for="filterType">Tipo de evento</label><select id="filterType"><option value="">Todos</option><option>Inscrições</option><option>Provas</option><option>Resultados</option><option>Matrículas</option><option>Etapas</option><option>Divulgação de edital</option></select></div>
+  <div class="field"><label for="filterArea">Área do conhecimento</label><select id="filterArea"><option value="">Todas</option><option>Matemática</option><option>Física</option><option>Química</option><option>Biologia</option><option>Astronomia</option><option>Informática</option><option>Robótica</option><option>Ciências Humanas</option><option>Geral / Vestibular</option></select></div>
+  <div class="field"><label for="filterMonth">Mês</label><select id="filterMonth"><option value="">Todos os meses</option></select></div>
+  <div class="field"><label for="filterStatus">Situação da data</label><select id="filterStatus"><option value="">Todas</option><option>Confirmada</option><option>Previsão</option><option>Aguardando divulgação oficial</option></select></div>
+  <div class="field"><label for="filterDate">Exibição</label><select id="filterDate"><option value="">Todos os eventos</option><option value="dated">Somente datas definidas</option><option value="undated">Datas a confirmar</option></select></div>
+ </div>
+ <div class="filter-actions">
+  <span class="filter-status" id="filterStatusText">Carregando eventos...</span>
+  <div><button class="btn" id="clearFilters">Limpar filtros</button> <button class="btn primary" id="applyFilters">Aplicar filtros</button></div>
+ </div>
+</section>
+
+<div class="section-title">
+ <div><h2>Processos seletivos universitários</h2><p>Resumo prático para acompanhar o ingresso em 2027.</p></div>
+ <span class="section-tag">UNIVERSIDADES</span>
+</div>
+<section class="panel">
+ <div class="table-wrap">
+ <table>
+ <thead><tr>
+  <th>Universidade</th><th>Inscrições</th><th>Prova / seleção</th><th>Resultado</th><th>Matrícula</th><th>Vagas olímpicas?</th><th>Olimpíadas aceitas / observação</th>
+ </tr></thead>
+ <tbody id="universityRows"></tbody>
+ </table>
+ </div>
+ <div class="note">As datas gerais de vestibulares podem variar por curso, campus, modalidade e chamada. “Aguardando divulgação oficial” significa que não há data confirmada cadastrada nesta página. A existência de vagas olímpicas em um ano anterior não garante nova edição em 2027.</div>
+</section>
+
+<div class="section-title">
+ <div><h2>Vagas olímpicas · ingresso 2027</h2><p>Processos específicos para candidatos com trajetória em competições acadêmicas.</p></div>
+ <span class="section-tag">OPORTUNIDADES</span>
+</div>
+<section class="panel">
+ <div class="table-wrap">
+ <table>
+ <thead><tr><th>Instituição</th><th>Situação 2027</th><th>Informação prática</th><th>Prazo conhecido</th><th>Fonte oficial</th></tr></thead>
+ <tbody>
+  <tr><td><strong>USP</strong><small>Universidade de São Paulo</small></td><td><span class="status confirmed">Edital publicado</span></td><td>Vagas adicionais para medalhistas em competições previstas no edital. Cursos e elegibilidade dependem da lista oficial.</td><td>Consultar cronograma do edital</td><td><a href="https://www.fuvest.br/olimpiadas/" target="_blank" rel="noopener">Fuvest ↗</a></td></tr>
+  <tr><td><strong>UNICAMP</strong><small>Universidade Estadual de Campinas</small></td><td><span class="status confirmed">Edital publicado</span></td><td>136 vagas em 40 cursos no processo de ingresso 2027.</td><td>Até 08/01/2027</td><td><a href="https://www.comvest.unicamp.br/ingresso-2027/vagas-olimpicas-2027/" target="_blank" rel="noopener">Comvest ↗</a></td></tr>
+  <tr><td><strong>UNESP</strong><small>Universidade Estadual Paulista</small></td><td><span class="status confirmed">Edital publicado</span></td><td>Processo específico com 461 vagas divulgadas para ingresso 2027.</td><td>Até 03/01/2027</td><td><a href="https://www.vunesp.com.br/VNSP2606" target="_blank" rel="noopener">Vunesp ↗</a></td></tr>
+  <tr><td><strong>UFMS</strong><small>Universidade Federal de Mato Grosso do Sul</small></td><td><span class="status confirmed">Edital publicado</span></td><td>Processo de Olimpíadas do Conhecimento 2027/1. Verificar competições e cursos aceitos no edital.</td><td>Até 13/02/2027</td><td><a href="https://ingresso.ufms.br/publicacao/olimpiadas_conhecimento/olimpiadas-do-conhecimento-2027-1-inscricao-edital-no-431-2026/" target="_blank" rel="noopener">Ingresso UFMS ↗</a></td></tr>
+  <tr><td><strong>UFCG</strong><small>Universidade Federal de Campina Grande</small></td><td><span class="status confirmed">Edital publicado</span></td><td>70 vagas distribuídas em seis campi, conforme condições do edital.</td><td>Até 11/01/2027</td><td><a href="https://comprov.ufcg.edu.br/" target="_blank" rel="noopener">Comprov ↗</a></td></tr>
+  <tr><td><strong>IBMEC</strong><small>Instituição privada</small></td><td><span class="status confirmed">Edital 2027.1</span></td><td>Modalidade de seleção por Olimpíadas do Conhecimento prevista em edital nacional.</td><td>Consultar edital; prazo indicado até 31/03/2027</td><td><a href="https://cdn.portal.estacio.br/Edital_IBMEC_2027_1_B_Nacional_e62a52c657.pdf" target="_blank" rel="noopener">Edital PDF ↗</a></td></tr>
+  <tr><td><strong>UFABC</strong><small>Universidade Federal do ABC</small></td><td><span class="status pending">Monitorar 2027</span></td><td>Há histórico de seleção por vagas olímpicas. Novo edital 2027 não cadastrado.</td><td>Aguardando divulgação oficial</td><td><a href="https://prograd.ufabc.edu.br/vagas-olimpicas-principal" target="_blank" rel="noopener">PROGRAD ↗</a></td></tr>
+  <tr><td><strong>UEPB</strong><small>Universidade Estadual da Paraíba</small></td><td><span class="status pending">Monitorar 2027</span></td><td>Consultar a Pró-Reitoria de Graduação para eventual nova edição.</td><td>Aguardando divulgação oficial</td><td><a href="https://uepb.edu.br/prograd/" target="_blank" rel="noopener">PROGRAD ↗</a></td></tr>
+  <tr><td><strong>UNIFEI</strong><small>Universidade Federal de Itajubá</small></td><td><span class="status pending">Monitorar edital</span></td><td>Verificar publicação de edital específico e cursos participantes.</td><td>Aguardando divulgação oficial</td><td><a href="https://unifei.edu.br/" target="_blank" rel="noopener">UNIFEI ↗</a></td></tr>
+  <tr><td><strong>IFSULDEMINAS</strong><small>Instituto Federal do Sul de Minas</small></td><td><span class="status pending">Monitorar edital</span></td><td>Verificar a oferta de vagas olímpicas no edital de graduação aplicável.</td><td>Aguardando divulgação oficial</td><td><a href="https://portal.ifsuldeminas.edu.br/" target="_blank" rel="noopener">Portal oficial ↗</a></td></tr>
+ </tbody>
+ </table>
+ </div>
+ <div class="note">A aceitação de medalhas depende do edital: competição, edição, nível escolar, posição, validade da premiação e curso podem ter critérios específicos. Não considere uma olimpíada aceita sem conferir a lista publicada pela instituição.</div>
+</section>
+
+<div class="section-title">
+ <div><h2>Calendário mensal</h2><p>Selecione um dia para consultar os eventos associados.</p></div>
+ <span class="section-tag">JANEIRO — DEZEMBRO 2027</span>
+</div>
+<section class="calendar-layout">
+ <div class="calendar-panel">
+  <div class="calendar-toolbar">
+   <div class="month-title" id="monthTitle">Janeiro 2027</div>
+   <div class="month-controls"><button id="prevMonth" aria-label="Mês anterior">‹</button><button id="todayBtn">Janeiro</button><button id="nextMonth" aria-label="Próximo mês">›</button></div>
+  </div>
+  <div class="calendar-grid" id="calendarGrid"></div>
+  <div class="legend"><span><i style="background:#a241cc"></i> Olimpíadas</span><span><i style="background:#2875d7"></i> Universidades</span></div>
+ </div>
+ <aside class="agenda-box">
+  <h3 id="agendaTitle">Agenda de janeiro</h3>
+  <p id="agendaSubtitle">Prazos e eventos do mês selecionado.</p>
+  <div id="agendaList" class="empty">Selecione um dia marcado para consultar os detalhes.</div>
+ </aside>
+</section>
+
+<div class="section-title">
+ <div><h2>Próximos prazos confirmados</h2><p>Eventos com data específica cadastrada e referência oficial.</p></div>
+ <span class="section-tag">AGENDA</span>
+</div>
+<section class="event-list" id="upcomingEvents"></section>
+
+<div class="section-title">
+ <div><h2>Olimpíadas científicas</h2><p>Acompanhe por área do conhecimento, sem restringir o calendário a uma competição.</p></div>
+ <span class="section-tag">MODALIDADES</span>
+</div>
+<section class="panel">
+ <div class="table-wrap">
+ <table>
+ <thead><tr><th>Área</th><th>Competições acompanhadas</th><th>Etapas e datas de 2027</th><th>Referência oficial</th></tr></thead>
+ <tbody>
+  <tr><td><strong>Matemática</strong></td><td>OBMEP, OBM, Canguru, Olimpíada de Matemática da Unicamp e outras competições nacionais.</td><td><span class="status pending">Aguardando divulgação oficial</span><small>Consultar calendário de cada organização.</small></td><td><a href="https://www.obmep.org.br/" target="_blank" rel="noopener">OBMEP ↗</a> · <a href="https://www.obm.org.br/" target="_blank" rel="noopener">OBM ↗</a> · <a href="https://www.cangurudematematicabrasil.com.br/" target="_blank" rel="noopener">Canguru ↗</a></td></tr>
+  <tr><td><strong>Física</strong></td><td>OBF, OBFEP e outras olimpíadas de Física.</td><td><span class="status pending">Aguardando divulgação oficial</span></td><td><a href="https://www.sbfisica.org.br/v1/olimpiada/" target="_blank" rel="noopener">OBF ↗</a></td></tr>
+  <tr><td><strong>Química</strong></td><td>OBQ, seletivas e olimpíadas de Química de abrangência nacional.</td><td><span class="status pending">Aguardando divulgação oficial</span></td><td><a href="https://www.obquimica.org/" target="_blank" rel="noopener">OBQ ↗</a></td></tr>
+  <tr><td><strong>Biologia</strong></td><td>Olimpíadas e desafios nacionais de Biologia.</td><td><span class="status pending">Aguardando divulgação oficial</span></td><td><a href="https://olimpiadasdebiologia.butantan.gov.br/" target="_blank" rel="noopener">Olimpíada de Biologia ↗</a></td></tr>
+  <tr><td><strong>Astronomia</strong></td><td>OBA e atividades de Astronomia e Astronáutica.</td><td><span class="status pending">Aguardando divulgação oficial</span></td><td><a href="https://www.oba.org.br/" target="_blank" rel="noopener">OBA ↗</a></td></tr>
+  <tr><td><strong>Informática</strong></td><td>OBI e competições de programação e computação.</td><td><span class="status pending">Aguardando divulgação oficial</span></td><td><a href="https://olimpiada.ic.unicamp.br/" target="_blank" rel="noopener">OBI ↗</a></td></tr>
+  <tr><td><strong>Robótica</strong></td><td>OBR e modalidades de robótica educacional.</td><td><span class="status pending">Aguardando divulgação oficial</span></td><td><a href="https://obr.robocup.org.br/" target="_blank" rel="noopener">OBR ↗</a></td></tr>
+  <tr><td><strong>Ciências Humanas</strong></td><td>ONHB e outras competições de História e Humanidades.</td><td><span class="status pending">Aguardando divulgação oficial</span></td><td><a href="https://www.olimpiadadehistoria.com.br/" target="_blank" rel="noopener">ONHB ↗</a></td></tr>
+  <tr><td><strong>Ciências gerais</strong></td><td>ONC e competições interdisciplinares de Ciências.</td><td><span class="status pending">Aguardando divulgação oficial</span></td><td><a href="https://www.onciencias.org/" target="_blank" rel="noopener">ONC ↗</a></td></tr>
+ </tbody>
+ </table>
+ </div>
+ <div class="note">O calendário de cada competição pode ter fases, modalidades e níveis diferentes. A página institucional da organização é a referência para confirmar inscrição, público elegível e cronograma.</div>
+</section>
+
+<div class="section-title">
+ <div><h2>Atalhos oficiais</h2><p>Acesse diretamente as páginas das instituições e organizações.</p></div>
+</div>
+<div class="quick-grid">
+ <a class="quick-link" href="https://www.fuvest.br/" target="_blank" rel="noopener">FUVEST / USP <span>↗</span></a>
+ <a class="quick-link" href="https://www.comvest.unicamp.br/" target="_blank" rel="noopener">COMVEST / Unicamp <span>↗</span></a>
+ <a class="quick-link" href="https://www.vunesp.com.br/" target="_blank" rel="noopener">VUNESP / Unesp <span>↗</span></a>
+ <a class="quick-link" href="https://www.insper.edu.br/" target="_blank" rel="noopener">Insper <span>↗</span></a>
+ <a class="quick-link" href="https://www.fgv.br/" target="_blank" rel="noopener">FGV <span>↗</span></a>
+ <a class="quick-link" href="https://www.maua.br/" target="_blank" rel="noopener">Instituto Mauá <span>↗</span></a>
+ <a class="quick-link" href="https://www.inteli.edu.br/" target="_blank" rel="noopener">Inteli <span>↗</span></a>
+ <a class="quick-link" href="https://www.einstein.br/ensino" target="_blank" rel="noopener">Einstein <span>↗</span></a>
+</div>
+
+<footer class="footer">
+ <div class="footer-main">
+  <div>
+   <div class="footer-brand"><img class="footer-logo brand-logo" alt="Instituto Fibonacci"><strong>Instituto de Matemática<br>Fibonacci</strong></div>
+   <p class="footer-description">Educação matemática como instrumento de transformação social. Conhecimento, oportunidades e desenvolvimento acadêmico para estudantes de todo o Brasil.</p>
+  </div>
+  <div class="footer-column"><h3>Portal do Aluno</h3><a href="index.html">Dashboard</a><a href="minhas-olimpiadas.html">Minhas Olimpíadas</a><a href="meus-cursos.html">Meus Cursos</a><a href="certificados.html">Certificados</a><a href="resultados.html">Resultados</a><a href="minhas-provas.html">Minhas Provas</a></div>
+  <div class="footer-column"><h3>Acervo Acadêmico</h3><a href="biblioteca-digital.html">Biblioteca Digital</a><a href="guia-olimpico.html">Guia Olímpico</a><a href="simulados.html">Simulados</a><a href="banco-de-provas.html">Banco de Provas</a><a href="banco-de-questoes.html">Banco de Questões</a><a href="trilha-universitaria.html">Trilha Universitária</a><a href="calendario.html">Calendário</a></div>
+  <div class="footer-column"><h3>Institucional</h3><a href="https://fibonacci.guisites.com.br/" target="_blank" rel="noopener">Site institucional</a><a href="https://www.instagram.com/institutofibonacci_/" target="_blank" rel="noopener">@institutofibonacci_</a><a href="https://wa.me/5512996745177" target="_blank" rel="noopener">(12) 99674-5177 · WhatsApp</a><a href="suporte.html">Suporte</a><a href="configuracoes.html">Configurações</a></div>
+ </div>
+ <div class="footer-bottom"><span>© <strong id="year"></strong> Instituto Fibonacci. Todos os direitos reservados.</span><span>Portal do Aluno · Educação que transforma.</span></div>
+</footer>
+</main>
+</div>
+
+<script>
+document.querySelectorAll(".brand-logo").forEach(img=>img.src=LOGO_SRC);
+document.getElementById("year").textContent=new Date().getFullYear();
+
+const sidebar=document.getElementById("sidebar");
+const overlay=document.getElementById("mobileOverlay");
+document.getElementById("mobileToggle").addEventListener("click",()=>{
+ sidebar.classList.toggle("open");overlay.classList.toggle("show");
+});
+overlay.addEventListener("click",()=>{
+ sidebar.classList.remove("open");overlay.classList.remove("show");
+});
+document.getElementById("collapseBtn").addEventListener("click",()=>{
+ if(innerWidth>760){
+  sidebar.classList.toggle("collapsed");
+  document.getElementById("collapseBtn").textContent=sidebar.classList.contains("collapsed")?"›":"‹";
+ }
+});
+document.getElementById("profileSelector").addEventListener("click",()=>{
+ document.getElementById("accountDropdown").classList.toggle("show");
+});
+
+const months=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const institutions=[
+ "USP","UNICAMP","UNESP","ITA","IME","UFABC","INSPER","FGV","Instituto Mauá","Inteli","Einstein","IBMEC","ENEM","OBMEP","OBM","OBF","OBFEP","OBQ","OBA","OBI","ONHB","OBR","ONC","Canguru","UFMS","UFCG"
+];
+
+/* Datas de vestibulares sem edital de 2027 cadastrado permanecem pendentes.
+   Não transformar estimativas em datas confirmadas. */
+const universityData=[
+ {name:"USP",detail:"Universidade de São Paulo",ins:"Aguardando edital geral",exam:"Aguardando edital",result:"Aguardando edital",enroll:"Aguardando edital",olymp:"Sim",accepted:"Competições listadas no edital de vagas olímpicas.",url:"https://www.fuvest.br/"},
+ {name:"UNICAMP",detail:"Universidade Estadual de Campinas",ins:"Aguardando edital geral",exam:"Aguardando edital",result:"Aguardando edital",enroll:"Aguardando edital",olymp:"Sim",accepted:"Lista de competições definida no edital de vagas olímpicas.",url:"https://www.comvest.unicamp.br/"},
+ {name:"UNESP",detail:"Universidade Estadual Paulista",ins:"Aguardando edital geral",exam:"Aguardando edital",result:"Aguardando edital",enroll:"Aguardando edital",olymp:"Sim",accepted:"Competições e critérios conforme edital específico.",url:"https://www.vunesp.com.br/"},
+ {name:"ITA",detail:"Instituto Tecnológico de Aeronáutica",ins:"Aguardando edital",exam:"Aguardando edital",result:"Aguardando edital",enroll:"Aguardando edital",olymp:"Consultar edital",accepted:"Não presumir equivalência de medalhas; verificar regras de ingresso.",url:"https://www.ita.br/"},
+ {name:"IME",detail:"Instituto Militar de Engenharia",ins:"Aguardando edital",exam:"Aguardando edital",result:"Aguardando edital",enroll:"Aguardando edital",olymp:"Consultar edital",accepted:"Verificar edital e modalidades de admissão.",url:"https://www.ime.eb.mil.br/"},
+ {name:"UFABC",detail:"Universidade Federal do ABC",ins:"Aguardando edital",exam:"Aguardando edital",result:"Aguardando edital",enroll:"Aguardando edital",olymp:"Histórico / monitorar",accepted:"Acompanhar publicação de novo edital.",url:"https://www.ufabc.edu.br/"},
+ {name:"INSPER",detail:"Instituto de Ensino e Pesquisa",ins:"Consultar calendário do curso",exam:"Etapas conforme processo",result:"Conforme edital",enroll:"Conforme edital",olymp:"Consultar edital",accepted:"Verificar modalidades de seleção e políticas vigentes.",url:"https://www.insper.edu.br/"},
+ {name:"FGV",detail:"Fundação Getulio Vargas",ins:"Por escola e curso",exam:"Por escola e curso",result:"Por escola e curso",enroll:"Por escola e curso",olymp:"Consultar edital",accepted:"As regras variam entre escolas e processos seletivos.",url:"https://www.fgv.br/"},
+ {name:"Instituto Mauá",detail:"Instituto Mauá de Tecnologia",ins:"Aguardando calendário",exam:"Conforme modalidade",result:"Conforme edital",enroll:"Conforme edital",olymp:"A confirmar",accepted:"Consultar modalidades de ingresso vigentes.",url:"https://www.maua.br/"},
+ {name:"Inteli",detail:"Instituto de Tecnologia e Liderança",ins:"Aguardando calendário",exam:"Etapas próprias",result:"Conforme edital",enroll:"Conforme edital",olymp:"A confirmar",accepted:"Consultar processo seletivo e bolsas.",url:"https://www.inteli.edu.br/"},
+ {name:"Einstein",detail:"Faculdade Israelita de Ciências da Saúde",ins:"Aguardando calendário",exam:"Conforme edital",result:"Conforme edital",enroll:"Conforme edital",olymp:"A confirmar",accepted:"Verificar critérios específicos do curso.",url:"https://www.einstein.br/ensino"},
+ {name:"IBMEC",detail:"Instituição de ensino superior",ins:"Edital 2027.1 publicado",exam:"Conforme modalidade",result:"Conforme edital",enroll:"Conforme edital",olymp:"Sim",accepted:"Modalidade Olimpíadas do Conhecimento prevista em edital 2027.1.",url:"https://www.ibmec.br/"},
+ {name:"ENEM",detail:"Exame Nacional do Ensino Médio",ins:"Aguardando edital 2027",exam:"Aguardando edital",result:"Aguardando edital",enroll:"Conforme SISU / instituições",olymp:"Não se aplica",accepted:"Exame nacional; não é processo olímpico.",url:"https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem"}
+];
+
+function renderUniversities(){
+ document.getElementById("universityRows").innerHTML=universityData.map(u=>`
+ <tr>
+  <td><strong>${u.name}</strong><small>${u.detail}</small><small><a href="${u.url}" target="_blank" rel="noopener">Site oficial ↗</a></small></td>
+  <td>${u.ins}</td><td>${u.exam}</td><td>${u.result}</td><td>${u.enroll}</td>
+  <td><span class="status ${u.olymp==="Sim"?"confirmed":"pending"}">${u.olymp}</span></td>
+  <td>${u.accepted}</td>
+ </tr>`).join("");
+}
+renderUniversities();
+
+/* Somente datas específicas já identificadas em editais oficiais.
+   Eventos futuros sem dia confirmado aparecem como pendentes na lista de modalidades. */
+const events=[
+ {title:"Encerramento das inscrições · Vagas Olímpicas UNESP",institution:"UNESP",category:"Universidades",area:"Geral / Vestibular",type:"Inscrições",date:"2027-01-03",status:"Confirmada",url:"https://www.vunesp.com.br/VNSP2606",description:"Prazo final do processo de vagas olímpicas para ingresso 2027."},
+ {title:"Encerramento das inscrições · Vagas Olímpicas UNICAMP",institution:"UNICAMP",category:"Universidades",area:"Geral / Vestibular",type:"Inscrições",date:"2027-01-08",status:"Confirmada",url:"https://www.comvest.unicamp.br/ingresso-2027/vagas-olimpicas-2027/",description:"Prazo final informado pela Comvest para o processo de vagas olímpicas."},
+ {title:"Encerramento das inscrições · Vagas Olímpicas UFCG",institution:"UFCG",category:"Universidades",area:"Geral / Vestibular",type:"Inscrições",date:"2027-01-11",status:"Confirmada",url:"https://comprov.ufcg.edu.br/",description:"Prazo de inscrição do processo de vagas olímpicas."},
+ {title:"Encerramento das inscrições · Olimpíadas do Conhecimento UFMS",institution:"UFMS",category:"Universidades",area:"Geral / Vestibular",type:"Inscrições",date:"2027-02-13",status:"Confirmada",url:"https://ingresso.ufms.br/publicacao/olimpiadas_conhecimento/olimpiadas-do-conhecimento-2027-1-inscricao-edital-no-431-2026/",description:"Prazo do processo 2027/1 conforme edital institucional."},
+ {title:"Prazo indicado no edital · IBMEC Olimpíadas do Conhecimento",institution:"IBMEC",category:"Universidades",area:"Geral / Vestibular",type:"Inscrições",date:"2027-03-31",status:"Confirmada",url:"https://cdn.portal.estacio.br/Edital_IBMEC_2027_1_B_Nacional_e62a52c657.pdf",description:"Consultar o edital nacional 2027.1 para condições e etapas."},
+ {title:"OBMEP 2027 · cronograma",institution:"OBMEP",category:"Olimpíadas",area:"Matemática",type:"Etapas",date:null,status:"Aguardando divulgação oficial",url:"https://www.obmep.org.br/",description:"Acompanhar publicação do calendário oficial da edição 2027."},
+ {title:"OBM 2027 · etapas",institution:"OBM",category:"Olimpíadas",area:"Matemática",type:"Etapas",date:null,status:"Aguardando divulgação oficial",url:"https://www.obm.org.br/",description:"Consultar a organização para calendário e critérios de participação."},
+ {title:"Canguru 2027 · calendário",institution:"Canguru",category:"Olimpíadas",area:"Matemática",type:"Inscrições",date:null,status:"Aguardando divulgação oficial",url:"https://www.cangurudematematicabrasil.com.br/",description:"Acompanhar o cronograma da edição brasileira."},
+ {title:"OBF 2027 · calendário",institution:"OBF",category:"Olimpíadas",area:"Física",type:"Etapas",date:null,status:"Aguardando divulgação oficial",url:"https://www.sbfisica.org.br/v1/olimpiada/",description:"Acompanhar a publicação de etapas e provas."},
+ {title:"OBFEP 2027 · calendário",institution:"OBFEP",category:"Olimpíadas",area:"Física",type:"Etapas",date:null,status:"Aguardando divulgação oficial",url:"https://www.sbfisica.org.br/",description:"Consultar a organização para o calendário da edição."},
+ {title:"OBQ 2027 · calendário",institution:"OBQ",category:"Olimpíadas",area:"Química",type:"Etapas",date:null,status:"Aguardando divulgação oficial",url:"https://www.obquimica.org/",description:"Acompanhar as etapas e os regulamentos da edição."},
+ {title:"OBA 2027 · calendário",institution:"OBA",category:"Olimpíadas",area:"Astronomia",type:"Provas",date:null,status:"Aguardando divulgação oficial",url:"https://www.oba.org.br/",description:"Consultar datas e regras da edição 2027."},
+ {title:"OBI 2027 · calendário",institution:"OBI",category:"Olimpíadas",area:"Informática",type:"Etapas",date:null,status:"Aguardando divulgação oficial",url:"https://olimpiada.ic.unicamp.br/",description:"Acompanhar modalidades e calendário da competição."},
+ {title:"ONHB 2027 · calendário",institution:"ONHB",category:"Olimpíadas",area:"Ciências Humanas",type:"Etapas",date:null,status:"Aguardando divulgação oficial",url:"https://www.olimpiadadehistoria.com.br/",description:"Consultar calendário e etapas da edição."},
+ {title:"OBR 2027 · calendário",institution:"OBR",category:"Olimpíadas",area:"Robótica",type:"Etapas",date:null,status:"Aguardando divulgação oficial",url:"https://obr.robocup.org.br/",description:"Acompanhar calendário das modalidades prática e teórica."},
+ {title:"ONC 2027 · calendário",institution:"ONC",category:"Olimpíadas",area:"Geral / Vestibular",type:"Etapas",date:null,status:"Aguardando divulgação oficial",url:"https://www.onciencias.org/",description:"Consultar o cronograma oficial da edição."}
+];
+
+const $=id=>document.getElementById(id);
+let viewMonth=0,selectedDay=null,filtered=[...events];
+const normalize=s=>(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+
+function populateFilters(){
+ const inst=[...new Set(events.map(e=>e.institution))].sort();
+ inst.forEach(v=>{let o=document.createElement("option");o.value=v;o.textContent=v;$("filterInstitution").appendChild(o)});
+ months.forEach((m,i)=>{let o=document.createElement("option");o.value=String(i+1);o.textContent=m;$("filterMonth").appendChild(o)});
+}
+populateFilters();
+
+function applyFilters(){
+ const q=normalize($("filterSearch").value);
+ const cat=$("filterCategory").value,inst=$("filterInstitution").value;
+ const type=$("filterType").value,area=$("filterArea").value;
+ const month=$("filterMonth").value,status=$("filterStatus").value;
+ const dateMode=$("filterDate").value;
+ filtered=events.filter(e=>{
+  const text=normalize([e.title,e.institution,e.area,e.description,e.type].join(" "));
+  const m=e.date?Number(e.date.slice(5,7)):"";
+  return (!q||text.includes(q))&&(!cat||e.category===cat)&&(!inst||e.institution===inst)&&
+   (!type||e.type===type)&&(!area||e.area===area)&&(!month||String(m)===month)&&
+   (!status||e.status===status)&&(!dateMode||(dateMode==="dated"?!!e.date:!e.date));
+ });
+ $("filterStatusText").textContent=filtered.length+" evento(s) encontrado(s)";
+ $("totalEvents").textContent=filtered.length;
+ $("confirmedCount").textContent=filtered.filter(e=>!!e.date).length;
+ $("olympCount").textContent=new Set(filtered.filter(e=>e.category==="Olimpíadas").map(e=>e.institution)).size;
+ $("pendingCount").textContent=filtered.filter(e=>!e.date).length;
+ selectedDay=null;renderCalendar();renderUpcoming();
+}
+
+function renderCalendar(){
+ const grid=$("calendarGrid");
+ $("monthTitle").textContent=months[viewMonth]+" 2027";
+ grid.innerHTML=["DOM","SEG","TER","QUA","QUI","SEX","SÁB"].map(x=>`<div class="weekday">${x}</div>`).join("");
+ const first=new Date(2027,viewMonth,1).getDay();
+ const days=new Date(2027,viewMonth+1,0).getDate();
+ for(let i=0;i<42;i++){
+  const n=i-first+1;
+  if(n<1||n>days){const blank=document.createElement("div");blank.className="day muted";grid.appendChild(blank);continue}
+  const dayEvents=filtered.filter(e=>e.date&&Number(e.date.slice(5,7))===viewMonth+1&&Number(e.date.slice(8,10))===n);
+  const b=document.createElement("button");
+  b.className="day"+(dayEvents.length?" has-event":"")+(selectedDay===n?" selected":"");
+  b.innerHTML=`${n}${dayEvents.length?`<span class="day-dots">${dayEvents.map(e=>`<i class="${e.category==="Universidades"?"uni":""}"></i>`).join("")}</span>`:""}`;
+  b.setAttribute("aria-label",n+" de "+months[viewMonth]+", "+dayEvents.length+" evento(s)");
+  b.addEventListener("click",()=>{selectedDay=selectedDay===n?null:n;renderCalendar();renderAgenda()});
+  grid.appendChild(b);
+ }
+ renderAgenda();
+}
+
+function renderAgenda(){
+ const list=filtered.filter(e=>e.date&&Number(e.date.slice(5,7))===viewMonth+1&&(!selectedDay||Number(e.date.slice(8,10))===selectedDay));
+ $("agendaTitle").textContent=selectedDay?selectedDay+" de "+months[viewMonth]:months[viewMonth]+" de 2027";
+ $("agendaSubtitle").textContent=selectedDay?"Eventos cadastrados para o dia selecionado.":"Prazos com data definida neste mês.";
+ $("agendaList").innerHTML=list.length?list.sort((a,b)=>a.date.localeCompare(b.date)).map(e=>`
+  <div class="agenda-item"><strong>${e.title}</strong><small>${e.date.split("-").reverse().join("/")} · ${e.institution}</small><small>${e.description}</small><a href="${e.url}" target="_blank" rel="noopener">Consultar fonte oficial ↗</a></div>
+ `).join(""):'<div class="empty">Nenhum prazo com data definida para esta seleção. Consulte também os eventos aguardando divulgação oficial.</div>';
+}
+
+function renderUpcoming(){
+ const dated=filtered.filter(e=>e.date).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,9);
+ $("upcomingEvents").innerHTML=dated.length?dated.map(e=>`
+  <article class="event-card"><time>${e.date.split("-").reverse().join("/")}</time><strong>${e.title}</strong><p>${e.institution} · ${e.description}</p><a href="${e.url}" target="_blank" rel="noopener">Fonte oficial ↗</a></article>
+ `).join(""):'<article class="event-card"><strong>Nenhuma data encontrada</strong><p>Altere os filtros para consultar outros eventos.</p></article>';
+}
+
+$("applyFilters").addEventListener("click",applyFilters);
+$("clearFilters").addEventListener("click",()=>{
+ ["filterSearch","filterCategory","filterInstitution","filterType","filterArea","filterMonth","filterStatus","filterDate"].forEach(id=>$(id).value="");
+ applyFilters();
+});
+$("filterSearch").addEventListener("keydown",e=>{if(e.key==="Enter")applyFilters()});
+$("prevMonth").addEventListener("click",()=>{viewMonth=(viewMonth+11)%12;selectedDay=null;renderCalendar()});
+$("nextMonth").addEventListener("click",()=>{viewMonth=(viewMonth+1)%12;selectedDay=null;renderCalendar()});
+$("todayBtn").addEventListener("click",()=>{viewMonth=0;selectedDay=null;renderCalendar()});
+$("searchInput").addEventListener("input",e=>{
+ const v=e.target.value;
+ $("searchResults").classList.toggle("show",!!v.trim());
+ $("searchResults").textContent=v.trim()?"Use os filtros do calendário para localizar eventos relacionados a “"+v+"”.":"";
+ $("filterSearch").value=v;applyFilters();
+});
+applyFilters();
+</script>
+</body>
+  </html>
